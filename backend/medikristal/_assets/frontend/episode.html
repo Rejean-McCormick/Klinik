@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Klinik · Episodes</title>
+  <link rel="stylesheet" href="/episodes.css">
+  <script src="/episodes.js" type="module"></script>
+</head>
+<body>
+  <header class="top"><a href="/episodes">Klinik</a><span>Simulation · Fictional episodes</span></header>
+  <main>
+    <div class="page-heading">
+      <h1>Episodes</h1>
+      <nav aria-label="Workspaces">
+        <a href="/episodes">New intake</a>
+        <button id="home" type="button">My episodes</button>
+        <button id="references" type="button">References</button>
+        <button id="operations" type="button" hidden>Resources</button>
+        <button id="statistics" type="button" hidden>Statistics</button>
+        <a href="/console">Console</a>
+      </nav>
+    </div>
+    <p id="message" class="feedback" role="status" hidden></p>
+    <section id="screen" aria-labelledby="screen-heading"></section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,560 @@
+{
+  "version": "1.0",
+  "families": [
+    {
+      "id": "general",
+      "label": "Fever, weakness or feeling unwell",
+      "shortcut": true,
+      "motifs": [
+        "fever",
+        "chills",
+        "sweats",
+        "fatigue",
+        "weak",
+        "unwell",
+        "appetite",
+        "weight",
+        "swelling",
+        "thirst"
+      ]
+    },
+    {
+      "id": "pain",
+      "label": "Pain",
+      "shortcut": true,
+      "motifs": [
+        "headache",
+        "facepain",
+        "neckpain",
+        "chestpain",
+        "abdpain",
+        "pelvicpain",
+        "backpain",
+        "limbpain",
+        "jointpain",
+        "bodyaches",
+        "unlocatedpain"
+      ]
+    },
+    {
+      "id": "breathing",
+      "label": "Breathing, cough or throat",
+      "shortcut": true,
+      "motifs": [
+        "cough",
+        "breathless",
+        "wheeze",
+        "throat",
+        "swallow",
+        "blockednose",
+        "voice",
+        "bloodcough",
+        "choking",
+        "sleepbreath"
+      ]
+    },
+    {
+      "id": "digestive",
+      "label": "Abdomen or digestion",
+      "shortcut": true,
+      "motifs": [
+        "abdpain",
+        "pelvicpain",
+        "nausea",
+        "vomit",
+        "diarrhea",
+        "constipation",
+        "bloat",
+        "reflux",
+        "stoolblood",
+        "vomitblood",
+        "jaundice",
+        "cantdrink"
+      ]
+    },
+    {
+      "id": "skin",
+      "label": "Skin, wound or reaction",
+      "shortcut": true,
+      "motifs": [
+        "rash",
+        "itch",
+        "wound",
+        "skinlump",
+        "bruise",
+        "hives",
+        "burn",
+        "bite",
+        "skinlesion",
+        "hairnail",
+        "skincolor"
+      ]
+    },
+    {
+      "id": "injury",
+      "label": "Injury, accident or exposure",
+      "shortcut": true,
+      "motifs": [
+        "fall",
+        "impact",
+        "headinjury",
+        "limbinjury",
+        "wound",
+        "burn",
+        "bite",
+        "foreignbody",
+        "choking",
+        "substanceexposure",
+        "heatexposure",
+        "workexposure",
+        "violence"
+      ]
+    },
+    {
+      "id": "mental",
+      "label": "Mood, distress or safety",
+      "shortcut": true,
+      "motifs": [
+        "mood",
+        "anxiety",
+        "sleep",
+        "mentalcrisis",
+        "selfsafety",
+        "othersafety",
+        "perception",
+        "violence",
+        "sexualviolence",
+        "social",
+        "substancehelp",
+        "caregiver",
+        "confusion"
+      ]
+    },
+    {
+      "id": "care",
+      "label": "Medication, treatment or monitored condition",
+      "shortcut": true,
+      "motifs": [
+        "medicine",
+        "missedmed",
+        "medaccess",
+        "mederror",
+        "medreaction",
+        "aftervaccine",
+        "afterprocedure",
+        "medicaldevice",
+        "knowncondition",
+        "instructions",
+        "clinicalfollowup",
+        "substanceexposure",
+        "substancehelp",
+        "withdrawal",
+        "allergy"
+      ]
+    },
+    {
+      "id": "heart",
+      "label": "Chest, heart or circulation",
+      "shortcut": false,
+      "motifs": [
+        "chestpain",
+        "palpitations",
+        "breathless",
+        "faint",
+        "nearFaint",
+        "pressure",
+        "limbswell",
+        "coldlimb",
+        "swelling"
+      ]
+    },
+    {
+      "id": "neuro",
+      "label": "Head, balance or movement",
+      "shortcut": false,
+      "motifs": [
+        "headache",
+        "dizzy",
+        "balance",
+        "confusion",
+        "speech",
+        "oneside",
+        "numb",
+        "seizure",
+        "faint",
+        "nearFaint",
+        "memory",
+        "sleepy",
+        "headinjury",
+        "visionchange"
+      ]
+    },
+    {
+      "id": "limbs",
+      "label": "Back, muscles or joints",
+      "shortcut": false,
+      "motifs": [
+        "neckpain",
+        "backpain",
+        "limbpain",
+        "jointpain",
+        "bodyaches",
+        "stiffness",
+        "mobility",
+        "limbswell",
+        "coldlimb",
+        "limbinjury"
+      ]
+    },
+    {
+      "id": "eyes",
+      "label": "Eyes or vision",
+      "shortcut": false,
+      "motifs": [
+        "visionchange",
+        "eyepain",
+        "redEye",
+        "eyeDischarge",
+        "eyeInjury",
+        "doublevision",
+        "swolleneyelid"
+      ]
+    },
+    {
+      "id": "ear",
+      "label": "Ears, nose, mouth or teeth",
+      "shortcut": false,
+      "motifs": [
+        "earpain",
+        "hearing",
+        "tinnitus",
+        "earDischarge",
+        "blockednose",
+        "nosebleed",
+        "throat",
+        "swallow",
+        "voice",
+        "tooth",
+        "mouth",
+        "facepain"
+      ]
+    },
+    {
+      "id": "urinary",
+      "label": "Urine or bladder",
+      "shortcut": false,
+      "motifs": [
+        "peePain",
+        "peeOften",
+        "peeBlood",
+        "peeLess",
+        "peeLeak",
+        "flank",
+        "medicaldevice"
+      ]
+    },
+    {
+      "id": "sexual",
+      "label": "Periods, genitals or sexual health",
+      "shortcut": false,
+      "motifs": [
+        "pelvicpain",
+        "period",
+        "vaginalbleed",
+        "genital",
+        "genitaldischarge",
+        "sexualexposure",
+        "contraception",
+        "sexualviolence",
+        "breast"
+      ]
+    },
+    {
+      "id": "pregnancy",
+      "label": "Pregnancy, postpartum or breastfeeding",
+      "shortcut": false,
+      "motifs": [
+        "pregPossible",
+        "pregConcern",
+        "fetalMovement",
+        "laborSymptoms",
+        "vaginalbleed",
+        "postpartum",
+        "breastfeed",
+        "breast",
+        "anxiety",
+        "mood"
+      ]
+    },
+    {
+      "id": "child",
+      "label": "Baby, child or teenager",
+      "shortcut": false,
+      "motifs": [
+        "childConcern",
+        "feeding",
+        "fewerDiapers",
+        "crying",
+        "growth",
+        "fever",
+        "rash",
+        "breathless",
+        "aftervaccine",
+        "fall",
+        "headinjury",
+        "limbinjury",
+        "caregiver"
+      ]
+    },
+    {
+      "id": "exposure",
+      "label": "Allergy, substance, alcohol or drugs",
+      "shortcut": false,
+      "motifs": [
+        "allergy",
+        "faceSwelling",
+        "hives",
+        "medreaction",
+        "mederror",
+        "substanceexposure",
+        "intoxication",
+        "withdrawal",
+        "substancehelp",
+        "bite"
+      ]
+    },
+    {
+      "id": "bleeding",
+      "label": "Bleeding or color change",
+      "shortcut": false,
+      "motifs": [
+        "bleeding",
+        "wound",
+        "nosebleed",
+        "stoolblood",
+        "vomitblood",
+        "bloodcough",
+        "peeBlood",
+        "vaginalbleed",
+        "bruise",
+        "jaundice",
+        "skincolor"
+      ]
+    },
+    {
+      "id": "requests",
+      "label": "Result, follow-up or service request",
+      "shortcut": false,
+      "motifs": [
+        "clinicalfollowup",
+        "medaccess",
+        "medicine",
+        "instructions",
+        "testRequest",
+        "appointment",
+        "preventive",
+        "afterprocedure",
+        "aftervaccine",
+        "caregiver"
+      ]
+    }
+  ],
+  "motifs": {
+    "fever": "Fever",
+    "chills": "Chills",
+    "sweats": "Unusual sweating",
+    "fatigue": "Unusual fatigue",
+    "weak": "General weakness",
+    "unwell": "I feel unwell without knowing why",
+    "appetite": "Loss of appetite",
+    "weight": "Weight change",
+    "swelling": "Swelling in several areas",
+    "thirst": "Unusual thirst",
+    "headache": "Headache",
+    "facepain": "Facial pain",
+    "neckpain": "Neck pain",
+    "chestpain": "Chest pain",
+    "abdpain": "Abdominal pain",
+    "pelvicpain": "Lower abdominal or pelvic pain",
+    "backpain": "Back pain",
+    "limbpain": "Arm or leg pain",
+    "jointpain": "Joint pain",
+    "bodyaches": "Whole-body aches",
+    "unlocatedpain": "Pain difficult to locate",
+    "cough": "Cough",
+    "breathless": "Difficulty breathing",
+    "wheeze": "Wheezing",
+    "throat": "Sore throat",
+    "swallow": "Difficulty swallowing",
+    "blockednose": "Stuffy or runny nose",
+    "voice": "Changed or hoarse voice",
+    "bloodcough": "Coughing up blood",
+    "choking": "Choking or inhaled object",
+    "sleepbreath": "Breathing problem during sleep",
+    "nausea": "Nausea",
+    "vomit": "Vomiting",
+    "diarrhea": "Diarrhea",
+    "constipation": "Constipation",
+    "bloat": "Abdominal bloating",
+    "reflux": "Heartburn or reflux",
+    "stoolblood": "Blood in stool or black stool",
+    "vomitblood": "Blood in vomit",
+    "jaundice": "Yellowing skin or eyes",
+    "cantdrink": "Difficulty drinking or keeping fluids down",
+    "rash": "Redness, bumps or patches",
+    "itch": "Itching",
+    "wound": "Wound or cut",
+    "skinlump": "Lump or localized swelling",
+    "bruise": "Bruise",
+    "hives": "Hives or skin reaction",
+    "burn": "Burn",
+    "bite": "Bite or sting",
+    "skinlesion": "Changing skin lesion or mole",
+    "hairnail": "Hair or nails",
+    "skincolor": "Skin color change",
+    "fall": "Fall",
+    "impact": "Accident, impact or blow",
+    "headinjury": "Blow to the head",
+    "limbinjury": "Injury to an arm, leg or joint",
+    "foreignbody": "Object lodged in or entering the body",
+    "substanceexposure": "Ingestion, inhalation or contact with a substance",
+    "heatexposure": "Exposure to heat or cold",
+    "workexposure": "Injury or exposure at work",
+    "mood": "Sadness or loss of interest",
+    "anxiety": "Anxiety or panic",
+    "sleep": "Sleep problem",
+    "mentalcrisis": "I feel in crisis",
+    "selfsafety": "I am afraid I may hurt myself",
+    "othersafety": "I am afraid someone may be hurt",
+    "perception": "I see or hear distressing things",
+    "violence": "Violence, assault or fear for my safety",
+    "sexualviolence": "Sexual assault",
+    "social": "Difficult family or social situation",
+    "substancehelp": "Need help with alcohol or drugs",
+    "caregiver": "Difficulty caring for a loved one or child",
+    "medicine": "Question about a medication",
+    "missedmed": "Missed dose",
+    "medaccess": "Unable to obtain my medication",
+    "mederror": "Wrong dose or medication",
+    "medreaction": "Possible medication reaction",
+    "aftervaccine": "Problem after vaccination",
+    "afterprocedure": "Problem after surgery or care",
+    "medicaldevice": "Problem with a tube, catheter, dressing or other device",
+    "knowncondition": "A known condition has changed or worsened",
+    "instructions": "My care team asked me to report this problem",
+    "clinicalfollowup": "Question about a result or follow-up",
+    "palpitations": "Fast, strong or irregular heartbeat",
+    "faint": "Fainting or loss of consciousness",
+    "nearFaint": "Feeling about to faint",
+    "pressure": "Unusual blood pressure reading",
+    "limbswell": "Swollen arm or leg",
+    "coldlimb": "Arm or leg has become cold or changed color",
+    "dizzy": "Dizziness or vertigo",
+    "balance": "Difficulty walking or maintaining balance",
+    "confusion": "Confusion or unusual behavioral change",
+    "speech": "New difficulty speaking or understanding",
+    "oneside": "Weakness on one side of the body",
+    "numb": "Numbness or tingling",
+    "seizure": "Seizure or uncontrolled movements",
+    "memory": "Memory problem",
+    "sleepy": "Difficulty staying awake",
+    "stiffness": "Stiffness",
+    "mobility": "Difficulty moving or bearing weight",
+    "visionchange": "Changed or reduced vision",
+    "eyepain": "Eye pain",
+    "redEye": "Red or irritated eye",
+    "eyeDischarge": "Eye discharge",
+    "eyeInjury": "Object, substance or injury to the eye",
+    "doublevision": "Double vision",
+    "swolleneyelid": "Swollen eyelid",
+    "earpain": "Earache",
+    "hearing": "Reduced hearing",
+    "tinnitus": "Ringing or buzzing in the ear",
+    "earDischarge": "Ear discharge",
+    "nosebleed": "Nosebleed",
+    "tooth": "Painful tooth or gum",
+    "mouth": "Sore, lump or swelling in the mouth",
+    "peePain": "Burning or pain during urination",
+    "peeOften": "More frequent urination",
+    "peeBlood": "Blood in urine",
+    "peeLess": "Reduced or difficult urination",
+    "peeLeak": "Urinary leakage",
+    "flank": "Pain at the side of the back",
+    "period": "Unusual periods",
+    "vaginalbleed": "Vaginal bleeding",
+    "genital": "Genital pain, swelling or lesion",
+    "genitaldischarge": "Unusual discharge",
+    "sexualexposure": "Concern after sexual contact",
+    "contraception": "Contraception question",
+    "breast": "Breast pain, lump or change",
+    "pregPossible": "Possible pregnancy or test question",
+    "pregConcern": "Problem during pregnancy",
+    "fetalMovement": "Change in baby's movements",
+    "laborSymptoms": "Contractions or fluid leakage",
+    "postpartum": "Problem after childbirth",
+    "breastfeed": "Breastfeeding difficulty",
+    "childConcern": "Unusual behavior or condition in a child",
+    "feeding": "Drinking or eating less",
+    "fewerDiapers": "Fewer wet diapers than usual",
+    "crying": "Unusual crying",
+    "growth": "Growth or development",
+    "allergy": "Possible allergic reaction",
+    "faceSwelling": "Swelling of face, lips or tongue",
+    "intoxication": "Feeling unwell after alcohol or drugs",
+    "withdrawal": "Feeling unwell after reducing or stopping a substance",
+    "bleeding": "Bleeding from an unknown source",
+    "testRequest": "Question about an investigation",
+    "appointment": "Appointment or follow-up question",
+    "preventive": "Prevention, screening or vaccination"
+  },
+  "guide": [
+    [
+      "A body area",
+      [
+        "eyes",
+        "ear",
+        "heart",
+        "digestive",
+        "sexual",
+        "urinary",
+        "limbs",
+        "skin",
+        "neuro"
+      ]
+    ],
+    [
+      "I feel generally unwell",
+      [
+        "general"
+      ]
+    ],
+    [
+      "Accident, exposure or care",
+      [
+        "injury",
+        "exposure",
+        "care"
+      ]
+    ],
+    [
+      "Mood or safety",
+      [
+        "mental"
+      ]
+    ],
+    [
+      "Pregnancy or child",
+      [
+        "pregnancy",
+        "child"
+      ]
+    ],
+    [
+      "Medication or follow-up",
+      [
+        "care",
+        "requests"
+      ]
+    ]
+  ]
+}

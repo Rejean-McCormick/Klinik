@@ -1,0 +1,243 @@
+{
+  "scope": "synthetic",
+  "version": "fixture/1",
+  "features": {
+    "a": {
+      "group": "a"
+    },
+    "b": {
+      "group": "b"
+    },
+    "b_repeat": {
+      "group": "b"
+    }
+  },
+  "conditions": [
+    {
+      "id": "A",
+      "label": "Fictional condition A",
+      "branch": "I",
+      "prior": 0.2,
+      "rules": {
+        "a": {
+          "present": {
+            "kind": "formal_exclusion",
+            "source": "fixture:fictional/1"
+          },
+          "absent": {
+            "kind": "likelihood_ratio",
+            "value": 1,
+            "source": "fixture:fictional/1"
+          }
+        },
+        "b": {
+          "present": {
+            "kind": "likelihood_ratio",
+            "value": 1,
+            "source": "fixture:fictional/1"
+          },
+          "absent": {
+            "kind": "likelihood_ratio",
+            "value": 1,
+            "source": "fixture:fictional/1"
+          }
+        },
+        "b_repeat": {
+          "present": {
+            "kind": "likelihood_ratio",
+            "value": 1,
+            "source": "fixture:fictional/1"
+          },
+          "absent": {
+            "kind": "likelihood_ratio",
+            "value": 1,
+            "source": "fixture:fictional/1"
+          }
+        }
+      }
+    },
+    {
+      "id": "B",
+      "label": "Fictional condition B",
+      "branch": "I",
+      "prior": 0.1,
+      "rules": {
+        "a": {
+          "present": {
+            "kind": "formal_exclusion",
+            "source": "fixture:fictional/1"
+          },
+          "absent": {
+            "kind": "likelihood_ratio",
+            "value": 1,
+            "source": "fixture:fictional/1"
+          }
+        },
+        "b": {
+          "present": {
+            "kind": "likelihood_ratio",
+            "value": 1,
+            "source": "fixture:fictional/1"
+          },
+          "absent": {
+            "kind": "likelihood_ratio",
+            "value": 1,
+            "source": "fixture:fictional/1"
+          }
+        },
+        "b_repeat": {
+          "present": {
+            "kind": "likelihood_ratio",
+            "value": 1,
+            "source": "fixture:fictional/1"
+          },
+          "absent": {
+            "kind": "likelihood_ratio",
+            "value": 1,
+            "source": "fixture:fictional/1"
+          }
+        }
+      }
+    },
+    {
+      "id": "C",
+      "label": "Fictional condition C",
+      "branch": "II",
+      "prior": 0.1,
+      "rules": {
+        "a": {
+          "present": {
+            "kind": "likelihood_ratio",
+            "value": 0.1,
+            "source": "fixture:fictional/1"
+          },
+          "absent": {
+            "kind": "likelihood_ratio",
+            "value": 1,
+            "source": "fixture:fictional/1"
+          }
+        },
+        "b": {
+          "present": {
+            "kind": "likelihood_ratio",
+            "value": 0.1,
+            "source": "fixture:fictional/1"
+          },
+          "absent": {
+            "kind": "likelihood_ratio",
+            "value": 1,
+            "source": "fixture:fictional/1"
+          }
+        },
+        "b_repeat": {
+          "present": {
+            "kind": "likelihood_ratio",
+            "value": 0.1,
+            "source": "fixture:fictional/1"
+          },
+          "absent": {
+            "kind": "likelihood_ratio",
+            "value": 1,
+            "source": "fixture:fictional/1"
+          }
+        }
+      }
+    },
+    {
+      "id": "D",
+      "label": "Fictional condition D",
+      "branch": "II",
+      "prior": 0.1,
+      "rules": {
+        "a": {
+          "present": {
+            "kind": "likelihood_ratio",
+            "value": 3,
+            "source": "fixture:fictional/1"
+          },
+          "absent": {
+            "kind": "likelihood_ratio",
+            "value": 1,
+            "source": "fixture:fictional/1"
+          }
+        },
+        "b": {
+          "present": {
+            "kind": "likelihood_ratio",
+            "value": 4,
+            "source": "fixture:fictional/1"
+          },
+          "absent": {
+            "kind": "likelihood_ratio",
+            "value": 1,
+            "source": "fixture:fictional/1"
+          }
+        },
+        "b_repeat": {
+          "present": {
+            "kind": "likelihood_ratio",
+            "value": 4,
+            "source": "fixture:fictional/1"
+          },
+          "absent": {
+            "kind": "likelihood_ratio",
+            "value": 1,
+            "source": "fixture:fictional/1"
+          }
+        }
+      }
+    },
+    {
+      "id": "E",
+      "label": "Fictional condition E",
+      "branch": "III",
+      "prior": null,
+      "rules": {}
+    },
+    {
+      "id": "F",
+      "label": "Fictional condition F",
+      "branch": "III",
+      "prior": 0.02,
+      "critical": true,
+      "rules": {
+        "a": {
+          "present": {
+            "kind": "likelihood_ratio",
+            "value": 0.1,
+            "source": "fixture:fictional/1"
+          },
+          "absent": {
+            "kind": "likelihood_ratio",
+            "value": 1,
+            "source": "fixture:fictional/1"
+          }
+        },
+        "b": {
+          "present": {
+            "kind": "likelihood_ratio",
+            "value": 0.1,
+            "source": "fixture:fictional/1"
+          },
+          "absent": {
+            "kind": "likelihood_ratio",
+            "value": 1,
+            "source": "fixture:fictional/1"
+          }
+        },
+        "b_repeat": {
+          "present": {
+            "kind": "likelihood_ratio",
+            "value": 0.1,
+            "source": "fixture:fictional/1"
+          },
+          "absent": {
+            "kind": "likelihood_ratio",
+            "value": 1,
+            "source": "fixture:fictional/1"
+          }
+        }
+      }
+    }
+  ]
+}

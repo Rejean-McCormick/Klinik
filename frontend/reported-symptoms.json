@@ -1,0 +1,156 @@
+{
+  "version": "1.0.0",
+  "scale": {
+    "id": "medikristal.reported-intensity/1.0",
+    "labels": {
+      "1": "Mild",
+      "2": "Moderate",
+      "3": "Strong",
+      "4": "Very strong"
+    }
+  },
+  "regions": {
+    "tete": "Head and face",
+    "cou": "Neck",
+    "thorax": "Chest",
+    "ventre": "Abdomen",
+    "bassin": "Pelvis",
+    "dos": "Back",
+    "bras-gauche": "Left arm",
+    "bras-droit": "Right arm",
+    "main-gauche": "Left hand",
+    "main-droite": "Right hand",
+    "jambe-gauche": "Left leg",
+    "jambe-droite": "Right leg",
+    "pied-gauche": "Left foot",
+    "pied-droit": "Right foot"
+  },
+  "localized": {
+    "saignement": {
+      "label": "Bleeding",
+      "qualifiers": {
+        "continu": "Continuous",
+        "par-moments": "Intermittent",
+        "arrete": "Stopped"
+      }
+    },
+    "douleur": {
+      "label": "Pain",
+      "qualifiers": {
+        "brulure": "Burning",
+        "pression": "Pressure",
+        "elancement": "Sharp pain",
+        "sourde": "Dull pain"
+      }
+    },
+    "demangeaisons": {
+      "label": "Itching",
+      "qualifiers": {
+        "continues": "Continuous",
+        "par-moments": "Intermittent"
+      }
+    },
+    "spasmes-crampes": {
+      "label": "Spasms or cramps",
+      "qualifiers": {
+        "spasmes": "Spasms",
+        "crampes": "Cramps",
+        "les-deux": "Both"
+      }
+    },
+    "anomalie": {
+      "label": "Abnormality",
+      "qualifiers": {
+        "gonflement": "Swelling",
+        "bosse": "Lump",
+        "decoloration": "Color change",
+        "deformation": "Deformity"
+      }
+    },
+    "blessure": {
+      "label": "Wound or injury",
+      "qualifiers": {
+        "plaie": "Wound",
+        "coup": "Blow or impact",
+        "brulure": "Burning"
+      }
+    }
+  },
+  "general": {
+    "fievre": {
+      "label": "Fever",
+      "qualifiers": {
+        "mesuree": "Measured",
+        "ressentie": "Perceived"
+      }
+    },
+    "fatigue": {
+      "label": "Fatigue",
+      "qualifiers": {
+        "continue": "Continuous",
+        "par-moments": "Intermittent"
+      }
+    },
+    "nausee-vomissements": {
+      "label": "Nausea or vomiting",
+      "qualifiers": {
+        "nausee": "Nausea",
+        "vomissements": "Vomiting",
+        "les-deux": "Both"
+      }
+    },
+    "etourdissements": {
+      "label": "Dizziness",
+      "qualifiers": {
+        "tete-legere": "Lightheadedness",
+        "tourne": "Spinning sensation"
+      }
+    },
+    "nervosite-agitation": {
+      "label": "Nervousness or agitation",
+      "qualifiers": {
+        "nervosite": "Nervousness",
+        "agitation": "Agitation",
+        "les-deux": "Both"
+      }
+    },
+    "confusion": {
+      "label": "Confusion",
+      "qualifiers": {
+        "desorientation": "Disorientation",
+        "pensees-confuses": "Confused thoughts"
+      }
+    },
+    "blessure": {
+      "label": "Wound or injury",
+      "qualifiers": {
+        "plaie": "Wound",
+        "coup": "Blow or impact",
+        "brulure": "Burning"
+      }
+    },
+    "toux": {
+      "label": "Cough",
+      "qualifiers": {
+        "seche": "Dry",
+        "avec-secretions": "With secretions"
+      }
+    },
+    "respiration": {
+      "label": "Difficulty breathing",
+      "qualifiers": {
+        "au-repos": "At rest",
+        "en-activite": "During activity"
+      }
+    },
+    "frissons": {
+      "label": "Chills"
+    },
+    "faiblesse": {
+      "label": "Weakness"
+    },
+    "diarrhee": {
+      "label": "Diarrhea"
+    }
+  }
+}

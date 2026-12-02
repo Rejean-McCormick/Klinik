@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Klinik — engineering console</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="brand">
+      <strong>Klinik</strong>
+      <span id="mode-badge" class="badge">not connected</span>
+      <span id="case-badge" class="badge subtle">no case</span>
+    </div>
+    <div class="session">
+      <label for="token">Local token</label>
+      <input id="token" type="password" autocomplete="off" placeholder="Bearer token">
+      <button id="connect">Connect</button>
+      <button id="disconnect" class="secondary">Disconnect</button>
+    </div>
+  </header>
+
+  <nav aria-label="Workflows" class="tabs">
+    <a href="/episodes">Episodes</a>
+    <button data-view="patient" aria-pressed="true">Patient</button>
+    <button data-view="professional">Professional</button>
+    <button data-view="admin">Administration</button>
+    <button data-view="science">Science</button>
+    <button data-view="ops">Operations</button>
+    <button data-view="api">API</button>
+  </nav>
+
+  <main id="main">
+    <section id="alerts" aria-live="polite" aria-atomic="true"></section>
+
+    <section data-panel="patient">
+      <h1 tabindex="-1">Synthetic patient workflow</h1>
+      <p class="muted">States come from the server. <code>unknown</code>, <code>absent</code> et <code>not_assessed</code> remain distinct.</p>
+      <div class="grid">
+        <article>
+          <h2>Case</h2>
+          <label>Subject UUID <input id="subject" value="00000000-0000-4000-8000-000000000003"></label>
+          <div class="actions"><button id="create-case">Create and activate</button><button id="list-cases" class="secondary">List</button><button id="refresh-case" class="secondary">Reload</button></div>
+          <pre id="case-out" aria-label="Current case"></pre>
+        </article>
+        <article>
+          <h2>Observation SYN-T1</h2>
+          <label>State
+            <select id="obs-presence"><option>present</option><option>absent</option><option>unknown</option><option>not_assessed</option></select>
+          </label>
+          <label>Boolean value <select id="obs-value"><option value="true">true</option><option value="false">false</option></select></label>
+          <div class="actions"><button id="add-observation">Add</button><button id="list-observations" class="secondary">List</button></div>
+          <pre id="obs-out"></pre>
+        </article>
+        <article>
+          <h2>Hypotheses</h2>
+          <div class="actions"><button id="evaluate">Evaluate</button><button id="reload-evaluation" class="secondary">Reload</button></div>
+          <pre id="evaluation-out"></pre>
+        </article>
+        <article>
+          <h2>Next actions</h2>
+          <button id="load-proposals">List proposals</button>
+          <pre id="proposal-out"></pre>
+        </article>
+      </div>
+    </section>
+
+    <section data-panel="professional" hidden>
+      <h1 tabindex="-1">Professional workflow</h1>
+      <div class="grid">
+        <article>
+          <h2>Workflow</h2>
+          <div class="actions"><button id="create-workflow">Create</button><button id="list-workflows" class="secondary">List</button></div>
+          <label>Action
+            <select id="workflow-action"><option>start</option><option>pause</option><option>resume</option><option>cancel</option></select>
+          </label>
+          <button id="transition-workflow">Apply transition</button>
+          <pre id="workflow-out"></pre>
+        </article>
+        <article>
+          <h2>Treatment options</h2>
+          <div class="actions"><button id="treatments">Evaluate</button><button id="load-treatments" class="secondary">List</button></div>
+          <pre id="treatment-out"></pre>
+        </article>
+        <article>
+          <h2>Follow-up</h2>
+          <div class="actions"><button id="create-followup">Create task</button><button id="load-followups" class="secondary">List</button></div>
+          <pre id="followup-out"></pre>
+        </article>
+        <article>
+          <h2>Care plans</h2>
+          <div class="actions"><button id="create-care-plan">Create plan</button><button id="load-care-plans" class="secondary">List</button></div>
+          <pre id="care-plan-out"></pre>
+        </article>
+      </div>
+    </section>
+
+    <section data-panel="admin" hidden>
+      <h1 tabindex="-1">Administration and resources</h1>
+      <div class="grid">
+        <article>
+          <h2>Sites</h2>
+          <div class="actions"><button id="create-site">Create synthetic site</button><button id="list-sites" class="secondary">List</button></div>
+          <pre id="site-out"></pre>
+        </article>
+        <article>
+          <h2>Configuration</h2>
+          <div class="actions"><button id="load-config">Read</button><button id="load-capabilities" class="secondary">Capabilities</button></div>
+          <pre id="config-out"></pre>
+          <pre id="capabilities-out"></pre>
+        </article>
+        <article>
+          <h2>Resources</h2>
+          <button id="list-resources">List</button>
+          <pre id="resource-out"></pre>
+        </article>
+        <article>
+          <h2>Procedure catalog</h2>
+          <button id="list-procedures">List</button>
+          <pre id="procedure-out"></pre>
+        </article>
+        <article>
+          <h2>Local capabilities</h2>
+          <button id="list-resource-capabilities">List</button>
+          <pre id="resource-capability-out"></pre>
+        </article>
+        <article>
+          <h2>Costs</h2>
+          <button id="list-costs">List</button>
+          <pre id="cost-out"></pre>
+        </article>
+      </div>
+    </section>
+
+    <section data-panel="science" hidden>
+      <h1 tabindex="-1">Science workspace</h1>
+      <div class="grid">
+        <article><h2>Concepts</h2><button id="load-concepts">List</button><pre id="concepts-out"></pre></article>
+        <article><h2>Assertions</h2><button id="load-assertions">List</button><pre id="assertions-out"></pre></article>
+        <article><h2>Evidence</h2><button id="load-evidence">List</button><pre id="evidence-out"></pre></article>
+        <article><h2>Models</h2><button id="load-models">List</button><pre id="models-out"></pre></article>
+        <article><h2>Protocols</h2><button id="load-protocols">List</button><pre id="protocols-out"></pre></article>
+        <article><h2>Optimization policies</h2><button id="load-policies">List</button><pre id="policies-out"></pre></article>
+        <article><h2>Sources</h2><button id="load-sources">List</button><pre id="sources-out"></pre></article>
+        <article><h2>Contributions</h2><button id="load-contributions">List</button><pre id="contrib-out"></pre></article>
+      </div>
+    </section>
+
+    <section data-panel="ops" hidden>
+      <h1 tabindex="-1">Operations</h1>
+      <p>Ambiguous operations remain persisted in <code>reconciling</code>. Reloading triggers no automatic resend.</p>
+      <div class="grid">
+        <article>
+          <h2>Operation</h2>
+          <label>Operation UUID <input id="operation-id"></label>
+          <button id="load-operation">Read</button>
+          <pre id="operation-out"></pre>
+        </article>
+        <article>
+          <h2>Server status</h2>
+          <button id="load-health">Health</button>
+          <pre id="health-out"></pre>
+        </article>
+      </div>
+    </section>
+
+    <section data-panel="api" hidden>
+      <h1 tabindex="-1">OpenAPI explorer</h1>
+      <p class="muted">The 80 contract operations are loaded from <code>/openapi.json</code>. Mutations require their actual preconditions.</p>
+      <div class="api-layout">
+        <aside>
+          <label>Filter <input id="api-filter" placeholder="cases, workflow, import…"></label>
+          <div id="api-operation-list" class="operation-list" role="list"></div>
+        </aside>
+        <article>
+          <h2 id="api-title">Select an operation</h2>
+          <p id="api-meta" class="muted"></p>
+          <label>Path <input id="api-path" spellcheck="false"></label>
+          <label>Query string <input id="api-query" spellcheck="false" placeholder="q=SYN&amp;limit=20"></label>
+          <label>If-Match <input id="api-match" spellcheck="false" placeholder="1"></label>
+          <label>JSON body
+            <textarea id="api-body" rows="14" spellcheck="false" placeholder="{}"></textarea>
+          </label>
+          <div class="actions"><button id="api-execute">Execute</button><button id="api-clear" class="secondary">Clear</button></div>
+          <pre id="api-result"></pre>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

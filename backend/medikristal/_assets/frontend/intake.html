@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Klinik · Intake</title>
+  <link rel="stylesheet" href="/episodes.css">
+  <link rel="stylesheet" href="/symptom-board.css">
+  <script src="/symptom-board.js" defer></script>
+  <script src="/intake.js" defer></script>
+</head>
+<body>
+  <header class="top"><a href="/episodes">Klinik</a><a href="#aide">Need urgent help</a></header>
+  <main>
+    <nav class="page-heading" aria-label="Workspaces">
+      <button type="button" data-action="new">New intake</button>
+      <button type="button" data-action="list" hidden>My intakes</button>
+      <button type="button" data-action="queue" hidden>Review queue</button>
+      <a href="/episodes?atelier=1">Simulation workspace</a>
+      <button type="button" data-action="auth">Sign in</button>
+    </nav>
+    <p id="practice" class="meta" hidden>Local workspace · fictional scenarios.</p>
+    <p id="feedback" class="feedback" role="status" hidden></p>
+    <section id="choices" class="panel" aria-labelledby="heading">
+      <h1 id="heading">What brings you here today?</h1>
+    </section>
+    <div id="recueil-raccourci" class="actions" aria-label="Current selection" hidden></div>
+    <section id="selection" class="panel" aria-labelledby="selection-heading" hidden></section>
+    <section id="aide" class="panel">
+      <h2>Need urgent help</h2>
+      <p>If you are in a facility, alert staff on site.</p>
+      <a href="https://www.quebec.ca/securite-situations-urgence/urgence-9-1-1/quand-et-comment-utiliser-le-911-au-quebec">Quebec · When to call 911</a>
+      <a href="tel:911">Call 911 in Quebec</a>
+    </section>
+  </main>
+</body>
+</html>

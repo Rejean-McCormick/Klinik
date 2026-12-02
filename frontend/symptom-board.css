@@ -1,0 +1,48 @@
+.finding-section { padding: 1rem 0; border-top: 1px solid #d7e4de; }
+.finding-section h2, .finding-section h3 { margin: 0 0 .65rem; }
+.finding-layout { display: grid; grid-template-columns: minmax(14rem, 1fr) minmax(0, 1.5fr); gap: 1rem; }
+.body-panel { border-radius: 12px; background: #edf5f1; padding: .7rem; }
+.body-panel .finding-actions { justify-content: center; }
+.body-map { width: min(100%, 220px); height: 350px; margin: auto; position: relative; }
+.body-figure { position: absolute; inset: 0; pointer-events: none; }
+.body-figure i { display: block; position: absolute; background: #b6d6c9; border-radius: 32%; }
+.body-figure i:nth-child(1) { left: 41%; top: 4%; width: 18%; height: 15%; border-radius: 50%; }
+.body-figure i:nth-child(2) { left: 45%; top: 18%; width: 10%; height: 13%; }
+.body-figure i:nth-child(3) { left: 32%; top: 27%; width: 36%; height: 30%; }
+.body-figure i:nth-child(4) { left: 34%; top: 52%; width: 32%; height: 17%; }
+.body-figure i:nth-child(5), .body-figure i:nth-child(6) { top: 28%; width: 11%; height: 40%; }
+.body-figure i:nth-child(5) { left: 21%; transform: rotate(15deg); }
+.body-figure i:nth-child(6) { right: 21%; transform: rotate(-15deg); }
+.body-figure i:nth-child(7), .body-figure i:nth-child(8) { top: 64%; width: 14%; height: 34%; }
+.body-figure i:nth-child(7) { left: 33%; transform: rotate(5deg); }
+.body-figure i:nth-child(8) { right: 33%; transform: rotate(-5deg); }
+.body-spot { position: absolute; left: var(--x,50%); top: var(--y); transform: translate(-50%,-50%); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; }
+.body-spot i { width: 14px; height: 14px; border: 2px solid #165a4d; border-radius: 50%; background: white; }
+.body-spot.marked i { background: #73caaf; }
+.body-spot[aria-pressed="true"] i { background: #145b4f; border-color: white; box-shadow: 0 0 0 3px #145b4f; }
+[data-value="tete"] { --y: 10%; } [data-value="cou"] { --y: 23%; }
+[data-value="thorax"] { --y: 36%; } [data-value="ventre"] { --y: 49%; }
+[data-value="dos"] { --y: 39%; } [data-value="bassin"] { --y: 62%; }
+.body-spot[data-value^="bras-"] { --y: 42%; } .body-spot[data-value^="main-"] { --y: 64%; }
+.body-spot[data-value^="jambe-"] { --y: 80%; } .body-spot[data-value^="pied-"] { --y: 94%; }
+[data-view="face"] [data-value="bras-droit"], [data-view="dos"] [data-value="bras-gauche"] { --x: 26%; }
+[data-view="face"] [data-value="bras-gauche"], [data-view="dos"] [data-value="bras-droit"] { --x: 74%; }
+[data-view="face"] [data-value="main-droite"], [data-view="dos"] [data-value="main-gauche"] { --x: 17%; }
+[data-view="face"] [data-value="main-gauche"], [data-view="dos"] [data-value="main-droite"] { --x: 83%; }
+[data-view="face"] [data-value="jambe-droite"], [data-view="dos"] [data-value="jambe-gauche"] { --x: 39%; }
+[data-view="face"] [data-value="jambe-gauche"], [data-view="dos"] [data-value="jambe-droite"] { --x: 61%; }
+[data-view="face"] [data-value="pied-droit"], [data-view="dos"] [data-value="pied-gauche"] { --x: 36%; }
+[data-view="face"] [data-value="pied-gauche"], [data-view="dos"] [data-value="pied-droit"] { --x: 64%; }
+.finding-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+.finding-actions button, #recueil-raccourci button, #body-zone { min-height: 44px; }
+.finding-actions [aria-pressed="true"] { background-color: #12584b; border-color: #12584b; color: #fff; }
+#body-zone { display: block; max-width: 100%; margin: .4rem 0 .8rem; }
+.finding-detail { margin-top: .7rem; background: #f0f6f2; border-radius: .65rem; padding: .85rem; }
+.finding-detail h4 { margin: .65rem 0 .4rem; }
+.finding-list { list-style: none; padding: 0; }
+.finding-row { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; justify-content: space-between; padding: .55rem 0; border-bottom: 1px solid #d7e4de; }
+.finding-row span { display: block; }
+#recueil-raccourci { position: sticky; bottom: 0; z-index: 3; padding: .5rem; background: #eaf4ef; border: 1px solid #b1cec3; border-radius: .6rem; box-shadow: 0 1px 8px #17322524; }
+#recueil-raccourci[hidden] { display: none; }
+#selection-heading, .finding-detail, .finding-actions button { scroll-margin-bottom: 5rem; }
+@media(max-width:665px) { .finding-layout { grid-template-columns: 1fr; } }
