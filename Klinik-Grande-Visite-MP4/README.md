@@ -1,0 +1,3 @@
+# Klinik — Complete Grand Tour MP4
+
+Double-click `Render-Grande-Visite.cmd`, or run `Render-Grande-Visite.ps1` in PowerShell 7. The default Studio installation is `C:\mycode\VISITE_STUDIO`; override with `-Studio` if required. The native Studio engine renders the 24 original scenes in one 1920x1080 MP4 with the existing French Canadian Sylvie Edge Neural narration. Internet access is needed for voice synthesis and any missing dependencies. The video, optional SRT and production JSON are saved directly in Downloads. The recorded replay is served temporarily on loopback, then stopped. No library import, live Klinik, patient database, token, Git or public publication is involved. This is an experimental demonstration using fictional observations, not clinical advice.

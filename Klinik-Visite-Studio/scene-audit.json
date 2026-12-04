@@ -1,0 +1,74 @@
+[
+  {
+    "scene": 1,
+    "title": "A reference workspace",
+    "retained": 9,
+    "all_active": 0,
+    "filtered": 9,
+    "excluded": 0,
+    "release_sha256": "adae4f223ed709742163f680dda521ef41695c26f02e030aceefff8c15ff608d"
+  },
+  {
+    "scene": 2,
+    "title": "The complete annotated corpus",
+    "retained": 12880,
+    "all_active": 0,
+    "filtered": 12880,
+    "excluded": 0,
+    "release_sha256": "adae4f223ed709742163f680dda521ef41695c26f02e030aceefff8c15ff608d"
+  },
+  {
+    "scene": 3,
+    "title": "First observation: sinusitis",
+    "retained": 12880,
+    "all_active": 56,
+    "filtered": 56,
+    "excluded": 0,
+    "release_sha256": "adae4f223ed709742163f680dda521ef41695c26f02e030aceefff8c15ff608d"
+  },
+  {
+    "scene": 4,
+    "title": "Second observation: hearing impairment",
+    "retained": 12880,
+    "all_active": 8,
+    "filtered": 8,
+    "excluded": 0,
+    "release_sha256": "adae4f223ed709742163f680dda521ef41695c26f02e030aceefff8c15ff608d"
+  },
+  {
+    "scene": 5,
+    "title": "Third observation: failure to thrive",
+    "retained": 12880,
+    "all_active": 3,
+    "filtered": 3,
+    "excluded": 0,
+    "release_sha256": "adae4f223ed709742163f680dda521ef41695c26f02e030aceefff8c15ff608d"
+  },
+  {
+    "scene": 6,
+    "title": "Inspect the source evidence",
+    "retained": 12880,
+    "all_active": 3,
+    "filtered": 3,
+    "excluded": 0,
+    "release_sha256": "adae4f223ed709742163f680dda521ef41695c26f02e030aceefff8c15ff608d"
+  },
+  {
+    "scene": 7,
+    "title": "Fourth observation: an empty documentary filter",
+    "retained": 12880,
+    "all_active": 0,
+    "filtered": 0,
+    "excluded": 0,
+    "release_sha256": "adae4f223ed709742163f680dda521ef41695c26f02e030aceefff8c15ff608d"
+  },
+  {
+    "scene": 8,
+    "title": "Return to the preceding snapshot",
+    "retained": 12880,
+    "all_active": 3,
+    "filtered": 3,
+    "excluded": 0,
+    "release_sha256": "adae4f223ed709742163f680dda521ef41695c26f02e030aceefff8c15ff608d"
+  }
+]

@@ -1,0 +1,89 @@
+{
+  "files": [
+    {
+      "path": "Klinik-Pathos-Visite-Pack.zip",
+      "sha256": "de224824b44a9af8e266b6325492acc14256e2f407e7f2e45e46d6bc609c8980",
+      "bytes": 2745
+    },
+    {
+      "path": "README.md",
+      "sha256": "2a9258368f26170ed933c567ff50530b2932789d12d24e6ea95ee23b0af486c6",
+      "bytes": 1588
+    },
+    {
+      "path": "Start-Visite.cmd",
+      "sha256": "f85cbf1020e56158ddf77995db4abcb1508370355b0ddef77f71503fdc812910",
+      "bytes": 233
+    },
+    {
+      "path": "scene-audit.json",
+      "sha256": "ad5f5f35f664194c264eacbc99f20b458f97c5275dc70e7b44eb4ad835c815f1",
+      "bytes": 1967
+    },
+    {
+      "path": "serve.py",
+      "sha256": "5c1f5f3ee2c0c25a1842f314f443b198ebbe75a392ffe5150faa79c2b6e2d09b",
+      "bytes": 1870
+    },
+    {
+      "path": "web/episodes.css",
+      "sha256": "d95af312d16e42f76012e313b99eed7a8be815c02f7b7b7ce72751a9c1ffdf38",
+      "bytes": 5358
+    },
+    {
+      "path": "web/konstellation-layout.mjs",
+      "sha256": "de5b91bb77a97c5d94befa9889a84225c87b300cc5058b6ccc4b730c952e6d54",
+      "bytes": 1504
+    },
+    {
+      "path": "web/pathology-demo.css",
+      "sha256": "26516b27ab04dc18bdcc23d99048466b7ca77b7753e134877811439e5e462753",
+      "bytes": 5005
+    },
+    {
+      "path": "web/replay.mjs",
+      "sha256": "c25e45f8080a6a4efbade06255b615ebae9bf12655643f441c91c9816e1375ca",
+      "bytes": 7320
+    },
+    {
+      "path": "web/scene-01.html",
+      "sha256": "a0a6bd5a05c2a04aede7e6bc10df56d45b692783218100eb2d259c133d19bbe2",
+      "bytes": 13043
+    },
+    {
+      "path": "web/scene-02.html",
+      "sha256": "cffe0d30305d8180af6411a1bc5f5fc19484d2011ef44f26fb02ab17cc2de069",
+      "bytes": 12948
+    },
+    {
+      "path": "web/scene-03.html",
+      "sha256": "a072407d78fedd63453c6018814bd9c8a676173b202041a39d705e4b3289ec23",
+      "bytes": 16266
+    },
+    {
+      "path": "web/scene-04.html",
+      "sha256": "d6ccf6da3860e58a4413fda08fa634372537a7797b24a6e5e632c45e32ff8dc9",
+      "bytes": 20027
+    },
+    {
+      "path": "web/scene-05.html",
+      "sha256": "2a9f82cf9197393874c5513a66c033baf801130602a81f0c454d453548d082f7",
+      "bytes": 12951
+    },
+    {
+      "path": "web/scene-06.html",
+      "sha256": "46ac67171ed5bd377bec95c849e15afe7b8af3f4456c6072061c275fc04d4074",
+      "bytes": 12956
+    },
+    {
+      "path": "web/scene-07.html",
+      "sha256": "b184a05ecb2bc389a1e2f3ba60fc9b7a5ae2fdf95b3c6c296ab998403cbbb5af",
+      "bytes": 5129
+    },
+    {
+      "path": "web/scene-08.html",
+      "sha256": "dedc636fbd6225dce56ad39f31eec049f12eed78428de6799acbdb3526e027ca",
+      "bytes": 12958
+    }
+  ]
+}

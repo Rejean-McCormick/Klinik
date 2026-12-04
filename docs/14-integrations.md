@@ -25,6 +25,10 @@ Une hypothèse calculée n'est pas une Condition confirmée. Une proposition de 
 
 CQL/ELM : conserver source, compilation, dépendances terminologiques et version du moteur. Aucun support « tout CQL » sans tests. Les capacités sélectionnées font l'objet de fixtures positives/négatives. Les serveurs Snowstorm/HAPI et CQF sont des composants candidats, pas des dépendances déjà qualifiées de MediKristal.
 
+## Current Pathos integration (2026-12-03)
+
+The opt-in `medikristal.pathos_adapter` reads the private Pathos Medical 02 evidence store and the Staging 01 v11 rehearsal through the pinned Integration Pack. The separate authenticated development-only [Pathos workshop](PATHOS_WORKSHOP.md) consumes Medical 02 through the adapter; it does not expose clinical routes, export, identity admission, clinical inference or publication. See [the current integration contract](PATHOS_INTEGRATION.md). The historical export status below remains unchanged.
+
 ## État de l’intégration Kristal
 
 La spécification 1.1 conserve un historique issu du Framework 5.0.0-rc.2. Ce profil historique ne sert pas de base à un nouvel export. L’API 0.2.0 déclare `kristal_export` et `fhir_partner` non configurés. La route `POST /api/v1/knowledge/exports` vérifie la release puis enregistre une opération échouée avec `capability_unavailable`. Le registre et l’export évolueront ensemble lors de l’implémentation. Voir [l’état du 27 novembre](ETAT_2026-11-27.md).

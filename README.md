@@ -14,7 +14,7 @@ On Windows, with Docker Desktop and PowerShell 7, run `Lancer-Klinik.cmd` or `pw
 
 ## Architecture
 
-Kristal Pathologie (Kristal Pathology) is an external knowledge reference in the public Kristal collection. Klinik will consume it read-only, with version and provenance information. It will keep private patient observations separate and calculate a reversible logical and probabilistic projection. The Konstellation layout engine visualizes this projection. The actual Kristal Pathologie is not supplied in this repository; the current prototype uses only six fictional conditions.
+Pathos (formerly Kristal Pathologie) is the external medical knowledge reference intended for the public Kristal collection. The installed private candidate releases, Pathos Staging 01 and Medical 02, can be read through the opt-in [Pathos integration adapter](docs/PATHOS_INTEGRATION.md). The pinned Kristal Integration Pack supplies the v11 derived read-view; candidate identities are not admitted mappings. Klinik owns private observations and reversible reasoning projections. Konstellation visualizes the fictional cumulative prototype, which still uses six fictional conditions. A separate opt-in [Pathos evidence workshop](docs/PATHOS_WORKSHOP.md) now connects the real private candidate reference to Klinik’s cumulative documentary projection and the existing Konstellation layout. The [Konstellation semantic navigation rehearsal](docs/PATHOS_KONSTELLATION.md) adds source-classification browsing, bounded family aggregates and native comparison/trace perspectives. No live clinical reasoning or public Pathos release is enabled.
 
 ```sh
 # Core demonstration without a network or database

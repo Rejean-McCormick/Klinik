@@ -2,7 +2,7 @@
 
 [Current Klinik architecture and status](KLINIK.md) · [Optimization](KLINIK_OPTIMISATION.md) · [English localization scope](LOCALIZATION.md)
 
-[Repository home](../README.md) · [Coding instructions](../AGENTS.md)
+[Repository home](../README.md) · [Coding instructions](../AGENTS.md) · [Current Pathos integration](PATHOS_INTEGRATION.md)
 
 The [final-system documentation](SYSTEME_FINAL.md) describes the target architecture, workflows, optimization decisions and expected evidence. The [observed status of November 27, 2026](ETAT_2026-11-27.md) explains what the snapshot can verify. The chapters below detail requirements; `contracts/` contains the delivered version's contracts. Most legacy specifications are retained in their original French; see the localization scope above.
 

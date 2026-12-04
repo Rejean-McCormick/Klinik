@@ -4,7 +4,7 @@
 
 ## Decisions
 
-- **Kristal Pathologie** (`pathologie`) is a Kristal in the public collection, not a Klinik subproject. It is not included here. Its native format, publication, license and content still require qualification in the actual public repository.
+- **Pathos** (formerly Kristal Pathologie) is an external Kristal intended for the public collection, not a Klinik subproject. Private Staging 01 and Medical 02 releases are available separately. Their opt-in [read-only integration](PATHOS_INTEGRATION.md) is not canonical admission, rights clearance or clinical qualification.
 - **Klinik** is the clinical application. It owns private observations and revisions, and consumes the public reference read-only. Projections are recalculated from the active snapshot without modifying the public Kristal.
 - **Konstellation** is the visual engine. `frontend/konstellation-layout.mjs` preserves the original orbital layout code, with provenance and licensing limitations documented in [CONSTELLATION_PARCOURS.md](CONSTELLATION_PARCOURS.md).
 - The historical identifiers `medikristal`, `MEDIKRISTAL_*` variables, URNs, contract identifiers and version 2.4.0 are preserved; this is not a database or contract migration. The new Compose launcher uses a separate `klinik` project; legacy volumes are not migrated automatically.
@@ -34,7 +34,7 @@ The synthetic model assumes conditional independence of declared groups. It has 
 
 ## Target scope not implemented
 
-- Native adapter to the published Kristal Pathologie: release, digest, stable identifiers, provenance, rights, HPO/ICD/Orphadata mapping, scope and coverage.
+- Host-level integration with a published, admitted Pathos release: rights, approved identity mappings, coverage, authorization and clinical qualification. The private candidate-evidence adapter is connected to the development-only [Pathos evidence workshop](PATHOS_WORKSHOP.md); clinical diagnostic routes remain unchanged.
 - Persistent patient overlay connected to versioned domain observations, with audit and correction; do not confuse the isolated prototype with this integration.
 - Validated contextual exclusion rules, population-specific prevalence, test performance, joint models and calibration, comorbidity tracking and coverage-gap risks.
 - Workflow for selecting discriminating information, validated clinical thresholds, preliminary diagnosis with abstention and surveillance of serious conditions.

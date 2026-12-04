@@ -1,0 +1,1052 @@
+{
+  "source_archive": "Klinik-Inspection-20261204-120732-34c84c.zip",
+  "source_sha256": "31c5eba5acbfe31f6b81e40d226a97b1e851faa13e793af09a31c237ad70e5e4",
+  "source_status": "completed",
+  "scenes": [
+    {
+      "chapter": 1,
+      "scene": 1,
+      "url": "http://127.0.0.1:8018/scene-01-01.html",
+      "source": "screenshots/02-overview.png",
+      "source_sha256": "ac0ad4ba1545199f7f3485387e470e2916381636cd278e010d47d3f1c4632922",
+      "crop": [
+        0,
+        0,
+        1440,
+        810
+      ],
+      "projection": {
+        "retained": 12880,
+        "excluded": 0,
+        "counts": {
+          "not_assessed": 12880
+        },
+        "filtered_count": 12880,
+        "page": 1,
+        "total_pages": 1432,
+        "universe": "annotated",
+        "focus_filter": "all",
+        "observations": {},
+        "clinical_use": false,
+        "navigation": {
+          "family": "all",
+          "scope_count": 12880,
+          "counts": {
+            "not_assessed": 12880
+          },
+          "classified_count": 7728,
+          "unclassified_count": 5152,
+          "child_count": 34,
+          "branch_page": 1,
+          "branch_pages": 1
+        }
+      }
+    },
+    {
+      "chapter": 1,
+      "scene": 2,
+      "url": "http://127.0.0.1:8018/scene-01-02.html",
+      "source": "screenshots/02-overview.png",
+      "source_sha256": "ac0ad4ba1545199f7f3485387e470e2916381636cd278e010d47d3f1c4632922",
+      "crop": [
+        350,
+        210,
+        1420,
+        700
+      ],
+      "projection": {
+        "retained": 12880,
+        "excluded": 0,
+        "counts": {
+          "not_assessed": 12880
+        },
+        "filtered_count": 12880,
+        "page": 1,
+        "total_pages": 1432,
+        "universe": "annotated",
+        "focus_filter": "all",
+        "observations": {},
+        "clinical_use": false,
+        "navigation": {
+          "family": "all",
+          "scope_count": 12880,
+          "counts": {
+            "not_assessed": 12880
+          },
+          "classified_count": 7728,
+          "unclassified_count": 5152,
+          "child_count": 34,
+          "branch_page": 1,
+          "branch_pages": 1
+        }
+      }
+    },
+    {
+      "chapter": 1,
+      "scene": 3,
+      "url": "http://127.0.0.1:8018/scene-01-03.html",
+      "source": "screenshots/03-native-groups.png",
+      "source_sha256": "91b5463cc9655e6edd9eb762c643b46032a94d1f1a3d0f951243fbac9f2ba328",
+      "crop": [
+        350,
+        650,
+        1420,
+        1410
+      ],
+      "projection": {
+        "retained": 12880,
+        "excluded": 0,
+        "counts": {
+          "not_assessed": 12880
+        },
+        "filtered_count": 12880,
+        "page": 1,
+        "total_pages": 1432,
+        "universe": "annotated",
+        "focus_filter": "all",
+        "observations": {},
+        "clinical_use": false,
+        "navigation": {
+          "family": "all",
+          "scope_count": 12880,
+          "counts": {
+            "not_assessed": 12880
+          },
+          "classified_count": 7728,
+          "unclassified_count": 5152,
+          "child_count": 34,
+          "branch_page": 1,
+          "branch_pages": 1
+        }
+      }
+    },
+    {
+      "chapter": 2,
+      "scene": 1,
+      "url": "http://127.0.0.1:8018/scene-02-01.html",
+      "source": "screenshots/04-family.png",
+      "source_sha256": "e9fb6ec5c6399028d85b250b673cc09314d2fd62892b97b7d6f516c8d20d70b6",
+      "crop": [
+        350,
+        570,
+        1420,
+        1200
+      ],
+      "projection": {
+        "retained": 12880,
+        "excluded": 0,
+        "counts": {
+          "not_assessed": 12880
+        },
+        "filtered_count": 198,
+        "page": 1,
+        "total_pages": 22,
+        "universe": "annotated",
+        "focus_filter": "all",
+        "observations": {},
+        "clinical_use": false,
+        "navigation": {
+          "family": "family:184:0/0",
+          "scope_count": 198,
+          "counts": {
+            "not_assessed": 198
+          },
+          "classified_count": 7728,
+          "unclassified_count": 5152,
+          "child_count": 6,
+          "branch_page": 1,
+          "branch_pages": 1
+        }
+      }
+    },
+    {
+      "chapter": 2,
+      "scene": 2,
+      "url": "http://127.0.0.1:8018/scene-02-02.html",
+      "source": "screenshots/05-subfamily.png",
+      "source_sha256": "672bc060aafba940758eb88903f331684726c398af9582e81482503d6f08f96f",
+      "crop": [
+        350,
+        450,
+        1420,
+        1030
+      ],
+      "projection": {
+        "retained": 12880,
+        "excluded": 0,
+        "counts": {
+          "not_assessed": 12880
+        },
+        "filtered_count": 1,
+        "page": 1,
+        "total_pages": 1,
+        "universe": "annotated",
+        "focus_filter": "all",
+        "observations": {},
+        "clinical_use": false,
+        "navigation": {
+          "family": "family:184:0/0/0",
+          "scope_count": 1,
+          "counts": {
+            "not_assessed": 1
+          },
+          "classified_count": 7728,
+          "unclassified_count": 5152,
+          "child_count": 0,
+          "branch_page": 1,
+          "branch_pages": 1
+        }
+      }
+    },
+    {
+      "chapter": 2,
+      "scene": 3,
+      "url": "http://127.0.0.1:8018/scene-02-03.html",
+      "source": "screenshots/07-unclassified.png",
+      "source_sha256": "baa8d103aff355a90e47293975c46f8e87a01960d7da7394552283a7a7fd8568",
+      "crop": [
+        0,
+        0,
+        1440,
+        810
+      ],
+      "projection": {
+        "retained": 12880,
+        "excluded": 0,
+        "counts": {
+          "not_assessed": 12880
+        },
+        "filtered_count": 5152,
+        "page": 1,
+        "total_pages": 573,
+        "universe": "annotated",
+        "focus_filter": "all",
+        "observations": {},
+        "clinical_use": false,
+        "navigation": {
+          "family": "unclassified",
+          "scope_count": 5152,
+          "counts": {
+            "not_assessed": 5152
+          },
+          "classified_count": 7728,
+          "unclassified_count": 5152,
+          "child_count": 0,
+          "branch_page": 1,
+          "branch_pages": 1
+        }
+      }
+    },
+    {
+      "chapter": 2,
+      "scene": 4,
+      "url": "http://127.0.0.1:8018/scene-02-04.html",
+      "source": "screenshots/08-reference-search.png",
+      "source_sha256": "5854063574627958226132380087407f6f2d8dfca6bf2e34af149e3542ef7391",
+      "crop": [
+        0,
+        0,
+        1440,
+        810
+      ],
+      "projection": {
+        "retained": 12880,
+        "excluded": 0,
+        "counts": {
+          "not_assessed": 12880
+        },
+        "filtered_count": 4,
+        "page": 1,
+        "total_pages": 1,
+        "universe": "annotated",
+        "focus_filter": "all",
+        "observations": {},
+        "clinical_use": false,
+        "navigation": {
+          "family": "all",
+          "scope_count": 12880,
+          "counts": {
+            "not_assessed": 12880
+          },
+          "classified_count": 7728,
+          "unclassified_count": 5152,
+          "child_count": 34,
+          "branch_page": 1,
+          "branch_pages": 1
+        }
+      }
+    },
+    {
+      "chapter": 3,
+      "scene": 1,
+      "url": "http://127.0.0.1:8018/scene-03-01.html",
+      "source": "screenshots/09-finding-search.png",
+      "source_sha256": "fbf0469145aa5105740a462b927796c1ef9411bb1caa8e44b6392b5b1145f595",
+      "crop": [
+        0,
+        0,
+        1440,
+        810
+      ],
+      "projection": {
+        "retained": 12880,
+        "excluded": 0,
+        "counts": {
+          "not_assessed": 12880
+        },
+        "filtered_count": 12880,
+        "page": 1,
+        "total_pages": 1432,
+        "universe": "annotated",
+        "focus_filter": "all",
+        "observations": {},
+        "clinical_use": false,
+        "navigation": {
+          "family": "all",
+          "scope_count": 12880,
+          "counts": {
+            "not_assessed": 12880
+          },
+          "classified_count": 7728,
+          "unclassified_count": 5152,
+          "child_count": 34,
+          "branch_page": 1,
+          "branch_pages": 1
+        }
+      }
+    },
+    {
+      "chapter": 3,
+      "scene": 2,
+      "url": "http://127.0.0.1:8018/scene-03-02.html",
+      "source": "screenshots/10-finding-added.png",
+      "source_sha256": "3d8fa857f7c9e4583db0af5997a09086f0ab2e4dab7ae017ac5e6d587bde633a",
+      "crop": [
+        0,
+        0,
+        1440,
+        810
+      ],
+      "projection": {
+        "retained": 12880,
+        "excluded": 0,
+        "counts": {
+          "not_assessed": 12880
+        },
+        "filtered_count": 12880,
+        "page": 1,
+        "total_pages": 1432,
+        "universe": "annotated",
+        "focus_filter": "all",
+        "observations": {
+          "HP:0002315": "not_assessed"
+        },
+        "clinical_use": false,
+        "navigation": {
+          "family": "all",
+          "scope_count": 12880,
+          "counts": {
+            "not_assessed": 12880
+          },
+          "classified_count": 7728,
+          "unclassified_count": 5152,
+          "child_count": 34,
+          "branch_page": 1,
+          "branch_pages": 1
+        }
+      }
+    },
+    {
+      "chapter": 3,
+      "scene": 3,
+      "url": "http://127.0.0.1:8018/scene-03-03.html",
+      "source": "screenshots/11-observation-1.png",
+      "source_sha256": "3e99d391dc0adf65b9571e0df3b146710b421179cb07b96ba7adb624c1928d9b",
+      "crop": [
+        0,
+        0,
+        1440,
+        810
+      ],
+      "projection": {
+        "retained": 12880,
+        "excluded": 0,
+        "counts": {
+          "no_active_documentation": 12824,
+          "all_active_documented": 56
+        },
+        "filtered_count": 56,
+        "page": 1,
+        "total_pages": 7,
+        "universe": "annotated",
+        "focus_filter": "all_active_documented",
+        "observations": {
+          "HP:0000246": "present",
+          "HP:0000365": "unknown",
+          "HP:0001508": "unknown",
+          "HP:0002069": "unknown"
+        },
+        "clinical_use": false,
+        "navigation": {
+          "family": "all",
+          "scope_count": 12880,
+          "counts": {
+            "no_active_documentation": 12824,
+            "all_active_documented": 56
+          },
+          "classified_count": 7728,
+          "unclassified_count": 5152,
+          "child_count": 34,
+          "branch_page": 1,
+          "branch_pages": 1
+        }
+      }
+    },
+    {
+      "chapter": 3,
+      "scene": 4,
+      "url": "http://127.0.0.1:8018/scene-03-04.html",
+      "source": "screenshots/12-observation-2.png",
+      "source_sha256": "18430f0f7211a64d95d72eead209e71849138d45875a9fda4e5ce190a52266ca",
+      "crop": [
+        0,
+        0,
+        1440,
+        810
+      ],
+      "projection": {
+        "retained": 12880,
+        "excluded": 0,
+        "counts": {
+          "no_active_documentation": 11895,
+          "some_active_documented": 977,
+          "all_active_documented": 8
+        },
+        "filtered_count": 8,
+        "page": 1,
+        "total_pages": 1,
+        "universe": "annotated",
+        "focus_filter": "all_active_documented",
+        "observations": {
+          "HP:0000246": "present",
+          "HP:0000365": "present",
+          "HP:0001508": "unknown",
+          "HP:0002069": "unknown"
+        },
+        "clinical_use": false,
+        "navigation": {
+          "family": "all",
+          "scope_count": 12880,
+          "counts": {
+            "no_active_documentation": 11895,
+            "some_active_documented": 977,
+            "all_active_documented": 8
+          },
+          "classified_count": 7728,
+          "unclassified_count": 5152,
+          "child_count": 34,
+          "branch_page": 1,
+          "branch_pages": 1
+        }
+      }
+    },
+    {
+      "chapter": 3,
+      "scene": 5,
+      "url": "http://127.0.0.1:8018/scene-03-05.html",
+      "source": "screenshots/13-observation-3.png",
+      "source_sha256": "d1268747fe84310f377d50763dcc76a64bf9c7c4e290eaa4266c189477a0ad25",
+      "crop": [
+        0,
+        0,
+        1440,
+        810
+      ],
+      "projection": {
+        "retained": 12880,
+        "excluded": 0,
+        "counts": {
+          "no_active_documentation": 10966,
+          "some_active_documented": 1911,
+          "all_active_documented": 3
+        },
+        "filtered_count": 3,
+        "page": 1,
+        "total_pages": 1,
+        "universe": "annotated",
+        "focus_filter": "all_active_documented",
+        "observations": {
+          "HP:0000246": "present",
+          "HP:0000365": "present",
+          "HP:0001508": "present",
+          "HP:0002069": "unknown"
+        },
+        "clinical_use": false,
+        "navigation": {
+          "family": "all",
+          "scope_count": 12880,
+          "counts": {
+            "no_active_documentation": 10966,
+            "some_active_documented": 1911,
+            "all_active_documented": 3
+          },
+          "classified_count": 7728,
+          "unclassified_count": 5152,
+          "child_count": 34,
+          "branch_page": 1,
+          "branch_pages": 1
+        }
+      }
+    },
+    {
+      "chapter": 4,
+      "scene": 1,
+      "url": "http://127.0.0.1:8018/scene-04-01.html",
+      "source": "screenshots/13-observation-3.png",
+      "source_sha256": "d1268747fe84310f377d50763dcc76a64bf9c7c4e290eaa4266c189477a0ad25",
+      "crop": [
+        350,
+        700,
+        1420,
+        1200
+      ],
+      "projection": {
+        "retained": 12880,
+        "excluded": 0,
+        "counts": {
+          "no_active_documentation": 10966,
+          "some_active_documented": 1911,
+          "all_active_documented": 3
+        },
+        "filtered_count": 3,
+        "page": 1,
+        "total_pages": 1,
+        "universe": "annotated",
+        "focus_filter": "all_active_documented",
+        "observations": {
+          "HP:0000246": "present",
+          "HP:0000365": "present",
+          "HP:0001508": "present",
+          "HP:0002069": "unknown"
+        },
+        "clinical_use": false,
+        "navigation": {
+          "family": "all",
+          "scope_count": 12880,
+          "counts": {
+            "no_active_documentation": 10966,
+            "some_active_documented": 1911,
+            "all_active_documented": 3
+          },
+          "classified_count": 7728,
+          "unclassified_count": 5152,
+          "child_count": 34,
+          "branch_page": 1,
+          "branch_pages": 1
+        }
+      }
+    },
+    {
+      "chapter": 4,
+      "scene": 2,
+      "url": "http://127.0.0.1:8018/scene-04-02.html",
+      "source": "screenshots/16-native-comparison.png",
+      "source_sha256": "78c2f728367fd8df6b895406d2f90886c207e1afa31b973894a3a81a6874c13a",
+      "crop": [
+        350,
+        440,
+        1420,
+        980
+      ],
+      "projection": {
+        "retained": 12880,
+        "excluded": 0,
+        "counts": {
+          "no_active_documentation": 10966,
+          "some_active_documented": 1911,
+          "all_active_documented": 3
+        },
+        "filtered_count": 3,
+        "page": 1,
+        "total_pages": 1,
+        "universe": "annotated",
+        "focus_filter": "all_active_documented",
+        "observations": {
+          "HP:0000246": "present",
+          "HP:0000365": "present",
+          "HP:0001508": "present",
+          "HP:0002069": "unknown"
+        },
+        "clinical_use": false,
+        "navigation": {
+          "family": "all",
+          "scope_count": 12880,
+          "counts": {
+            "no_active_documentation": 10966,
+            "some_active_documented": 1911,
+            "all_active_documented": 3
+          },
+          "classified_count": 7728,
+          "unclassified_count": 5152,
+          "child_count": 34,
+          "branch_page": 1,
+          "branch_pages": 1
+        }
+      }
+    },
+    {
+      "chapter": 4,
+      "scene": 3,
+      "url": "http://127.0.0.1:8018/scene-04-03.html",
+      "source": "screenshots/14-graph-selection.png",
+      "source_sha256": "5ea928efd95089b3223c9e86ad376d49729e783041d6c8e12aaf68e1573d86a7",
+      "crop": [
+        0,
+        0,
+        1440,
+        810
+      ],
+      "projection": {
+        "retained": 12880,
+        "excluded": 0,
+        "counts": {
+          "no_active_documentation": 10966,
+          "some_active_documented": 1911,
+          "all_active_documented": 3
+        },
+        "filtered_count": 3,
+        "page": 1,
+        "total_pages": 1,
+        "universe": "annotated",
+        "focus_filter": "all_active_documented",
+        "observations": {
+          "HP:0000246": "present",
+          "HP:0000365": "present",
+          "HP:0001508": "present",
+          "HP:0002069": "unknown"
+        },
+        "clinical_use": false,
+        "navigation": {
+          "family": "all",
+          "scope_count": 12880,
+          "counts": {
+            "no_active_documentation": 10966,
+            "some_active_documented": 1911,
+            "all_active_documented": 3
+          },
+          "classified_count": 7728,
+          "unclassified_count": 5152,
+          "child_count": 34,
+          "branch_page": 1,
+          "branch_pages": 1
+        }
+      }
+    },
+    {
+      "chapter": 4,
+      "scene": 4,
+      "url": "http://127.0.0.1:8018/scene-04-04.html",
+      "source": "screenshots/17-native-trace.png",
+      "source_sha256": "b1e9da0dba92d6575d7838148de525d33285e84e9ce71c11bbd2405453ea0d9c",
+      "crop": [
+        350,
+        1000,
+        1420,
+        1590
+      ],
+      "projection": {
+        "retained": 12880,
+        "excluded": 0,
+        "counts": {
+          "no_active_documentation": 10966,
+          "some_active_documented": 1911,
+          "all_active_documented": 3
+        },
+        "filtered_count": 3,
+        "page": 1,
+        "total_pages": 1,
+        "universe": "annotated",
+        "focus_filter": "all_active_documented",
+        "observations": {
+          "HP:0000246": "present",
+          "HP:0000365": "present",
+          "HP:0001508": "present",
+          "HP:0002069": "unknown"
+        },
+        "clinical_use": false,
+        "navigation": {
+          "family": "all",
+          "scope_count": 12880,
+          "counts": {
+            "no_active_documentation": 10966,
+            "some_active_documented": 1911,
+            "all_active_documented": 3
+          },
+          "classified_count": 7728,
+          "unclassified_count": 5152,
+          "child_count": 34,
+          "branch_page": 1,
+          "branch_pages": 1
+        }
+      }
+    },
+    {
+      "chapter": 4,
+      "scene": 5,
+      "url": "http://127.0.0.1:8018/scene-04-05.html",
+      "source": "screenshots/17-native-trace.png",
+      "source_sha256": "b1e9da0dba92d6575d7838148de525d33285e84e9ce71c11bbd2405453ea0d9c",
+      "crop": [
+        350,
+        1600,
+        1420,
+        2210
+      ],
+      "projection": {
+        "retained": 12880,
+        "excluded": 0,
+        "counts": {
+          "no_active_documentation": 10966,
+          "some_active_documented": 1911,
+          "all_active_documented": 3
+        },
+        "filtered_count": 3,
+        "page": 1,
+        "total_pages": 1,
+        "universe": "annotated",
+        "focus_filter": "all_active_documented",
+        "observations": {
+          "HP:0000246": "present",
+          "HP:0000365": "present",
+          "HP:0001508": "present",
+          "HP:0002069": "unknown"
+        },
+        "clinical_use": false,
+        "navigation": {
+          "family": "all",
+          "scope_count": 12880,
+          "counts": {
+            "no_active_documentation": 10966,
+            "some_active_documented": 1911,
+            "all_active_documented": 3
+          },
+          "classified_count": 7728,
+          "unclassified_count": 5152,
+          "child_count": 34,
+          "branch_page": 1,
+          "branch_pages": 1
+        }
+      }
+    },
+    {
+      "chapter": 5,
+      "scene": 1,
+      "url": "http://127.0.0.1:8018/scene-05-01.html",
+      "source": "screenshots/18-observation-4.png",
+      "source_sha256": "5e48e3428ed72cef83e5d9df5c99ff4148cde851441818b0c97eb85164c66798",
+      "crop": [
+        0,
+        0,
+        1440,
+        810
+      ],
+      "projection": {
+        "retained": 12880,
+        "excluded": 0,
+        "counts": {
+          "no_active_documentation": 10627,
+          "some_active_documented": 2253
+        },
+        "filtered_count": 2253,
+        "page": 1,
+        "total_pages": 251,
+        "universe": "annotated",
+        "focus_filter": "some_active_documented",
+        "observations": {
+          "HP:0000246": "present",
+          "HP:0000365": "present",
+          "HP:0001508": "present",
+          "HP:0002069": "present"
+        },
+        "clinical_use": false,
+        "navigation": {
+          "family": "all",
+          "scope_count": 12880,
+          "counts": {
+            "no_active_documentation": 10627,
+            "some_active_documented": 2253
+          },
+          "classified_count": 7728,
+          "unclassified_count": 5152,
+          "child_count": 34,
+          "branch_page": 1,
+          "branch_pages": 1
+        }
+      }
+    },
+    {
+      "chapter": 5,
+      "scene": 2,
+      "url": "http://127.0.0.1:8018/scene-05-02.html",
+      "source": "screenshots/19-partial-groups.png",
+      "source_sha256": "6b165540c3443e92083d3b93c529c50e011a7ffec1c4f4914a9fa113aea4867f",
+      "crop": [
+        0,
+        0,
+        1440,
+        810
+      ],
+      "projection": {
+        "retained": 12880,
+        "excluded": 0,
+        "counts": {
+          "no_active_documentation": 10627,
+          "some_active_documented": 2253
+        },
+        "filtered_count": 2253,
+        "page": 1,
+        "total_pages": 251,
+        "universe": "annotated",
+        "focus_filter": "some_active_documented",
+        "observations": {
+          "HP:0000246": "present",
+          "HP:0000365": "present",
+          "HP:0001508": "present",
+          "HP:0002069": "present"
+        },
+        "clinical_use": false,
+        "navigation": {
+          "family": "all",
+          "scope_count": 12880,
+          "counts": {
+            "no_active_documentation": 10627,
+            "some_active_documented": 2253
+          },
+          "classified_count": 7728,
+          "unclassified_count": 5152,
+          "child_count": 34,
+          "branch_page": 1,
+          "branch_pages": 1
+        }
+      }
+    },
+    {
+      "chapter": 5,
+      "scene": 3,
+      "url": "http://127.0.0.1:8018/scene-05-03.html",
+      "source": "screenshots/20-partial-family.png",
+      "source_sha256": "3615cc294b1cc598e6bf39f29b19fbdd41b9ffc08a6cb908b3d223c88a35f82d",
+      "crop": [
+        350,
+        470,
+        1420,
+        1140
+      ],
+      "projection": {
+        "retained": 12880,
+        "excluded": 0,
+        "counts": {
+          "no_active_documentation": 10627,
+          "some_active_documented": 2253
+        },
+        "filtered_count": 38,
+        "page": 1,
+        "total_pages": 5,
+        "universe": "annotated",
+        "focus_filter": "some_active_documented",
+        "observations": {
+          "HP:0000246": "present",
+          "HP:0000365": "present",
+          "HP:0001508": "present",
+          "HP:0002069": "present"
+        },
+        "clinical_use": false,
+        "navigation": {
+          "family": "family:184:0/0",
+          "scope_count": 198,
+          "counts": {
+            "no_active_documentation": 160,
+            "some_active_documented": 38
+          },
+          "classified_count": 7728,
+          "unclassified_count": 5152,
+          "child_count": 6,
+          "branch_page": 1,
+          "branch_pages": 1
+        }
+      }
+    },
+    {
+      "chapter": 5,
+      "scene": 4,
+      "url": "http://127.0.0.1:8018/scene-05-04.html",
+      "source": "screenshots/21-undo.png",
+      "source_sha256": "3a645971066f9c579eefdec95dfbf9801425f25c68a370df2438a1e07991bd60",
+      "crop": [
+        0,
+        0,
+        1440,
+        810
+      ],
+      "projection": {
+        "retained": 12880,
+        "excluded": 0,
+        "counts": {
+          "no_active_documentation": 10966,
+          "some_active_documented": 1911,
+          "all_active_documented": 3
+        },
+        "filtered_count": 3,
+        "page": 1,
+        "total_pages": 1,
+        "universe": "annotated",
+        "focus_filter": "all_active_documented",
+        "observations": {
+          "HP:0000246": "present",
+          "HP:0000365": "present",
+          "HP:0001508": "present",
+          "HP:0002069": "unknown"
+        },
+        "clinical_use": false,
+        "navigation": {
+          "family": "all",
+          "scope_count": 12880,
+          "counts": {
+            "no_active_documentation": 10966,
+            "some_active_documented": 1911,
+            "all_active_documented": 3
+          },
+          "classified_count": 7728,
+          "unclassified_count": 5152,
+          "child_count": 34,
+          "branch_page": 1,
+          "branch_pages": 1
+        }
+      }
+    },
+    {
+      "chapter": 6,
+      "scene": 1,
+      "url": "http://127.0.0.1:8018/scene-06-01.html",
+      "source": "screenshots/23-show-all.png",
+      "source_sha256": "31d164ec39d0142b8206cda9ebf511f2bc241fc234cdc4bec88b3294e39cc0c7",
+      "crop": [
+        0,
+        0,
+        1440,
+        810
+      ],
+      "projection": {
+        "retained": 12880,
+        "excluded": 0,
+        "counts": {
+          "no_active_documentation": 10627,
+          "some_active_documented": 2253
+        },
+        "filtered_count": 12880,
+        "page": 1,
+        "total_pages": 1432,
+        "universe": "annotated",
+        "focus_filter": "all",
+        "observations": {
+          "HP:0000246": "present",
+          "HP:0000365": "present",
+          "HP:0001508": "present",
+          "HP:0002069": "present"
+        },
+        "clinical_use": false,
+        "navigation": {
+          "family": "all",
+          "scope_count": 12880,
+          "counts": {
+            "no_active_documentation": 10627,
+            "some_active_documented": 2253
+          },
+          "classified_count": 7728,
+          "unclassified_count": 5152,
+          "child_count": 34,
+          "branch_page": 1,
+          "branch_pages": 1
+        }
+      }
+    },
+    {
+      "chapter": 6,
+      "scene": 2,
+      "url": "http://127.0.0.1:8018/scene-06-02.html",
+      "source": "screenshots/24-reset.png",
+      "source_sha256": "cea958bea229db022d5fadea1e44cbba3ac227e6d403b5f8f97e95da27605de0",
+      "crop": [
+        0,
+        0,
+        1440,
+        810
+      ],
+      "projection": {
+        "retained": 12880,
+        "excluded": 0,
+        "counts": {
+          "not_assessed": 12880
+        },
+        "filtered_count": 12880,
+        "page": 1,
+        "total_pages": 1432,
+        "universe": "annotated",
+        "focus_filter": "all",
+        "observations": {},
+        "clinical_use": false,
+        "navigation": {
+          "family": "all",
+          "scope_count": 12880,
+          "counts": {
+            "not_assessed": 12880
+          },
+          "classified_count": 7728,
+          "unclassified_count": 5152,
+          "child_count": 34,
+          "branch_page": 1,
+          "branch_pages": 1
+        }
+      }
+    },
+    {
+      "chapter": 6,
+      "scene": 3,
+      "url": "http://127.0.0.1:8018/scene-06-03.html",
+      "source": "screenshots/02-overview.png",
+      "source_sha256": "ac0ad4ba1545199f7f3485387e470e2916381636cd278e010d47d3f1c4632922",
+      "crop": [
+        0,
+        0,
+        1440,
+        810
+      ],
+      "projection": {
+        "retained": 12880,
+        "excluded": 0,
+        "counts": {
+          "not_assessed": 12880
+        },
+        "filtered_count": 12880,
+        "page": 1,
+        "total_pages": 1432,
+        "universe": "annotated",
+        "focus_filter": "all",
+        "observations": {},
+        "clinical_use": false,
+        "navigation": {
+          "family": "all",
+          "scope_count": 12880,
+          "counts": {
+            "not_assessed": 12880
+          },
+          "classified_count": 7728,
+          "unclassified_count": 5152,
+          "child_count": 34,
+          "branch_page": 1,
+          "branch_pages": 1
+        }
+      }
+    }
+  ]
+}

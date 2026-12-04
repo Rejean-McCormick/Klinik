@@ -19,6 +19,7 @@ from .intake import pages as intake_pages, routes as intake_routes
 from .errors import DomainError, error_response
 from .pathology_overlay import project_compiled as pathology_project
 from .pathology_reference import load_reference
+from .pathos_workshop import router as pathos_workshop_routes
 
 settings = load_settings()
 
@@ -94,6 +95,7 @@ app.include_router(router)
 app.include_router(episode_routes)
 app.include_router(intake_routes)
 app.include_router(intake_pages)
+app.include_router(pathos_workshop_routes)
 
 if settings.frontend_dir.exists():
     assets = settings.frontend_dir / "assets"

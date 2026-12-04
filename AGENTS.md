@@ -2,7 +2,7 @@
 
 ## Klinik orientation
 
-Read [docs/KLINIK.md](docs/KLINIK.md) before any change. Kristal Pathologie is external, public and read-only. Never publish patient data to this reference. Historical identifiers remain stable until a documented migration. The cumulative prototype accepts fictional packages only.
+Read [docs/KLINIK.md](docs/KLINIK.md) and [docs/PATHOS_INTEGRATION.md](docs/PATHOS_INTEGRATION.md) before any change. Pathos (formerly Kristal Pathologie) is external and read-only; the available candidate releases are private pending admission and publication. Never publish patient data to this reference. Historical identifiers remain stable until a documented migration. The cumulative prototype accepts fictional packages only.
 
 ## Mission
 
