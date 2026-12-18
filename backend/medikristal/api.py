@@ -14,6 +14,9 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from . import synthetic as syn
+from . import knowledge
+from . import contribution_workflow
+from .knowledge_store import persist_content, read_content
 from .adapters import facility_adapter
 from .config import load_settings
 from .contracts import validate
@@ -188,20 +191,29 @@ def _require_engineering_policy(ref: dict) -> None:
         raise DomainError(code, status, "La politique d'admission engineering fournie n'est pas reconnue.")
 
 
-def _require_evaluation_artifacts(db: Session, ctx: AuthContext, body: dict) -> None:
-    # The bundled synthetic release is a built-in immutable engineering fixture. Other
-    # releases must have been built, published and not revoked in this tenant.
+def _knowledge_section(db, ctx, selector, name):
+    if selector is None or selector in {syn.SYN_RELEASE["id"], syn.SYN_RELEASE["digest"]}:
+        return knowledge.section(name)
+    row = _release_row_by_selector(db, ctx, selector)
+    if row is None or row.data.get("status") == "revoked":
+        return []
+    return knowledge.section(name, read_content(db, ctx, row))
+
+
+def _require_evaluation_artifacts(db: Session, ctx: AuthContext, body: dict) -> dict | None:
+    content = None
     if not _same_artifact_ref(body["knowledge_release"], syn.SYN_RELEASE):
         release = _release_row_by_digest(db, ctx, body["knowledge_release"]["digest"])
         if release is None:
             raise DomainError("not_found", 404, "Release de connaissances introuvable.")
-        data = release.data
-        if data.get("release_id") != body["knowledge_release"]["digest"] or data.get("version") != body["knowledge_release"]["version"]:
+        if not _same_artifact_ref(body["knowledge_release"], _release_ref_for_row(release)):
             raise DomainError("artifact_integrity_failed", 422, "La référence de release ne correspond pas au manifeste stocké.")
-        if data.get("status") != "published":
+        if release.data.get("status") != "published":
             raise DomainError("release_not_admitted", 409, "La release n'est pas publiée ou a été révoquée.")
+        content = read_content(db, ctx, release)
     for model_ref in body["model_refs"]:
-        _require_known_ref(model_ref, syn.models(), "modèle")
+        _require_known_ref(model_ref, knowledge.section("models", content), "modèle")
+    return content
 
 
 def _concept_key(concept: dict) -> tuple[str, str, str]:
@@ -506,13 +518,13 @@ def evaluate_case(case_id: str, request: Request, body: dict = Body(...), idempo
     op(ctx, "evaluateCase"); validate("EvaluationRequest", body)
     def action():
         case_row = get_row(db, ctx, "ClinicalCase", case_id, for_update=True); enforce_match(case_row, if_match); require_case_revision(case_row, body["case_revision"])
-        _require_evaluation_artifacts(db, ctx, body)
+        content = _require_evaluation_artifacts(db, ctx, body)
         if body["intended_use"] != case_row.data.get("intended_use"):
             raise DomainError("authorization_scope_mismatch", 403, "La finalité d'évaluation doit correspondre à celle du cas.")
         observations = list_entities(db, ctx, "Observation", parent_id=case_id)
-        ev_payload = syn.evaluate(case_row.data, observations, body)
+        ev_payload = syn.evaluate(case_row.data, observations, body, content)
         ev = create_entity(db, ctx, "Evaluation", ev_payload, parent_id=case_id, status=ev_payload["status"])
-        for proposal in syn.proposals_for(ev):
+        for proposal in (syn.proposals_for(ev) if content is None or any(_same_artifact_ref(syn.PROTOCOL, p) for p in content["protocols"]) else []):
             create_entity(db, ctx, "ActionProposal", proposal, parent_id=case_id, status="proposed")
         operation = make_operation(db, ctx, "evaluate_case", ev["id"], correlation(request))
         emit_event(db, ctx, "evaluation.completed", "Evaluation", ev["id"], ev["revision"], correlation(request), {"evaluation_id": ev["id"], "status": ev["status"]})
@@ -817,34 +829,61 @@ def get_booking(booking_id:str, db:Session=Depends(get_session), ctx:AuthContext
     op(ctx,"getBooking"); item=get_entity(db,ctx,"Booking",booking_id); return response(item,etag=str(item["revision"]))
 
 
+def _booking_receipt(row, receipt, expected=None):
+    if not isinstance(receipt, dict) or receipt.get("owner") != row.data["owner"]:
+        return None
+    status = receipt.get("status")
+    nested = receipt.get("receipt")
+    correlation_ref = receipt.get("command_ref") or (nested.get("booking_id") if isinstance(nested, dict) else None)
+    if correlation_ref != row.id or status not in {"confirmed","cancelled"}:
+        return None
+    return status if expected is None or status == expected else None
+
+
+def _booking_transition(db, ctx, row, action, reason):
+    """Never send a second mutation after an ambiguous owner outcome."""
+    ambiguous = row.data["status"] in {"confirm_requested","cancel_requested","reconciling"}
+    try:
+        adapter = facility_adapter(row.data["owner"])
+        if ambiguous:
+            receipt = adapter.reconcile(row.id)
+            status = _booking_receipt(row, receipt)
+        else:
+            update_row(row, status=action+"_requested")
+            receipt = getattr(adapter, action)({"booking_id":row.id,
+                "foreign_ref":row.data.get("foreign_ref"),"reason":reason})
+            status = _booking_receipt(row, receipt, "confirmed" if action=="confirm" else "cancelled")
+    except DomainError as exc:
+        if exc.code != "capability_unavailable":
+            raise
+        status = None
+    item = update_row(row, status=status or "reconciling")
+    if status == "cancelled":
+        db.execute(delete(ReservationClaim).where(ReservationClaim.tenant_id==ctx.tenant_id,
+                                                  ReservationClaim.booking_id==row.id))
+    return item
+
+
 @router.post("/bookings/{booking_id}/confirmations")
 def confirm_booking(booking_id:str, request:Request, body:dict=Body(...), idempotency_key:str|None=Header(None,alias="Idempotency-Key"), if_match:str|None=Header(None,alias="If-Match"), db:Session=Depends(get_session), ctx:AuthContext=Depends(auth_context)):
     op(ctx,"confirmBooking"); validate("ReasonCommand",body)
     def action():
         row=get_row(db,ctx,"Booking",booking_id,for_update=True); enforce_match(row,if_match)
-        if row.data["status"] not in {"held","confirm_requested","reconciling"}:
+        if row.data["status"] not in {"held","confirm_requested","cancel_requested","reconciling"}:
             raise DomainError("booking_conflict",409,"Réservation non confirmable.")
-        if row.data.get("hold_expires_at") and _ts(row.data["hold_expires_at"]) <= datetime.now(timezone.utc):
+        if row.data["status"] == "held" and row.data.get("hold_expires_at") and _ts(row.data["hold_expires_at"]) <= datetime.now(timezone.utc):
             item=update_row(row,status="expired")
             db.execute(delete(ReservationClaim).where(ReservationClaim.tenant_id==ctx.tenant_id,ReservationClaim.booking_id==booking_id))
             operation=make_operation(db,ctx,"confirm_booking",booking_id,correlation(request),status="failed",error_code="stale_availability")
             emit_event(db,ctx,"booking.updated","Booking",booking_id,item["revision"],correlation(request),{"status":"expired"})
             return operation,202,str(operation["revision"])
-        if row.data["status"]=="held":
-            update_row(row,status="confirm_requested")
-        try:
-            facility_adapter(row.data["owner"]).confirm({
-                "booking_id": booking_id, "foreign_ref": row.data.get("foreign_ref"), "reason": body["reason"],
-            })
-            item=update_row(row,status="confirmed")
-            operation=make_operation(db,ctx,"confirm_booking",booking_id,correlation(request))
-        except DomainError as exc:
-            if exc.code != "capability_unavailable":
-                raise
-            # The booking/claim already exists but the external owner cannot be queried.
-            # Preserve it and require reconciliation rather than inventing success or retrying.
-            item=update_row(row,status="reconciling")
+        item=_booking_transition(db,ctx,row,"confirm",body["reason"])
+        if item["status"] == "reconciling":
             operation=make_operation(db,ctx,"confirm_booking",booking_id,correlation(request),status="reconciling",error_code="provider_outcome_unknown")
+        else:
+            operation=make_operation(db,ctx,"confirm_booking",booking_id,correlation(request),
+                                     status="succeeded" if item["status"]=="confirmed" else "failed",
+                                     error_code=None if item["status"]=="confirmed" else "booking_conflict")
         emit_event(db,ctx,"booking.updated","Booking",booking_id,item["revision"],correlation(request),{"status":item["status"]})
         return operation,202,str(operation["revision"])
     p,s,e=idempotent(db,ctx,"confirmBooking",idempotency_key,body,action); return response(p,s,e)
@@ -856,20 +895,13 @@ def cancel_booking(booking_id:str, request:Request, body:dict=Body(...), idempot
     def action():
         row=get_row(db,ctx,"Booking",booking_id,for_update=True); enforce_match(row,if_match)
         if row.data["status"] in {"cancelled","expired","rejected"}: raise DomainError("booking_conflict",409,"Réservation déjà terminale.")
-        if row.data["status"]!="reconciling":
-            update_row(row,status="cancel_requested")
-        try:
-            facility_adapter(row.data["owner"]).cancel({
-                "booking_id": booking_id, "foreign_ref": row.data.get("foreign_ref"), "reason": body["reason"],
-            })
-            item=update_row(row,status="cancelled")
-            db.execute(delete(ReservationClaim).where(ReservationClaim.tenant_id==ctx.tenant_id,ReservationClaim.booking_id==booking_id))
-            operation=make_operation(db,ctx,"cancel_booking",booking_id,correlation(request),status="succeeded")
-        except DomainError as exc:
-            if exc.code != "capability_unavailable":
-                raise
-            item=update_row(row,status="reconciling")
+        item=_booking_transition(db,ctx,row,"cancel",body["reason"])
+        if item["status"] == "reconciling":
             operation=make_operation(db,ctx,"cancel_booking",booking_id,correlation(request),status="reconciling",error_code="provider_outcome_unknown")
+        else:
+            operation=make_operation(db,ctx,"cancel_booking",booking_id,correlation(request),
+                                     status="succeeded" if item["status"]=="cancelled" else "failed",
+                                     error_code=None if item["status"]=="cancelled" else "booking_conflict")
         emit_event(db,ctx,"booking.updated","Booking",booking_id,item["revision"],correlation(request),{"status":item["status"],"reason":body["reason"]})
         return operation,202,str(operation["revision"])
     p,s,e=idempotent(db,ctx,"cancelBooking",idempotency_key,body,action); return response(p,s,e)
@@ -1030,45 +1062,38 @@ def get_import_report(operation_id:str, db:Session=Depends(get_session), ctx:Aut
 @router.get("/knowledge/concepts")
 def search_concepts(q:str=Query(...,min_length=1), cursor:str|None=Query(None), limit:int=Query(50,ge=1,le=100), db:Session=Depends(get_session), ctx:AuthContext=Depends(auth_context)):
     op(ctx,"searchConcepts")
-    items=[syn.concept("SYN-D1"),syn.concept("SYN-T1"),syn.concept("SYN-DRUG"),syn.concept("SYN-Q1"),syn.concept("SYN-OBS1")]
-    items=[x for x in items if q.lower() in x["code"].lower() or q.lower() in x["system"].lower()]
+    items=[x["concept"] for x in knowledge.concepts(q)]
     return page(items,ctx=ctx,route="searchConcepts",cursor=cursor,limit=limit,scope={"q":q})
 
 
 @router.get("/knowledge/assertions")
 def search_assertions(cursor:str|None=Query(None), limit:int=Query(50,ge=1,le=100), subject_code:str|None=Query(None), predicate:str|None=Query(None), object_code:str|None=Query(None), release_id:str|None=Query(None), db:Session=Depends(get_session), ctx:AuthContext=Depends(auth_context)):
     op(ctx,"searchAssertions")
-    items=syn.assertions()
+    items=_knowledge_section(db,ctx,release_id,"assertions")
     if subject_code: items=[x for x in items if x["subject"]["code"]==subject_code]
     if predicate: items=[x for x in items if x["predicate"]==predicate]
     if object_code: items=[x for x in items if x["object"]["code"]==object_code]
-    if release_id and release_id not in {syn.SYN_RELEASE["id"],syn.SYN_RELEASE["digest"]}: items=[]
     return page(items,ctx=ctx,route="searchAssertions",cursor=cursor,limit=limit,scope={"subject_code":subject_code,"predicate":predicate,"object_code":object_code,"release_id":release_id})
 
 
 @router.get("/knowledge/models")
 def list_models(cursor:str|None=Query(None), limit:int=Query(50,ge=1,le=100), release_id:str|None=Query(None), population_id:str|None=Query(None), db:Session=Depends(get_session), ctx:AuthContext=Depends(auth_context)):
-    op(ctx,"listModels"); items=syn.models()
-    allowed=_release_refs(db,ctx,release_id,"model_refs")
-    if allowed is not None: items=[x for x in items if (x["id"],x["version"],x["digest"]) in allowed]
+    op(ctx,"listModels"); items=_knowledge_section(db,ctx,release_id,"models")
     if population_id: items=[x for x in items if x["scope"]["population_id"]==population_id]
     return page(items,ctx=ctx,route="listModels",cursor=cursor,limit=limit,scope={"release_id":release_id,"population_id":population_id})
 
 
 @router.get("/knowledge/protocols")
 def list_protocols(cursor:str|None=Query(None), limit:int=Query(50,ge=1,le=100), release_id:str|None=Query(None), db:Session=Depends(get_session), ctx:AuthContext=Depends(auth_context)):
-    op(ctx,"listProtocols"); items=syn.protocols()
-    allowed=_release_refs(db,ctx,release_id,"protocol_refs")
-    if allowed is not None: items=[x for x in items if (x["id"],x["version"],x["digest"]) in allowed]
+    op(ctx,"listProtocols"); items=_knowledge_section(db,ctx,release_id,"protocols")
     return page(items,ctx=ctx,route="listProtocols",cursor=cursor,limit=limit,scope={"release_id":release_id})
 
 
 @router.get("/knowledge/evidence")
 def list_evidence(cursor:str|None=Query(None), limit:int=Query(50,ge=1,le=100), subject_code:str|None=Query(None), release_id:str|None=Query(None), db:Session=Depends(get_session), ctx:AuthContext=Depends(auth_context)):
     op(ctx,"listEvidence")
-    items=syn.evidence()
+    items=_knowledge_section(db,ctx,release_id,"evidence")
     if subject_code: items=[x for x in items if x["target"]["code"]==subject_code or (x.get("test") and x["test"]["code"]==subject_code)]
-    if release_id and release_id not in {syn.SYN_RELEASE["id"],syn.SYN_RELEASE["digest"]}: items=[]
     return page(items,ctx=ctx,route="listEvidence",cursor=cursor,limit=limit,scope={"subject_code":subject_code,"release_id":release_id})
 
 
@@ -1094,13 +1119,19 @@ def build_release(request:Request, body:dict=Body(...), idempotency_key:str|None
             snapshot=get_row(db,ctx,"SourceSnapshot",snapshot_id)
             if snapshot.data.get("source_version")!=ref["version"] or snapshot.data.get("blob_digest")!=ref["digest"]:
                 raise DomainError("artifact_integrity_failed",422,"La référence du snapshot ne correspond pas au contenu importé.")
-        rid=digest(body)
+        for field in ("model_refs","protocol_refs"):
+            if len({(r["id"],r["version"],r["digest"]) for r in body[field]}) != len(body[field]):
+                raise DomainError("invalid_request",422,"Référence dupliquée dans la release.")
+        content=knowledge.select_release(body["model_refs"],body["protocol_refs"])
+        descriptor=knowledge.file_descriptor(content)
+        rid=digest({"build":body,"file":descriptor})
         existing=_release_row_by_digest(db,ctx,rid)
         if existing is None:
-            release={"format":"medikristal.knowledge-release/1","release_id":rid,"version":"0.1.0","status":"candidate","usage":body["intended_use"],"synthetic":body["synthetic"],"files":[],"source_refs":body["source_snapshot_refs"],"model_refs":body["model_refs"],"protocol_refs":body["protocol_refs"],"rights_manifest_ref":syn.RIGHTS,"qualification_refs":[],"minimum_runtime":"0.1.0","built_at":now_iso(),"signatures":[]}
+            release={"format":"medikristal.knowledge-release/1","release_id":rid,"version":"0.1.0","status":"candidate","usage":body["intended_use"],"synthetic":body["synthetic"],"files":[descriptor],"source_refs":body["source_snapshot_refs"],"model_refs":body["model_refs"],"protocol_refs":body["protocol_refs"],"rights_manifest_ref":syn.RIGHTS,"qualification_refs":[],"minimum_runtime":"0.1.0","built_at":now_iso(),"signatures":[]}
             validate("KnowledgeRelease",release)
             created=create_entity(db,ctx,"KnowledgeRelease",release,entity_id=uuid4(),envelope=False,status="candidate",foreign_key=rid)
             existing=_release_row_by_digest(db,ctx,rid)
+            persist_content(db,ctx,existing,content)
             emit_event(db,ctx,"knowledge.release_built","KnowledgeRelease",existing.id,existing.revision,correlation(request),{"release_id":rid,"status":created["status"]})
         operation=make_operation(db,ctx,"build_release",existing.id,correlation(request)); return operation,202,str(operation["revision"])
     p,s,e=idempotent(db,ctx,"buildRelease",idempotency_key,body,action); return response(p,s,e)
@@ -1124,6 +1155,7 @@ def decide_release(release_id:str, request:Request, body:dict=Body(...), idempot
         current=row.data["status"]
         if body["verdict"]=="publish":
             if current!="candidate": raise DomainError("workflow_transition_forbidden",409,"Seule une release candidate peut être publiée.")
+            read_content(db,ctx,row)
             data=update_row(row,status="published")
             event="knowledge.published"
         else:
@@ -1160,6 +1192,7 @@ def activate_release(request:Request, body:dict=Body(...), idempotency_key:str|N
         if not _same_artifact_ref(ref,expected): raise DomainError("artifact_integrity_failed",422,"Référence de release incohérente.")
         if row.data["status"]!="published": raise DomainError("release_not_admitted",409,"Seule une release publiée peut être activée.")
         if row.data.get("synthetic") and row.data.get("usage")!="engineering": raise DomainError("clinical_use_not_admitted",403,"Une release synthétique ne peut être admise cliniquement.")
+        read_content(db,ctx,row)
         cfg,rev=get_configuration(db,ctx,settings.configuration_default)
         cfg["local_release_ref"]=ref
         state=db.get(ConfigurationState,ctx.tenant_id); state.data=cfg; state.revision+=1; state.updated_at=utcnow()
@@ -1191,9 +1224,10 @@ def export_knowledge(request:Request, body:dict=Body(...), idempotency_key:str|N
 @router.post("/contributions")
 def submit_contribution(request:Request, body:dict=Body(...), idempotency_key:str|None=Header(None,alias="Idempotency-Key"), db:Session=Depends(get_session), ctx:AuthContext=Depends(auth_context)):
     op(ctx,"submitContribution"); validate("ContributionInput",body)
+    if body["target_ref"]["id"]=="medikristal:reference-projection":
+        raise DomainError("invalid_request",422,"Utiliser le Studio pour créer un candidat de référence lié à la source.")
     def action():
-        item=create_entity(db,ctx,"Contribution",{**body,"status":"submitted"},status="submitted")
-        emit_event(db,ctx,"contribution.updated","Contribution",item["id"],item["revision"],correlation(request),{"status":"submitted"})
+        item=contribution_workflow.submit(db,ctx,body,correlation(request))
         return item,201,str(item["revision"])
     p,s,e=idempotent(db,ctx,"submitContribution",idempotency_key,body,action); return response(p,s,e)
 
@@ -1212,13 +1246,9 @@ def get_contribution(contribution_id:str, db:Session=Depends(get_session), ctx:A
 def review_contribution(contribution_id:str, request:Request, body:dict=Body(...), idempotency_key:str|None=Header(None,alias="Idempotency-Key"), if_match:str|None=Header(None,alias="If-Match"), db:Session=Depends(get_session), ctx:AuthContext=Depends(auth_context)):
     op(ctx,"reviewContribution"); validate("ReviewDecision",body)
     def action():
-        row=get_row(db,ctx,"Contribution",contribution_id,for_update=True); enforce_match(row,if_match)
-        if row.data["status"] not in {"submitted","screening","under_review","changes_requested"}: raise DomainError("workflow_transition_forbidden",409,"Contribution non révisable dans cet état.")
-        status={"accept":"accepted","reject":"rejected","request_changes":"changes_requested"}[body["verdict"]]
-        item=update_row(row,status=status)
-        emit_event(db,ctx,"contribution.updated","Contribution",row.id,item["revision"],correlation(request),{"status":status})
+        item=contribution_workflow.review(db,ctx,contribution_id,body,if_match,correlation(request))
         return item,200,str(item["revision"])
-    p,s,e=idempotent(db,ctx,"reviewContribution",idempotency_key,body,action); return response(p,s,e)
+    p,s,e=idempotent(db,ctx,"reviewContribution:"+contribution_id,idempotency_key,{"review":body,"expected_revision":if_match},action); return response(p,s,e)
 
 
 @router.post("/providers/policies")

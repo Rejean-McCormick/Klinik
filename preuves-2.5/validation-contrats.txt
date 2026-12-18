@@ -1,0 +1,12 @@
+make: TMPDIR value /tmp: No such file or directory
+make: using default temporary directory '/tmp'
+../venv/bin/python tools/build_contracts.py
+{"schemas": 107, "operations": 80, "examples": 12}
+../venv/bin/python tools/validate_reference.py
+{"pass": 216, "fail": 0, "schemas": 107, "operations": 80, "examples": 12, "chapters": 33}
+../venv/bin/python tools/sync_runtime_assets.py
+runtime assets synchronized
+../venv/bin/python tools/build_sbom.py
+{"components": 8, "output": "sbom.cdx.json"}
+../venv/bin/python tools/build_manifest.py
+{"files": 209}

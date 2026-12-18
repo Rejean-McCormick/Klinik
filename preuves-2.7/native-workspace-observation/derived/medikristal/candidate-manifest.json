@@ -1,0 +1,17 @@
+{
+  "files": {
+    "dictionary-catalog.json": "438f8114a8e6f725fe7de12609c8b3c4e455e18ed6a7b9175f921b39634630d2",
+    "external-crosswalk.json": "eee7320ad06f2e832ebf2d5b9bbd57834d0607c8fbeadb9399e21e00d1426ab0",
+    "identity-registry.json": "fbaecd38b130380f2d55bb83cf73753cbd817b3ad4a4cd1fc73f8e20cc3233e3",
+    "medical-profile-sidecar.json": "bbad934da621253331065e402e444e2462aa1230263caaf9cdf3d36a3f36611a",
+    "semantic-graph.json": "5ddfa65c0ccd1a7608eeaa3ebf05a264822e35528e742376d1b67996820a0895"
+  },
+  "format": "medikristal.kristal-v11-candidate/1",
+  "profile": "medikristal:medical-knowledge-profile:1",
+  "qualification": "candidate_not_registered_not_clinically_admitted",
+  "source_file": {
+    "path": "engineering-knowledge.json",
+    "sha256": "sha256:92bf0481432d9cb100a9bee306724c3f66fc6dadbba7344ca922e68075a4c32f",
+    "size_bytes": 8152
+  }
+}

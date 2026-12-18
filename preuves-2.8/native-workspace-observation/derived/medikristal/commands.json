@@ -1,0 +1,121 @@
+[
+  {
+    "exit_code": 0,
+    "operation": "init",
+    "stderr": "",
+    "stdout": "Initialized Local Kristal workspace: /workspace/scratch/b94076d98d96/work/native-workspace-28\nProfile: open\nNext: fill docs/00..04, register canonical Logical Artifacts, then run build-v9. Portable-AI/Kompiler support is optional: use build-ai or build-v9 --with-ai when needed.\n",
+    "tool": "kristal.py"
+  },
+  {
+    "exit_code": 0,
+    "operation": "classify",
+    "stderr": "",
+    "stdout": "Saved design classification and refreshed derived reader discovery (no canon changes).\n",
+    "tool": "kristal.py"
+  },
+  {
+    "exit_code": 0,
+    "operation": "register-artifact",
+    "stderr": "",
+    "stdout": "Registered canonical Logical Artifact: urn:medikristal:synthetic:identity-registry\n",
+    "tool": "kristal.py"
+  },
+  {
+    "exit_code": 0,
+    "operation": "register-artifact",
+    "stderr": "",
+    "stdout": "Registered canonical Logical Artifact: urn:medikristal:synthetic:semantic-graph\n",
+    "tool": "kristal.py"
+  },
+  {
+    "exit_code": 0,
+    "operation": "register-artifact",
+    "stderr": "",
+    "stdout": "Registered canonical Logical Artifact: urn:medikristal:synthetic:external-crosswalk\n",
+    "tool": "kristal.py"
+  },
+  {
+    "exit_code": 0,
+    "operation": "register-artifact",
+    "stderr": "",
+    "stdout": "Registered canonical Logical Artifact: urn:medikristal:synthetic:dictionary-catalog\n",
+    "tool": "kristal.py"
+  },
+  {
+    "exit_code": 0,
+    "operation": "register-artifact",
+    "stderr": "",
+    "stdout": "Registered canonical Logical Artifact: urn:medikristal:synthetic:engineering-knowledge\n",
+    "tool": "kristal.py"
+  },
+  {
+    "exit_code": 0,
+    "operation": "register-artifact",
+    "stderr": "",
+    "stdout": "Registered canonical Logical Artifact: urn:medikristal:synthetic:fixture-fr-CA\n",
+    "tool": "kristal.py"
+  },
+  {
+    "exit_code": 0,
+    "operation": "register-artifact",
+    "stderr": "",
+    "stdout": "Registered canonical Logical Artifact: urn:medikristal:synthetic:fixture-en-CA\n",
+    "tool": "kristal.py"
+  },
+  {
+    "exit_code": 0,
+    "operation": "enable-v11",
+    "stderr": "",
+    "stdout": "Enabled strict v11 semantics: medikristal-synthetic-candidate / urn:medikristal:engineering:synthetic:v11\nThe v9 commitments remain unchanged until a deliberate new build.\n",
+    "tool": "kristal.py"
+  },
+  {
+    "exit_code": 0,
+    "operation": "check-v11",
+    "stderr": "",
+    "stdout": "{\n  \"namespace_id\": \"urn:medikristal:engineering:synthetic:v11\",\n  \"graph_id\": \"medikristal-synthetic-candidate\",\n  \"registry_ids\": 12,\n  \"KQ\": [\n    \"KQ1\",\n    \"KQ2\",\n    \"KQ3\",\n    \"KQ4\",\n    \"KQ5\",\n    \"KQ6\"\n  ],\n  \"KP\": [\n    \"KP1\",\n    \"KP2\"\n  ],\n  \"catalog_id\": \"medikristal-engineering-fixture-lexicon\"\n}\n",
+    "tool": "kristal.py"
+  },
+  {
+    "exit_code": 0,
+    "operation": "check",
+    "stderr": "",
+    "stdout": "OK: Framework v11 identity profile: medikristal-synthetic-candidate (urn:medikristal:engineering:synthetic:v11)\nWARN: Stale or edited derived reader metadata: kristal.discovery.json; run build-discovery\nWARN: Stale or edited derived reader metadata: derived/reader-inventory.json; run build-discovery\nWARN: Stale or edited derived reader metadata: derived/reader-profile.json; run build-discovery\nWARN: Stub workspace already declares canonical artifacts; verify lifecycle intent\nOK: Local Kristal is structurally coherent: v9 semantic state + optional derived AI read layer + optional v10 hosting envelope.\nNOTE: this does not establish semantic truth or replace independent KristalDiag/framework qualification.\n",
+    "tool": "kristal.py"
+  },
+  {
+    "exit_code": 0,
+    "operation": "build-v9",
+    "stderr": "",
+    "stdout": "OK: Framework v11 identity profile: medikristal-synthetic-candidate (urn:medikristal:engineering:synthetic:v11)\nWARN: Stale or edited derived reader metadata: kristal.discovery.json; run build-discovery\nWARN: Stale or edited derived reader metadata: derived/reader-inventory.json; run build-discovery\nWARN: Stale or edited derived reader metadata: derived/reader-profile.json; run build-discovery\nWARN: Stub workspace already declares canonical artifacts; verify lifecycle intent\nOK: Local Kristal is structurally coherent: v9 semantic state + optional derived AI read layer + optional v10 hosting envelope.\nNOTE: this does not establish semantic truth or replace independent KristalDiag/framework qualification.\nBuilt v9 candidate: /workspace/scratch/b94076d98d96/work/native-workspace-28/build/v9\nAI read layer not built (optional). Use build-ai or build-v9 --with-ai when needed.\nState Logical Commitment: sha256:8a8b684c3d0779dff46a7db278164792a0839670cd3f444b3901d1f74dbeb16e\nLogical Artifacts: 7 (7 computed, 0 precomputed)\n",
+    "tool": "kristal.py"
+  },
+  {
+    "exit_code": 0,
+    "operation": "qualify-v11",
+    "stderr": "",
+    "stdout": "{\n  \"catalog_sha256\": \"cc3dd050c45dcd9cbc947d882038226c0c60bc94bb32f82168daa4065daa2145\",\n  \"framework_version\": \"11.0.0-draft.4\",\n  \"graph_id\": \"medikristal-synthetic-candidate\",\n  \"graph_sha256\": \"5ddfa65c0ccd1a7608eeaa3ebf05a264822e35528e742376d1b67996820a0895\",\n  \"integration_pack\": \"coverage-and-check-matched\",\n  \"languages_tested\": [\n    \"fr-CA\",\n    \"en-CA\"\n  ],\n  \"namespace_id\": \"urn:medikristal:engineering:synthetic:v11\",\n  \"profile\": \"kristal.authoring-framework-qualification/11.0-draft.4\",\n  \"read_only\": true,\n  \"reference_coverage_match\": true,\n  \"valid\": true\n}\n",
+    "tool": "kristal.py"
+  },
+  {
+    "exit_code": 0,
+    "operation": "check",
+    "stderr": "",
+    "stdout": "{\n  \"framework_version\": \"11.0.0-draft.4\",\n  \"graph_id\": \"medikristal-synthetic-candidate\",\n  \"language_count\": 2,\n  \"namespace_id\": \"urn:medikristal:engineering:synthetic:v11\",\n  \"profile\": \"kristal.integration.v11-check/v1\",\n  \"source_sha256\": {\n    \"catalog\": \"cc3dd050c45dcd9cbc947d882038226c0c60bc94bb32f82168daa4065daa2145\",\n    \"crosswalk\": \"eee7320ad06f2e832ebf2d5b9bbd57834d0607c8fbeadb9399e21e00d1426ab0\",\n    \"graph\": \"5ddfa65c0ccd1a7608eeaa3ebf05a264822e35528e742376d1b67996820a0895\",\n    \"registry\": \"fbaecd38b130380f2d55bb83cf73753cbd817b3ad4a4cd1fc73f8e20cc3233e3\"\n  },\n  \"valid\": true\n}\n",
+    "tool": "v11_integration.py"
+  },
+  {
+    "exit_code": 0,
+    "operation": "view",
+    "stderr": "",
+    "stdout": "{\"saved\": \"/workspace/scratch/b94076d98d96/work/native-workspace-28/derived/medikristal/view-fr-CA.json\", \"sha256\": \"741dabb1c7fa50bb008be7820a6650861f54bccc13ac2ce9e7a0741a9ebf0c3b\"}\n",
+    "tool": "v11_integration.py"
+  },
+  {
+    "exit_code": 0,
+    "operation": "view",
+    "stderr": "",
+    "stdout": "{\"saved\": \"/workspace/scratch/b94076d98d96/work/native-workspace-28/derived/medikristal/view-en-CA.json\", \"sha256\": \"77f4dbbc2cf0e0b485bbfd5cfa6e440c4040a4a7b5689163e78c9b635b2ecc3a\"}\n",
+    "tool": "v11_integration.py"
+  }
+]

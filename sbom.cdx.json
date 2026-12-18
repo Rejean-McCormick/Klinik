@@ -15,7 +15,7 @@
       "version": "0.128.2"
     },
     {
-      "bom-ref": "pkg:pypi/pydantic@2.13.5",
+      "bom-ref": "pkg:pypi/pydantic@2.13.4",
       "name": "pydantic",
       "properties": [
         {
@@ -23,9 +23,9 @@
           "value": "backend/requirements.lock"
         }
       ],
-      "purl": "pkg:pypi/pydantic@2.13.5",
+      "purl": "pkg:pypi/pydantic@2.13.4",
       "type": "library",
-      "version": "2.13.5"
+      "version": "2.13.4"
     },
     {
       "bom-ref": "pkg:pypi/sqlalchemy@2.0.50",
@@ -114,7 +114,7 @@
     {
       "dependsOn": [
         "pkg:pypi/fastapi@0.128.2",
-        "pkg:pypi/pydantic@2.13.5",
+        "pkg:pypi/pydantic@2.13.4",
         "pkg:pypi/sqlalchemy@2.0.50",
         "pkg:pypi/alembic@1.18.4",
         "pkg:pypi/uvicorn@0.48.0",
@@ -122,21 +122,21 @@
         "pkg:pypi/jsonschema@4.26.0",
         "pkg:pypi/psycopg@3.3.6"
       ],
-      "ref": "pkg:pypi/medikristal@2.4.0"
+      "ref": "pkg:pypi/medikristal@2.9.1rc1"
     }
   ],
   "metadata": {
     "component": {
-      "bom-ref": "pkg:pypi/medikristal@2.4.0",
+      "bom-ref": "pkg:pypi/medikristal@2.9.1rc1",
       "name": "medikristal",
-      "purl": "pkg:pypi/medikristal@2.4.0",
+      "purl": "pkg:pypi/medikristal@2.9.1rc1",
       "type": "application",
-      "version": "2.4.0"
+      "version": "2.9.1rc1"
     },
     "properties": [
       {
         "name": "medikristal:requirements-lock-sha256",
-        "value": "d1838bd7e3d3ea55c0c4d13e8e4593b680cd1a82ac87a584abeac8704fad5f9f"
+        "value": "7ea1e963a4241142506d9fd23b36f60129d20fa2a811d641d23c04746f74bc18"
       },
       {
         "name": "medikristal:scope-note",
@@ -144,7 +144,7 @@
       }
     ]
   },
-  "serialNumber": "urn:uuid:8846358c-22bb-5108-a719-5ec45826101a",
+  "serialNumber": "urn:uuid:1c31d73d-b32c-569a-9afc-2240374a644e",
   "specVersion": "1.5",
   "version": 1
 }

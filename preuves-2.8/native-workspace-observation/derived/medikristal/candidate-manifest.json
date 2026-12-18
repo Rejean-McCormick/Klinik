@@ -1,0 +1,19 @@
+{
+  "files": {
+    "dictionary-catalog.json": "cc3dd050c45dcd9cbc947d882038226c0c60bc94bb32f82168daa4065daa2145",
+    "external-crosswalk.json": "eee7320ad06f2e832ebf2d5b9bbd57834d0607c8fbeadb9399e21e00d1426ab0",
+    "fixture-en-CA.json": "3e2223d0e7d261b6b455c80a79d16a195d682e7906c98366529053d29fd0331e",
+    "fixture-fr-CA.json": "6ed0faa2d2ed6023cf4950c9026d8f520466c048e8e74697a7b7267f56bd5a79",
+    "identity-registry.json": "fbaecd38b130380f2d55bb83cf73753cbd817b3ad4a4cd1fc73f8e20cc3233e3",
+    "medical-profile-sidecar.json": "28d7367a753e732f0f3386154dd5f8feeebdbc817ecd9ca6e00e333714f909b8",
+    "semantic-graph.json": "5ddfa65c0ccd1a7608eeaa3ebf05a264822e35528e742376d1b67996820a0895"
+  },
+  "format": "medikristal.kristal-v11-candidate/1",
+  "profile": "medikristal:medical-knowledge-profile:1",
+  "qualification": "candidate_not_registered_not_clinically_admitted",
+  "source_file": {
+    "path": "engineering-knowledge.json",
+    "sha256": "sha256:92bf0481432d9cb100a9bee306724c3f66fc6dadbba7344ca922e68075a4c32f",
+    "size_bytes": 8152
+  }
+}

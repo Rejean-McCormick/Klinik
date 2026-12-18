@@ -1,0 +1,8 @@
+200 /studio
+200 /studio.js
+200 /studio.css
+200 /api/v2/studio/overview
+200 /api/v2/studio/exchange
+200 /openapi.json
+200 /api/v2/openapi.json
+packaged corpus /workspace/scratch/b94076d98d96/work/wheel-install/medikristal/_assets/knowledge/engineering-corpus.json sha256:870468ca99c03afc7c6c73821831db77c788730e7ea893c8cf01f5322ba9ab1f

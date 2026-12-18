@@ -19,6 +19,13 @@ EXCLUDED_SUFFIXES = {'.pyc', '.pyo', '.zip', '.whl'}
 
 def included(path: Path) -> bool:
     rel = path.relative_to(ROOT)
+    # Local maintenance utilities already excluded from Git; not shipped.
+    if rel.as_posix() in {"GitSink.bat", "ZmartZnap.pyw"}:
+        return False
+    if (len(rel.parts)==5 and rel.parts[0] in {"preuves-2.7","preuves-2.8"}
+        and rel.parts[1:4]==("native-workspace-observation","build","v9")
+        and rel.name in {"state-snapshot.json","build-receipt.json"}):
+        return path.is_file()
     if any(part in EXCLUDED_DIRS or part.endswith('.egg-info') for part in rel.parts[:-1]):
         return False
     if rel.name in EXCLUDED_FILES or rel.suffix in EXCLUDED_SUFFIXES:
@@ -28,7 +35,7 @@ def included(path: Path) -> bool:
 
 def main() -> None:
     files = []
-    for path in sorted(ROOT.rglob('*')):
+    for path in sorted(ROOT.rglob('*'), key=lambda p: p.relative_to(ROOT).as_posix()):
         if not included(path):
             continue
         data = path.read_bytes()
@@ -39,11 +46,11 @@ def main() -> None:
         })
     payload = {
         'format': 'medikristal.delivery-manifest/2',
-        'document_version': '2.4',
-        'api_version': '2.4.0',
+        'document_version': '2.9.1-qualification-candidate',
+        'api_version': '2.9.1rc1',
         'files': files,
     }
-    (ROOT / 'manifest.json').write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n')
+    (ROOT / 'manifest.json').write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     print(json.dumps({'files': len(files)}))
 
 

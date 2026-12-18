@@ -64,3 +64,7 @@ Cette référence couvre le système complet envisagé, ses objets, algorithmes,
 | 024 | Interfaces et offline construits avec chaque tranche | L9/L10 consolident au lieu d’introduire tardivement ces capacités |
 
 La documentation 1.1 corrige l’ambiguïté d’« exhaustive » : périmètre fonctionnel global décrit, contrats centraux étendus, contenus cliniques et intégrations locales à qualifier. Les limites restantes sont recensées au chapitre 26.
+
+## Consolidation — 2026-12-17
+
+Klinik (the documented rename of MediKristal 2.4) is the application owner. MediKristal 2.5–2.9 is a divergent historical delivery, not another domain owner. Pathos and Hospital Ops remain separately governed reference workspaces. See [the consolidation and retirement gates](CONSOLIDATION.md).

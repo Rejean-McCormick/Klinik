@@ -127,7 +127,7 @@ class LocalSyntheticFacilityAdapter:
         return {"owner": self.owner, "status": "cancelled", "receipt": receipt}
 
     def reconcile(self, command_ref: str) -> dict:
-        return {"owner": self.owner, "status": "confirmed", "command_ref": command_ref}
+        return {"owner": self.owner, "status": "unknown", "command_ref": command_ref}
 
 
 def facility_adapter(owner: str) -> FacilityPort:

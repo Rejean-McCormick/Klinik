@@ -1,0 +1,14 @@
+LevelUpDiag software: WARN
+  N00  PASS         Diagnostic Integrity
+  N01  WARN         Target Context
+  N02  PASS         Repository Inventory
+  N03  PASS         Repository Hygiene
+  N04  PASS         Tooling Discovery
+  N05  PASS         Canonical Software Validators
+  N06  PASS         Security Hygiene
+  MK10  PASS         MediKristal Identity and Layout
+  MK20  PASS         Contract and Traceability Integrity
+  MK30  PASS         Runtime API Smoke
+  MK35  PASS         Unified episode runtime
+  MK40  PASS         Migration Cycle
+Report: /workspace/scratch/b94076d98d96/work/MediKristal-2.5/.levelupdiag/runs/20261217T140124Z-aa86cbf6/summary.json

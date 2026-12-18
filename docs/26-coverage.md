@@ -44,3 +44,13 @@ Toute nouvelle fonction doit entrer dans la matrice avant de recevoir le statut 
 ## Extension constellation (prototype synthétique)
 
 MK-006 / MK-027 : projection locale en lecture seule du parcours fictif et de ses issues atteignables, avec inspection des branches sans mutation. Voir [contrat et vérifications](CONSTELLATION_PARCOURS.md) et `tests/test_episode_constellation.py`. Aucun changement des statuts normatifs de la matrice.
+
+## Consolidation candidate
+
+The source candidate reconciles MK-004/005 (reference inventory and bridge read views), MK-006/027 (extra fictional intake fixtures without changing legacy packages), MK-012/024 (local candidate review), MK-007/011 (synthetic release evidence) and MK-010/022/029 (booking receipt reconciliation). The existing transport contracts and historical traceability identifiers remain unchanged. Runtime qualification is pending; see [consolidation](CONSOLIDATION.md).
+
+### Lot de qualification 2.9.1rc1
+
+Les contrôles de reproductibilité, packaging, SQLite et frontières de confiance
+sont détaillés dans [qualification](QUALIFICATION_2_9_1.md). Les statuts normatifs
+et les exigences de validation réelle ne sont pas promus.

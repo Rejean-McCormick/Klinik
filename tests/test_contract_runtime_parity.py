@@ -50,5 +50,7 @@ def test_packaged_runtime_assets_match_repository_sources():
     root = Path(__file__).resolve().parents[1]
     for name in ('domain.schema.json', 'openapi.json', 'traceability.json'):
         assert (PACKAGE_ROOT / '_assets' / 'contracts' / name).read_bytes() == (root / 'contracts' / name).read_bytes()
-    for name in ('index.html', 'app.js', 'styles.css'):
-        assert (PACKAGE_ROOT / '_assets' / 'frontend' / name).read_bytes() == (root / 'frontend' / name).read_bytes()
+    for source in (root / 'frontend').rglob('*'):
+        if source.is_file():
+            name = source.relative_to(root / 'frontend')
+            assert (PACKAGE_ROOT / '_assets' / 'frontend' / name).read_bytes() == source.read_bytes(), name

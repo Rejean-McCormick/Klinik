@@ -1,0 +1,28 @@
+{
+  "version": "medikristal.reference-projection/1",
+  "source_sha256": "09bebea04d8da9e192a1f03ec64da17e3a93900a557ac7ba9795330d3d9b90e0",
+  "source_size": 2397794304,
+  "source_mtime_ns": 1797515797523870478,
+  "counts": {
+    "dpd_product_record": 58216,
+    "dpd_ingredient_record": 120642,
+    "dpd_status_record": 175780,
+    "hpo_is_a": 24436,
+    "hpo_annotation": 286651,
+    "icd11_parent": 73935,
+    "orpha_association": 233328,
+    "rxnorm_rel_record": 553970
+  },
+  "scanned": {
+    "dpd-produit": 58216,
+    "dpd-ingredient": 120642,
+    "dpd-statut": 175780,
+    "hpo-terme": 20482,
+    "hpo-annotation": 286651,
+    "cim-11": 74248,
+    "orphadata-maladie": 8714,
+    "rxnrel": 2594942
+  },
+  "usage": "reference_only",
+  "clinical_admission": false
+}

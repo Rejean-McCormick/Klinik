@@ -1,0 +1,18 @@
+{
+  "artifact_type": "kristal_dictionary_catalog",
+  "catalog_id": "medikristal-no-reviewed-lexicon",
+  "languages": [
+    {
+      "fallbacks": [],
+      "layers": [],
+      "tag": "fr-CA"
+    },
+    {
+      "fallbacks": [],
+      "layers": [],
+      "tag": "en-CA"
+    }
+  ],
+  "namespace_id": "urn:medikristal:engineering:synthetic:v11",
+  "schema_version": "11.0"
+}

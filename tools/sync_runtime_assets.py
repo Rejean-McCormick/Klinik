@@ -18,10 +18,9 @@ def main() -> None:
     sync_file(ROOT / "examples" / "pathology-synthetic.json", ROOT / "frontend" / "pathology-synthetic.json")
     for name in ("domain.schema.json", "openapi.json", "traceability.json"):
         sync_file(ROOT / "contracts" / name, DEST / "contracts" / name)
-    for name in ("index.html", "app.js", "styles.css", "episode.html", "episodes.js", "episodes.css",
-                 "intake.html", "intake.js", "intake-catalog.json", "reported-symptoms.json",
-                 "symptom-board.js", "symptom-board.css", "konstellation-layout.mjs", "pathology-demo.html", "pathology-demo.js", "pathology-demo.css", "pathology-synthetic.json"):
-        sync_file(ROOT / "frontend" / name, DEST / "frontend" / name)
+    for source in sorted((ROOT / "frontend").rglob("*")):
+        if source.is_file():
+            sync_file(source, DEST / "frontend" / source.relative_to(ROOT / "frontend"))
     print("runtime assets synchronized")
 
 

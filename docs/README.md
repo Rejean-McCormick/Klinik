@@ -1,3 +1,5 @@
+> **Current decision:** [Klinik consolidation and retirement of legacy application](CONSOLIDATION.md). Older architecture pages and reports retain their historical context.
+
 # Klinik documentation — legacy MediKristal baseline
 
 [Current Klinik architecture and status](KLINIK.md) · [Optimization](KLINIK_OPTIMISATION.md) · [English localization scope](LOCALIZATION.md)

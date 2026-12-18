@@ -1,0 +1,104 @@
+{
+  "assertions": [
+    {
+      "id": "KA1",
+      "object": {
+        "id": "KQ1",
+        "kind": "entity"
+      },
+      "predicate": "KP2",
+      "sources": [
+        "KS1"
+      ],
+      "subject": "KQ5"
+    },
+    {
+      "id": "KA2",
+      "object": {
+        "id": "KQ5",
+        "kind": "entity"
+      },
+      "predicate": "KP1",
+      "sources": [
+        "KS2"
+      ],
+      "subject": "KQ6"
+    }
+  ],
+  "coverage_counts": {
+    "direct": 0,
+    "fallback": 0,
+    "missing": 8
+  },
+  "derived_only": true,
+  "limits": "Non-canonical derived read view, not proof of complete translation, identity authority, semantic migration or publication.",
+  "presentation": [
+    {
+      "kind": "property",
+      "lexical": {
+        "status": "missing"
+      },
+      "semantic_id": "KP1"
+    },
+    {
+      "kind": "property",
+      "lexical": {
+        "status": "missing"
+      },
+      "semantic_id": "KP2"
+    },
+    {
+      "kind": "entity",
+      "lexical": {
+        "status": "missing"
+      },
+      "semantic_id": "KQ1"
+    },
+    {
+      "kind": "entity",
+      "lexical": {
+        "status": "missing"
+      },
+      "semantic_id": "KQ2"
+    },
+    {
+      "kind": "entity",
+      "lexical": {
+        "status": "missing"
+      },
+      "semantic_id": "KQ3"
+    },
+    {
+      "kind": "entity",
+      "lexical": {
+        "status": "missing"
+      },
+      "semantic_id": "KQ4"
+    },
+    {
+      "kind": "entity",
+      "lexical": {
+        "status": "missing"
+      },
+      "semantic_id": "KQ5"
+    },
+    {
+      "kind": "entity",
+      "lexical": {
+        "status": "missing"
+      },
+      "semantic_id": "KQ6"
+    }
+  ],
+  "profile": "kristal.integration.read-view/v11.0-draft.1",
+  "requested_locale": "fr-CA",
+  "source": {
+    "catalog_sha256": "438f8114a8e6f725fe7de12609c8b3c4e455e18ed6a7b9175f921b39634630d2",
+    "crosswalk_sha256": "eee7320ad06f2e832ebf2d5b9bbd57834d0607c8fbeadb9399e21e00d1426ab0",
+    "framework_version": "11.0.0-draft.4",
+    "graph_id": "medikristal-synthetic-candidate",
+    "graph_sha256": "5ddfa65c0ccd1a7608eeaa3ebf05a264822e35528e742376d1b67996820a0895",
+    "namespace_id": "urn:medikristal:engineering:synthetic:v11",
+    "registry_sha256": "fbaecd38b130380f2d55bb83cf73753cbd817b3ad4a4cd1fc73f8e20cc3233e3"
+  }
+}

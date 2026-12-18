@@ -1,0 +1,48 @@
+........................................................................ [ 67%]
+..................................                                       [100%]
+=============================== warnings summary ===============================
+../../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                                       Stmts   Miss  Cover   Missing
+------------------------------------------------------------------------
+backend/medikristal/__init__.py                0      0   100%
+backend/medikristal/adapters.py               58      4    93%   112, 115, 118, 121
+backend/medikristal/api.py                  1180    159    87%   101, 139-140, 142, 155, 174-182, 207, 209, 227, 232, 241, 261, 268, 287, 294, 298, 300, 302-305, 321-322, 351, 355, 358, 362, 373-378, 382, 456, 522, 547-558, 568, 578, 590, 592, 604, 667-682, 687, 703, 708, 713-720, 729, 739, 750-753, 762, 780, 790, 793, 795, 857, 872, 874-878, 883, 899, 921, 926, 988-998, 1101, 1109, 1115-1120, 1123, 1212-1213, 1215, 1235, 1240, 1261, 1263, 1265, 1276-1277, 1307, 1365-1366, 1368, 1371, 1377, 1379, 1381, 1399-1401, 1439, 1441, 1452, 1492, 1499, 1502, 1513, 1550, 1593, 1598, 1608-1609
+backend/medikristal/app.py                   104      9    91%   28, 46-47, 82, 101, 106, 131, 135, 143
+backend/medikristal/config.py                 37      4    89%   17, 39, 55, 57
+backend/medikristal/contracts.py              36      1    97%   53
+backend/medikristal/db.py                    145      0   100%
+backend/medikristal/episode_casefile.py       25     25     0%   2-69
+backend/medikristal/episode_catalog.py        21      3    86%   19, 31-32
+backend/medikristal/episode_routing.py        72     72     0%   2-88
+backend/medikristal/episode_rules.py          97      5    95%   95, 106, 126, 148, 150
+backend/medikristal/episode_tasks.py          19      3    84%   21, 24, 30
+backend/medikristal/episodes.py              354     24    93%   141-142, 232-233, 305, 309, 311, 329, 341, 383, 385, 388, 405, 417, 422, 425, 459, 475, 477, 479, 498, 514, 559-560
+backend/medikristal/errors.py                 16      0   100%
+backend/medikristal/importers.py             105     16    85%   40, 50-51, 53, 66, 68, 71, 78-79, 90, 118, 122, 126, 129, 131, 134
+backend/medikristal/intake.py                252     18    93%   114, 123, 141, 151, 161, 174, 196, 199, 202, 214, 238, 262, 268, 291, 313, 373, 378, 383
+backend/medikristal/knowledge.py             151     16    89%   36, 42, 50, 53, 61, 69, 80, 86, 89, 112, 114, 116, 129-130, 163, 198
+backend/medikristal/knowledge_store.py        22      4    82%   19, 24, 30, 33
+backend/medikristal/planning.py               42     22    48%   22, 27, 29, 33, 39-56
+backend/medikristal/provider_budget.py        64     21    67%   28, 40, 49, 51, 56, 58, 62, 87-104
+backend/medikristal/reported_symptoms.py      38      0   100%
+backend/medikristal/security.py               54      7    87%   29, 40, 57, 60, 67-68, 73
+backend/medikristal/store.py                 186     12    94%   174, 182, 209-213, 215, 225, 276, 306, 308
+backend/medikristal/studio.py                 59      6    90%   31, 49-53
+backend/medikristal/synthetic.py              79     12    85%   27, 30, 33, 54, 72, 87-89, 91-92, 142, 146
+backend/medikristal/token_cli.py              25      1    96%   36
+backend/medikristal/util.py                   16      0   100%
+backend/medikristal/worker.py                 65     12    82%   44, 48, 50-53, 55, 97, 101, 120-123, 127
+------------------------------------------------------------------------
+TOTAL                                       3322    456    86%
+Coverage JSON written to file ../coverage-25.json
+106 passed, 1 warning in 19.77s

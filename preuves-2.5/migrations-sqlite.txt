@@ -1,0 +1,15 @@
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial, initial MediKristal persistence
+INFO  [alembic.runtime.migration] Running upgrade 0001_initial -> 0002_integrity, integrity, history, access scope, booking claim and worker inbox
+INFO  [alembic.runtime.migration] Running upgrade 0002_integrity -> 0003_episode_analysis, Persist separately governed episode statistics.
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 0003_episode_analysis -> 0002_integrity, Persist separately governed episode statistics.
+INFO  [alembic.runtime.migration] Running downgrade 0002_integrity -> 0001_initial, integrity, history, access scope, booking claim and worker inbox
+INFO  [alembic.runtime.migration] Running downgrade 0001_initial -> , initial MediKristal persistence
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial, initial MediKristal persistence
+INFO  [alembic.runtime.migration] Running upgrade 0001_initial -> 0002_integrity, integrity, history, access scope, booking claim and worker inbox
+INFO  [alembic.runtime.migration] Running upgrade 0002_integrity -> 0003_episode_analysis, Persist separately governed episode statistics.

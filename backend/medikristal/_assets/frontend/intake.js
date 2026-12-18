@@ -315,6 +315,21 @@ async function init() {
   render(false);
   const params = new URLSearchParams(location.search);
   const id = params.get("recueil");
+  // Presets only preselect declared motifs in the local fictitious atelier.
+  // No request writes an episode until the person explicitly saves the summary.
+  const presets = {"multi":["abdpain","cough"],"uncertain":["headache"],"correction":["backpain"]};
+  const scenario = params.get("scenario");
+  if (!id && session.local && scenario && Object.hasOwn(presets,scenario)
+      && !record && !chosen.size && !symptomBoard.size() && presets[scenario].every(k=>Object.hasOwn(catalogue.motifs,k))) {
+    chosen = new Set(presets[scenario]);
+    render(false);
+    const instruction = {multi:"Simulation : répondre aux fiches fictives Ventre et Toux; voir les choix d’examens.",
+      uncertain:"Simulation : choisir « Incertain » au signal prioritaire pour observer l’abstention.",
+      correction:"Simulation : terminer les examens fictifs, signer puis corriger un résultat."};
+    notice(instruction[scenario]+" Aucun épisode n’est encore enregistré.");
+    params.delete("scenario");
+    history.replaceState(null,"",location.pathname+(params.size?"?"+params:"")+location.hash);
+  }
   if (id && session.read) {
     await openRecord(id);
     if (params.get("dossier") === "1" && record.can_export) await perform("casefile");

@@ -1,0 +1,221 @@
+{
+  "format": "medikristal.corpus-bridge/1",
+  "phase": "native_builds_complete",
+  "index_sha256": "09bebea04d8da9e192a1f03ec64da17e3a93900a557ac7ba9795330d3d9b90e0",
+  "projection_sha256": "50b189b17be7aca2c751b6520f80a66f9778f0b455f87e9719cb080d6991f953",
+  "families": [
+    {
+      "source": "dpd",
+      "documented": true,
+      "indexed_files": 4,
+      "verified_raw_files": 4,
+      "distinct_artifacts": 4,
+      "status": "bridge_supported_indexed"
+    },
+    {
+      "source": "hpo",
+      "documented": true,
+      "indexed_files": 2,
+      "verified_raw_files": 2,
+      "distinct_artifacts": 2,
+      "status": "bridge_supported_indexed"
+    },
+    {
+      "source": "cim-11",
+      "documented": true,
+      "indexed_files": 2,
+      "verified_raw_files": 2,
+      "distinct_artifacts": 2,
+      "status": "bridge_supported_indexed"
+    },
+    {
+      "source": "orphadata",
+      "documented": true,
+      "indexed_files": 2,
+      "verified_raw_files": 2,
+      "distinct_artifacts": 2,
+      "status": "bridge_supported_indexed"
+    },
+    {
+      "source": "rxnorm",
+      "documented": true,
+      "indexed_files": 1,
+      "verified_raw_files": 1,
+      "distinct_artifacts": 1,
+      "status": "bridge_supported_indexed"
+    },
+    {
+      "source": "loinc",
+      "documented": true,
+      "indexed_files": 0,
+      "verified_raw_files": 0,
+      "distinct_artifacts": 0,
+      "status": "not_found_in_scanned_roots"
+    },
+    {
+      "source": "ccdd",
+      "documented": true,
+      "indexed_files": 0,
+      "verified_raw_files": 0,
+      "distinct_artifacts": 0,
+      "status": "not_found_in_scanned_roots"
+    },
+    {
+      "source": "pclocd",
+      "documented": true,
+      "indexed_files": 0,
+      "verified_raw_files": 0,
+      "distinct_artifacts": 0,
+      "status": "not_found_in_scanned_roots"
+    },
+    {
+      "source": "snomed-ct-ca",
+      "documented": true,
+      "indexed_files": 0,
+      "verified_raw_files": 0,
+      "distinct_artifacts": 0,
+      "status": "not_found_in_scanned_roots"
+    },
+    {
+      "source": "rxnorm-complet",
+      "documented": true,
+      "indexed_files": 0,
+      "verified_raw_files": 0,
+      "distinct_artifacts": 0,
+      "status": "not_found_in_scanned_roots"
+    },
+    {
+      "source": "icd-10-ca",
+      "documented": true,
+      "indexed_files": 0,
+      "verified_raw_files": 0,
+      "distinct_artifacts": 0,
+      "status": "not_found_in_scanned_roots"
+    },
+    {
+      "source": "cci",
+      "documented": true,
+      "indexed_files": 0,
+      "verified_raw_files": 0,
+      "distinct_artifacts": 0,
+      "status": "not_found_in_scanned_roots"
+    },
+    {
+      "source": "umls",
+      "documented": true,
+      "indexed_files": 0,
+      "verified_raw_files": 0,
+      "distinct_artifacts": 0,
+      "status": "not_found_in_scanned_roots"
+    },
+    {
+      "source": "monarch",
+      "documented": true,
+      "indexed_files": 0,
+      "verified_raw_files": 0,
+      "distinct_artifacts": 0,
+      "status": "not_found_in_scanned_roots"
+    },
+    {
+      "source": "recommendations",
+      "documented": true,
+      "indexed_files": 0,
+      "verified_raw_files": 0,
+      "distinct_artifacts": 0,
+      "status": "not_found_in_scanned_roots"
+    },
+    {
+      "source": "studies",
+      "documented": true,
+      "indexed_files": 0,
+      "verified_raw_files": 0,
+      "distinct_artifacts": 0,
+      "status": "not_found_in_scanned_roots"
+    },
+    {
+      "source": "mimic",
+      "documented": true,
+      "indexed_files": 0,
+      "verified_raw_files": 0,
+      "distinct_artifacts": 0,
+      "status": "not_found_in_scanned_roots"
+    },
+    {
+      "source": "accessgudid",
+      "documented": true,
+      "indexed_files": 0,
+      "verified_raw_files": 0,
+      "distinct_artifacts": 0,
+      "status": "not_found_in_scanned_roots"
+    },
+    {
+      "source": "ucum",
+      "documented": true,
+      "indexed_files": 0,
+      "verified_raw_files": 0,
+      "distinct_artifacts": 0,
+      "status": "not_found_in_scanned_roots"
+    }
+  ],
+  "duplicate_groups": 0,
+  "clinical_admission": false,
+  "publication": "not_authorized",
+  "scanned_rows": 6971724,
+  "verified_occurrences": 1526958,
+  "dispositions": {
+    "represented_projected_occurrences": 1297797,
+    "source_term_without_projected_relation": 906,
+    "source_lexical_records": 247388,
+    "unprojected_source_relation_records": 2040972,
+    "source_attribute_records": 3384661
+  },
+  "identity_lookup_sha256": "6d37fb6bd16eddf92607a45299a855cde1ab3d960ef391de750b9e70fd2cd917",
+  "scope": "Status report supplied by owner on Windows, not independently reproduced here",
+  "bridges": [
+    {
+      "source": "cim-11",
+      "status": "native_build_verified",
+      "assertions": 73935,
+      "entities": 42939,
+      "source_records": 74248,
+      "commitment": "sha256:d06a93e44049d56945c6008ac6b4f35e17f547cc19834bfd2b68cf7738ac19c8",
+      "snapshot_sha256": "9e5652cbdffe58a875b8dfd2c5b1560e5251675db12c1a32d19e9347ba5abe5a"
+    },
+    {
+      "source": "dpd",
+      "status": "native_build_verified",
+      "assertions": 354638,
+      "entities": 120922,
+      "source_records": 354638,
+      "commitment": "sha256:39cf904f17e4009a47ed0354f423f9e213a184c1932a90b4f2210bb600985a47",
+      "snapshot_sha256": "0fd7001f5dee058b8b9f59dd354f6696c575c51fad40b60bf80c0d04294ed5cd"
+    },
+    {
+      "source": "hpo",
+      "status": "native_build_verified",
+      "assertions": 311087,
+      "entities": 33362,
+      "source_records": 307133,
+      "commitment": "sha256:e2c9b87e8ccab024ab74eaca7d2ae5eacd7a1bb0f44318568d53681491da6827",
+      "snapshot_sha256": "520c9d4171ff2a11df8aaaef3b6bdc0ddf54ba96823aaacffcaae4f03b9a3d7d"
+    },
+    {
+      "source": "orphadata",
+      "status": "native_build_verified",
+      "assertions": 233328,
+      "entities": 13115,
+      "source_records": 8714,
+      "commitment": "sha256:827cdac038cefcba48c753fad1a4784aa7091cea1b3e45cc77ec299babbaeaba",
+      "snapshot_sha256": "514452354bbf6b9adde326c62b0258941ac6bcd54e7f1fd713bec9834f6ccb3f"
+    },
+    {
+      "source": "rxnorm",
+      "status": "native_build_verified",
+      "assertions": 553970,
+      "entities": 82773,
+      "source_records": 6226991,
+      "commitment": "sha256:640e7d7b1a7b905975b7dc71e8298ef1f75aeb216796368c48820e3fa673e367",
+      "snapshot_sha256": "e14e500f44bffe8d515c2d917d650e0c1fd358d0dc5fdf80bffced495df471bc"
+    }
+  ]
+}

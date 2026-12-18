@@ -130,9 +130,10 @@ def test_consented_analytics_and_independent_verification(client, all_headers, t
 
 def test_versioned_api_and_local_lookup(client, all_headers, monkeypatch, tmp_path):
     import sqlite3
+    from contextlib import closing
     from scripts.import_medical_sources import SCHEMA
     index = tmp_path / "public.sqlite3"
-    with sqlite3.connect(index) as db:
+    with closing(sqlite3.connect(index)) as db, db:
         db.executescript(SCHEMA)
         db.execute("INSERT INTO source_file VALUES (1, 'fixture', 'file.zip', 'digest', '{}')")
         db.execute("INSERT INTO record VALUES (1, 1, 'product', 'ABC-12', 'Libellé public', '{}')")

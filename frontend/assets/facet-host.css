@@ -1,0 +1,50 @@
+/* MediKristal host bindings for Facet 0.8.0 / generated tokens 0.9.4.
+   No independent palette. All domain views remain owned by MediKristal. */
+:root { --mk-ink:var(--koa-text); --mk-paper:var(--koa-surface); --mk-muted:var(--koa-muted); --mk-line:var(--koa-line); }
+* { box-sizing:border-box; }
+[hidden] { display:none!important; }
+html { scroll-behavior:auto; }
+body.koa-facet { margin:0; min-height:100vh; font:400 var(--koa-facet-body)/1.55 var(--koa-font-ui); background:var(--koa-canvas); color:var(--koa-text); }
+.koa-facet :where(h1,h2,h3,h4) { font-weight:600; letter-spacing:-.025em; line-height:1.25; overflow-wrap:anywhere; }
+.koa-facet h1 { font-size:var(--koa-facet-display); margin:0 0 var(--koa-space3); }
+.koa-facet h2 { font-size:var(--koa-facet-section); margin:0 0 var(--koa-space3); }
+.koa-facet h3 { font-size:1.125rem; }
+.koa-facet p { overflow-wrap:anywhere; }
+.koa-facet a { color:var(--koa-focus); text-underline-offset:3px; }
+.koa-facet :where(button,input,select,textarea) { font:inherit; color:inherit; min-width:0; }
+.koa-facet :where(button,input,select,textarea,summary,a,[tabindex]):focus-visible { outline:2px solid var(--koa-focus); outline-offset:3px; }
+.koa-facet :where(button) { min-height:var(--koa-target-size); border:1px solid var(--koa-control-line); background:var(--koa-surface); color:var(--koa-text); border-radius:var(--koa-facet-control-radius); padding:9px 14px; font-weight:600; cursor:pointer; line-height:1.35; transition:background var(--koa-motion-fast),border-color var(--koa-motion-fast); }
+.koa-facet :where(button):hover:not(:disabled) { background:var(--koa-selection); }
+.koa-facet :where(button):disabled { opacity:.65; cursor:not-allowed; }
+.koa-facet :where(button.primary, .primary-link, button[aria-pressed="true"]) { background:var(--koa-brand-primary); border-color:var(--koa-brand-primary); color:var(--koa-brand-on-primary); }
+.koa-facet :where(button.primary, .primary-link, button[aria-pressed="true"]):hover:not(:disabled) { background:var(--koa-brand-hover); color:var(--koa-brand-on-primary); }
+.koa-facet :where(input:not([type="checkbox"]):not([type="radio"]),select,textarea) { min-height:var(--koa-target-size); padding:9px 12px; background:var(--koa-surface); border:1px solid var(--koa-control-line); border-radius:var(--koa-facet-control-radius); }
+.koa-facet :where(input[type="checkbox"],input[type="radio"],input[type="range"]) { accent-color:var(--koa-brand-primary); }
+.koa-facet ::placeholder { color:var(--koa-muted); opacity:1; }
+.koa-facet :where(code,pre,.fingerprint,.method) { font-family:var(--koa-font-mono); }
+.koa-facet pre { overflow-wrap:anywhere; white-space:pre-wrap; background:var(--koa-raised); color:var(--koa-text); border-radius:var(--koa-facet-control-radius); padding:var(--koa-space3); overflow:auto; }
+.koa-facet summary { cursor:pointer; color:var(--koa-focus); font-weight:600; padding-block:5px; }
+.koa-facet .skip { position:absolute; left:12px; top:-100px; padding:12px; z-index:50; background:var(--koa-surface); color:var(--koa-focus); border-radius:var(--koa-radius-small); }
+.koa-facet .skip:focus { top:12px; }
+.mk-shell { background:var(--koa-surface); border-bottom:1px solid var(--koa-line); }
+.mk-shell-inner { max-width:1280px; min-height:80px; padding:12px 24px; margin:auto; display:flex; align-items:center; justify-content:space-between; gap:16px 24px; flex-wrap:wrap; }
+.mk-brand { display:flex; flex:none; gap:12px; align-items:center; text-decoration:none; color:var(--koa-text)!important; }
+.mk-mark { display:grid; place-items:center; width:54px; height:48px; padding:7px; background:var(--koa-brand-on-primary); border:1px solid var(--koa-line); border-radius:12px 12px 12px 4px; flex:none; }
+.mk-mark img { display:block; width:100%; height:auto; }
+.mk-brand-copy { display:flex; flex-direction:column; line-height:1.3; }
+.mk-brand-copy strong { font-size:1.125rem; font-weight:650; letter-spacing:-.025em; }
+.mk-brand-copy small { color:var(--koa-muted); font-size:var(--koa-facet-meta); }
+.mk-shell-nav { display:flex; flex:1; justify-content:center; align-items:center; gap:4px; flex-wrap:wrap; }
+.mk-shell-nav a { display:inline-flex; align-items:center; justify-content:center; min-height:var(--koa-target-size); padding:8px 13px; text-decoration:none; border-radius:var(--koa-facet-control-radius); font-size:var(--koa-facet-meta); color:var(--koa-text); }
+.mk-shell-nav a:hover,.mk-shell-nav a[aria-current="page"] { background:var(--koa-selection); color:var(--koa-focus); }
+.mk-shell-nav a[aria-current="page"] { font-weight:650; box-shadow:inset 0 -2px var(--koa-brand-primary); }
+.mk-theme-toggle { display:inline-flex; align-items:center; justify-content:center; gap:8px; font-size:var(--koa-facet-meta)!important; white-space:nowrap; }
+.mk-theme-toggle[aria-pressed="true"] { background:var(--koa-selection)!important; border-color:var(--koa-focus)!important; color:var(--koa-text)!important; }
+.mk-theme-toggle::before { content:"◐"; font-size:1.25rem; line-height:1; color:var(--koa-focus); }
+.mk-simulation-note { display:flex; flex-wrap:wrap; align-items:center; gap:8px; border:1px solid var(--koa-line); border-left:4px solid var(--koa-status-warning); border-radius:var(--koa-facet-control-radius); background:var(--koa-surface); padding:10px 14px; font-size:var(--koa-facet-meta); color:var(--koa-status-warning); }
+.mk-simulation-note strong { font-weight:650; }
+.mk-theme-toggle:disabled { display:none; }
+@media(max-width:740px) { .mk-shell-inner { padding:12px 16px; gap:10px; min-height:auto; } .mk-shell-nav { order:3; flex-basis:100%; justify-content:flex-start; } .mk-shell-nav a { padding-inline:10px; } .mk-brand-copy small { font-size:.82rem; } .mk-mark { width:46px;height:42px; } }
+@media(max-width:370px) { .mk-shell-inner { padding-inline:12px; } .mk-theme-toggle { padding-inline:8px; } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+@media print { .mk-shell,.skip,.mk-theme-toggle { display:none!important; } }

@@ -1,0 +1,137 @@
+{
+  "schema": "levelupdiag.report.v2",
+  "standard": "LevelUpDiag",
+  "standard_version": "1.2.0",
+  "run_id": "20261217T140124Z-aa86cbf6",
+  "level_id": "N02",
+  "level_name": "Repository Inventory",
+  "purpose": "Collect bounded evidence about repository shape and capabilities.",
+  "target_repo_root": "/workspace/scratch/b94076d98d96/work/MediKristal-2.5",
+  "started_at": "2026-12-17T14:01:24+00:00",
+  "ended_at": "2026-12-17T14:01:24+00:00",
+  "verdict": "PASS",
+  "findings": [
+    {
+      "id": "repository.inventory.completed",
+      "verdict": "PASS",
+      "category": "inventory",
+      "message": "Bounded repository inventory completed.",
+      "evidence": {
+        "files": 217,
+        "manifests": 3,
+        "docs": 5
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "inventory",
+      "path": "/workspace/scratch/b94076d98d96/work/MediKristal-2.5/.levelupdiag/inventory/20261217T140124Z-aa86cbf6.json",
+      "description": "Bounded repository inventory"
+    }
+  ],
+  "metrics": {
+    "file_count": 217,
+    "bounded_bytes": 2120879,
+    "top_extensions": [
+      [
+        ".py",
+        67
+      ],
+      [
+        ".md",
+        60
+      ],
+      [
+        ".json",
+        31
+      ],
+      [
+        ".css",
+        10
+      ],
+      [
+        ".js",
+        10
+      ],
+      [
+        ".html",
+        8
+      ],
+      [
+        "<none>",
+        6
+      ],
+      [
+        ".txt",
+        5
+      ],
+      [
+        ".sqlite",
+        4
+      ],
+      [
+        ".sqlite3",
+        3
+      ],
+      [
+        ".ps1",
+        2
+      ],
+      [
+        ".bat",
+        2
+      ],
+      [
+        ".cmd",
+        2
+      ],
+      [
+        ".yml",
+        2
+      ],
+      [
+        ".ini",
+        1
+      ],
+      [
+        ".toml",
+        1
+      ],
+      [
+        ".lock",
+        1
+      ],
+      [
+        ".mako",
+        1
+      ],
+      [
+        ".example",
+        1
+      ]
+    ],
+    "manifests": [
+      {
+        "path": "Makefile",
+        "kind": "make"
+      },
+      {
+        "path": "backend/pyproject.toml",
+        "kind": "python-project"
+      },
+      {
+        "path": "scripts/demo/requirements.txt",
+        "kind": "python-requirements"
+      }
+    ],
+    "documentation": [
+      "README.md",
+      "CHANGELOG.md",
+      "contracts/README.md",
+      "docs/README.md",
+      "examples/README.md"
+    ],
+    "worker_duration_seconds": 0.078
+  }
+}

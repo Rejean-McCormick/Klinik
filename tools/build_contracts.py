@@ -115,7 +115,7 @@ from contract_extensions import extend_domain, extend_api, extend_examples
 extend_domain(globals())
 
 schema={'$schema':'https://json-schema.org/draft/2020-12/schema','$id':'urn:medikristal:contracts:domain:0.2.0','title':'Klinik domain DTO v0.2.0','$defs':D}
-(ROOT/'contracts/domain.schema.json').write_text(json.dumps(schema,ensure_ascii=False,indent=2)+'\n')
+(ROOT/'contracts/domain.schema.json').write_text(json.dumps(schema,ensure_ascii=False,indent=2)+'\n', encoding='utf-8', newline='\n')
 
 # OpenAPI : toutes les opérations ci-dessous sont cibles, aucune n'est implémentée ici.
 components={name:{'$ref':'./domain.schema.json#/$defs/'+name} for name in D}
@@ -189,7 +189,7 @@ endpoint('/configuration','get','getConfiguration','Lire profil sans secrets','C
 endpoint('/configuration/changes','post','changeConfiguration','Changer profil avec contrôle de capacités','Configuration','Configuration','configuration:admin',match=True)
 extend_api(globals())
 api={'openapi':'3.1.0','info':{'title':'Klinik API — cible documentaire','version':'0.2.0','description':'Contrat étendu des opérations centrales, implémenté par le runtime de référence synthétique. Les contrôles sémantiques restent obligatoires.'},'servers':[{'url':'http://localhost:8000/api/v1','description':'Développement local uniquement ; déploiement distant sous TLS.'}],'paths':paths,'components':{'schemas':components,'securitySchemes':{'bearerAuth':{'type':'http','scheme':'bearer','description':'Jeton local ou OIDC vérifié côté serveur.'}}}}
-(ROOT/'contracts/openapi.json').write_text(json.dumps(api,ensure_ascii=False,indent=2)+'\n')
+(ROOT/'contracts/openapi.json').write_text(json.dumps(api,ensure_ascii=False,indent=2)+'\n', encoding='utf-8', newline='\n')
 
 # Exemples cohérents et explicitement synthétiques.
 U=lambda n:f'00000000-0000-4000-8000-{n:012d}'
@@ -219,7 +219,7 @@ examples['contribution']=('Contribution',contribution)
 extend_examples(globals())
 index=[]
 for file,(typ,data) in examples.items():
-    (ROOT/f'examples/{file}.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+    (ROOT/f'examples/{file}.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n', encoding='utf-8', newline='\n')
     index.append({'file':f'{file}.json','schema':typ,'synthetic':True})
-(ROOT/'examples/index.json').write_text(json.dumps(index,indent=2)+'\n')
+(ROOT/'examples/index.json').write_text(json.dumps(index,indent=2)+'\n', encoding='utf-8', newline='\n')
 print(json.dumps({'schemas':len(D),'operations':sum(len(v) for v in paths.values()),'examples':len(examples)}))

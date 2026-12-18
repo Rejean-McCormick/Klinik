@@ -6,18 +6,33 @@ import hmac
 import json
 import os
 import time
+import tempfile
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-DB_PATH = "/tmp/medikristal_pytest.db"
-os.environ.setdefault("MEDIKRISTAL_DATABASE_URL", f"sqlite+pysqlite:///{DB_PATH}")
-os.environ.setdefault("MEDIKRISTAL_ENV", "test")
-os.environ.setdefault("MEDIKRISTAL_ALLOW_TEST_TOKEN", "1")
-os.environ.setdefault("MEDIKRISTAL_AUTH_SECRET", "x" * 64)
-os.environ.setdefault("MEDIKRISTAL_CONTRACT_DIR", str(ROOT / "contracts"))
-os.environ.setdefault("MEDIKRISTAL_FRONTEND_DIR", str(ROOT / "frontend"))
+# Always override database settings before importing the application. The
+# discardable test schema must never target a developer's real database.
+_TEST_DIR = tempfile.TemporaryDirectory(prefix="klinik-consolidation-test-")
+DB_PATH = (Path(_TEST_DIR.name) / "test.sqlite").as_posix()
+os.environ.update({
+    "MEDIKRISTAL_DATABASE_URL": f"sqlite+pysqlite:///{DB_PATH}",
+    "MEDIKRISTAL_ENV": "test",
+    "MEDIKRISTAL_ALLOW_TEST_TOKEN": "1",
+    "MEDIKRISTAL_AUTH_SECRET": "x" * 64,
+    "MEDIKRISTAL_CONTRACT_DIR": str(ROOT / "contracts"),
+    "MEDIKRISTAL_FRONTEND_DIR": str(ROOT / "frontend"),
+    "MEDIKRISTAL_BLOB_DIR": str(Path(_TEST_DIR.name) / "blobs"),
+    "MEDIKRISTAL_LOCAL_EPISODE_DEMO": "0",
+    "MEDIKRISTAL_AUTO_CREATE_SCHEMA": "0",
+    "KLINIK_PATHOS_WORKSHOP": "0",
+})
+for _name in ("MEDIKRISTAL_PUBLIC_INDEX", "MEDIKRISTAL_REFERENCE_PROJECTION",
+              "MEDIKRISTAL_CORPUS_BRIDGE_ROOT", "MEDIKRISTAL_KRISTAL_WORKSPACE",
+              "MEDIKRISTAL_KRISTAL_RECEIPT_SHA256", "MEDIKRISTAL_INITIAL_CONFIGURATION"):
+    os.environ.pop(_name, None)
+
 
 from fastapi.testclient import TestClient
 from medikristal.app import app
@@ -39,6 +54,14 @@ def signed_token(tenant_id: str, principal_id: str, permissions: list[str], case
     pb = _b64(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode())
     sig = _b64(hmac.new(os.environ["MEDIKRISTAL_AUTH_SECRET"].encode(), pb.encode(), hashlib.sha256).digest())
     return pb + "." + sig
+
+
+@pytest.fixture(scope="session", autouse=True)
+def release_test_database():
+    """Explicit Windows-safe finalization of the test-only SQLite pool."""
+    yield
+    engine.dispose()
+    _TEST_DIR.cleanup()
 
 
 @pytest.fixture(autouse=True)

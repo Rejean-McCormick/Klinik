@@ -15,6 +15,7 @@ from .config import load_settings
 from .contracts import openapi_schema
 from .db import Base, engine
 from .episodes import routes as episode_routes
+from .studio import routes as studio_routes
 from .intake import pages as intake_pages, routes as intake_routes
 from .errors import DomainError, error_response
 from .pathology_overlay import project_compiled as pathology_project
@@ -33,7 +34,7 @@ async def lifespan(_: FastAPI):
 
 app = FastAPI(
     title="Klinik",
-    version="2.4.0",
+    version="2.9.1rc1",
     docs_url="/developer/docs",
     redoc_url=None,
     lifespan=lifespan,
@@ -93,6 +94,7 @@ def readyz():
 
 app.include_router(router)
 app.include_router(episode_routes)
+app.include_router(studio_routes)
 app.include_router(intake_routes)
 app.include_router(intake_pages)
 app.include_router(pathos_workshop_routes)
@@ -107,6 +109,18 @@ if settings.frontend_dir.exists():
         if settings.local_episode_demo:
             return RedirectResponse("/pathology-demo")
         return frontend_console()
+
+    @app.get("/studio", include_in_schema=False)
+    def frontend_studio():
+        return FileResponse(settings.frontend_dir / "studio.html")
+
+    @app.get("/studio.js", include_in_schema=False)
+    def frontend_studio_js():
+        return FileResponse(settings.frontend_dir / "studio.js", media_type="application/javascript")
+
+    @app.get("/studio.css", include_in_schema=False)
+    def frontend_studio_css():
+        return FileResponse(settings.frontend_dir / "studio.css", media_type="text/css")
 
     @app.get("/console", include_in_schema=False)
     def frontend_console():

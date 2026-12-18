@@ -34,7 +34,7 @@ OWNER = {
     "CostQuote": "resources", "Booking": "resources", "ServiceOrder": "integrations",
     "Source": "knowledge", "KnowledgeRelease": "knowledge", "Concept": "knowledge", "Assertion": "knowledge",
     "ModelManifest": "knowledge", "ProtocolManifest": "knowledge", "EvidenceEstimate": "knowledge",
-    "Contribution": "contributions", "ProviderPolicy": "integrations", "Operation": "integrations",
+    "Contribution": "contributions", "ContributionReview": "contributions", "ProviderPolicy": "integrations", "Operation": "integrations",
     "TreatmentOption": "treatment", "CarePlan": "treatment", "FollowUpTask": "treatment",
     "ImportReport": "knowledge", "OperationalIncident": "audit", "ImpactAnalysis": "audit",
     "SourceSnapshot": "knowledge", "KnowledgeArtifact": "knowledge", "ImportRun": "knowledge",

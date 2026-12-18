@@ -38,3 +38,10 @@ Aucun moteur Docker ni serveur PostgreSQL n'était disponible dans l'environneme
 ## Ce que ces résultats ne prouvent pas
 
 Ils ne prouvent ni sécurité clinique, ni performance à l'échelle, ni interopérabilité avec un partenaire réel, ni qualification FHIR/Kristal native, ni justesse d'un corpus médical. Ces validations nécessitent les profils externes, données, environnements et procédures de qualification correspondants. La couverture de code n'est pas un indicateur de validité clinique.
+
+## Qualification 2.9.1rc1 — nouvelle campagne requise
+
+Les chiffres antérieurs se rapportent aux anciennes livraisons. Voir
+[qualification 2.9.1rc1](docs/QUALIFICATION_2_9_1.md). Le nombre attendu de tests
+est un inventaire et non un résultat; la mesure de couverture indépendante
+reste la seule preuve de franchissement du seuil de 90 %.

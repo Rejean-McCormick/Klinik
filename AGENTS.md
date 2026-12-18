@@ -48,3 +48,7 @@ Read `docs/26-coverage.md` and the relevant row in `contracts/traceability.json`
 ## Final-system qualification boundary
 
 Before changing release/diagnostic claims, review `docs/FINAL_SYSTEM_ENGINEERING_BOUNDARY.md` and run `python tools/check_delivery_integrity.py` after regenerating `manifest.json`. Do not count a file hash or synthetic test as a clinical approval.
+
+## Consolidation decision
+
+Klinik is the only active application. Read docs/CONSOLIDATION.md before changes. The legacy MediKristal technical namespace stays compatible. Do not establish a second canon or admit medical data. Keep all legacy data and histories until local qualification and dependency migration are verified.

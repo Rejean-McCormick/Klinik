@@ -1,0 +1,62 @@
+{
+  "schema": "levelupdiag.report.v2",
+  "standard": "LevelUpDiag",
+  "standard_version": "1.2.0",
+  "run_id": "20261217T140124Z-aa86cbf6",
+  "level_id": "N01",
+  "level_name": "Target Context",
+  "purpose": "Resolve target, runtime context, VCS state, paths and basic executability.",
+  "target_repo_root": "/workspace/scratch/b94076d98d96/work/MediKristal-2.5",
+  "started_at": "2026-12-17T14:01:24+00:00",
+  "ended_at": "2026-12-17T14:01:24+00:00",
+  "verdict": "WARN",
+  "findings": [
+    {
+      "id": "target.root.exists",
+      "verdict": "PASS",
+      "category": "target",
+      "message": "Target repository root is available.",
+      "path": "/workspace/scratch/b94076d98d96/work/MediKristal-2.5"
+    },
+    {
+      "id": "target.layout.standalone",
+      "verdict": "PASS",
+      "category": "target",
+      "message": "Standalone LevelUpDiag-MediKristal suite is diagnosing an explicitly selected target.",
+      "evidence": {
+        "tool_root": "/workspace/scratch/b94076d98d96/work/LevelUpDiag-MediKristal-2.5",
+        "target_root": "/workspace/scratch/b94076d98d96/work/MediKristal-2.5"
+      }
+    },
+    {
+      "id": "runtime.platform.detected",
+      "verdict": "PASS",
+      "category": "environment",
+      "message": "Runtime platform detected.",
+      "evidence": {
+        "system": "Linux",
+        "release": "6.18.64",
+        "python": "3.12.16"
+      }
+    },
+    {
+      "id": "target.vcs.detected",
+      "verdict": "WARN",
+      "category": "vcs",
+      "message": "No Git repository was detected; VCS protection will be limited.",
+      "evidence": {
+        "git_available": true
+      }
+    }
+  ],
+  "artifacts": [],
+  "metrics": {
+    "cwd": "/workspace/scratch/b94076d98d96/work/MediKristal-2.5",
+    "control_root": "/workspace/scratch/b94076d98d96/work/MediKristal-2.5/.levelupdiag",
+    "git": {
+      "available": true,
+      "repository": false
+    },
+    "worker_duration_seconds": 0.057
+  }
+}

@@ -36,7 +36,7 @@ def expire_holds_once(limit: int = 100) -> int:
     with SessionLocal() as session:
         rows = session.execute(select(Entity).where(
             Entity.kind == "Booking",
-            Entity.status.in_(["held", "confirm_requested"]),
+            Entity.status == "held",
         ).order_by(Entity.updated_at, Entity.id).limit(limit).with_for_update(skip_locked=True)).scalars().all()
         for row in rows:
             raw_deadline = row.data.get("hold_expires_at")

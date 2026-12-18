@@ -1,0 +1,20 @@
+{
+  "format": "klinik.consolidation-engineering-observation/1",
+  "date": "2026-12-17",
+  "candidate": "2.9.0rc1",
+  "scope": "Engineering observations only; no clinical qualification",
+  "executed": {
+    "original_klinik_baseline_hash_match": 533,
+    "consolidation_core": {"passed": 5, "failed": 0},
+    "original_episode_constellation": {"passed": 3, "failed": 0},
+    "pathos_adapter_actual_private_releases": {"passed": 11, "failed": 0, "skipped": 2, "reason_skipped": "Framework and Integration Pack checkouts not available in this environment"},
+    "native_renderer_node_tests": {"passed": 6, "failed": 0},
+    "native_receipt_missing_input": "BLOCKED as expected",
+    "documentation": "PASS, see validation-report.json",
+    "python_and_frontend_syntax": "PASS",
+    "source_integrity": "PASS (check_delivery_integrity.py)"
+  },
+  "not_executed": ["Full Python application and merged HTTP suites (SQLAlchemy, Alembic, orjson, pytest absent)", "Owner Windows 56-source audit and five native receipt verification", "Installed runtime dependency qualification", "Full browser review", "Docker/PostgreSQL", "Independent LevelUpDiag migration and qualification"],
+  "clinical_admission": false,
+  "retirement_allowed": false
+}

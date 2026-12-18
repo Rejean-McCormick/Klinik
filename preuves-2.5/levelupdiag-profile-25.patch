@@ -1,0 +1,44 @@
+--- original/levelupdiag.config.json
++++ profile-2.5/levelupdiag.config.json
+@@ -128,7 +128,7 @@
+   },
+   "medikristal": {
+     "expected_project_name": "medikristal",
+-    "expected_version": "2.2.0",
++    "expected_version": "2.5.0",
+     "expected_operations": 80,
+     "expected_schemas": 107,
+     "expected_examples": 12,
+--- original/probes/unified_episode.py
++++ profile-2.5/probes/unified_episode.py
+@@ -1,4 +1,4 @@
+-"""Independent, local TestClient exercise of the MediKristal 2.2 episode."""
++"""Independent, local TestClient exercise of the MediKristal 2.5 episode."""
+ from __future__ import annotations
+ 
+ import json
+@@ -9,7 +9,7 @@
+ 
+ 
+ INTAKES = "/api/v2/intake/episodes"
+-ANSWERS = (("alarm", "absent"), ("discomfort", "present"), ("itch", "absent"))
++ANSWERS = (("alarm", "absent"), ("belly_cue", "present"), ("belly_repeat", "absent"), ("cough_cue", "absent"))
+ 
+ 
+ def exercise(client, drain, validate):
+@@ -36,13 +36,13 @@
+     get("/episodes.js")
+     catalog = get("/api/v2/intake/catalog").json()
+     families, motifs = catalog["families"], catalog["motifs"]
+-    assert len(families) == 20 and len(motifs) == 146, "catalog inventory differs from 2.2"
++    assert len(families) == 20 and len(motifs) == 146, "catalog inventory differs from 2.5"
+     assert {item for group in families for item in group["motifs"]} == set(motifs), "motif reachability differs"
+     completed.append("normal_entry_and_catalog")
+ 
+     v2 = get("/api/v2/openapi.json").json()
+     intake_contract = get("/api/v2/intake/openapi.json").json()
+-    assert v2["info"]["version"] == "2.2.0" and intake_contract["info"]["version"] == "1.2.0"
++    assert v2["info"]["version"] == "2.5.0" and intake_contract["info"]["version"] == "1.5.0"
+     assert "/api/v2/episodes/{episode_id}/orders/{order_id}/task-completed" in v2["paths"]
+     assert "/api/v2/intake/episodes/{identifier}/casefile" in intake_contract["paths"]
+     completed.append("v2_contract_separate_from_v1")

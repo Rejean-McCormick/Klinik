@@ -1,0 +1,728 @@
+{
+  "format": "medikristal.source-reconciliation/1",
+  "scope": "local engineering inventory, no equivalence, admission, deletion or publication",
+  "index_sha256": "09bebea04d8da9e192a1f03ec64da17e3a93900a557ac7ba9795330d3d9b90e0",
+  "projection_sha256": "50b189b17be7aca2c751b6520f80a66f9778f0b455f87e9719cb080d6991f953",
+  "pathos_databases": {
+    "pathos_medical": {
+      "sha256": "adae4f223ed709742163f680dda521ef41695c26f02e030aceefff8c15ff608d",
+      "bytes": 253345792
+    },
+    "pathos_layered": {
+      "sha256": "dabec937fba520476e4964de59efe8b033028de404b5f64127228a054848a60b",
+      "bytes": 872955904
+    },
+    "pathos_identity": {
+      "sha256": "1d4106f5058efc463edc1aef4ecfb2879fe99f731dd003749fc4f8ecb54419ca",
+      "bytes": 109039616
+    }
+  },
+  "observed_lineage": {
+    "original_files": 11,
+    "additional_acquisitions": 45,
+    "exact_sources_reused": 6,
+    "distinct_file_hashes": 56,
+    "pathos_intake_catalog_entries": 51,
+    "excluded_additional_downloads": 2,
+    "pathos_annotation_counts": {
+      "HPOA": 286651,
+      "Orphanet": 116664
+    },
+    "medikristal_projection_occurrences": 1526958,
+    "orphanet_projection_fr_en": {
+      "legacy-index/en_product4.xml": 116664,
+      "legacy-index/fr_product4.xml": 116664
+    },
+    "orphanet_bilingual_pairs_agreed": 116664,
+    "clinical_admission": false
+  },
+  "source_catalog": [
+    {
+      "sha256": "e89dc3e303c5372b101059b273cb96230d957a37ca760440b85db6a2e3575737",
+      "bytes": 1508674,
+      "origin": "MediKristal-Donnees",
+      "source": "dpd",
+      "filename": "allfiles.zip",
+      "relative_path": "dpd/allfiles.zip/e89dc3e303c5372b101059b273cb96230d957a37ca760440b85db6a2e3575737/allfiles.zip",
+      "consumers": [
+        "medikristal-reference"
+      ],
+      "disposition": "medikristal_only"
+    },
+    {
+      "sha256": "8b95c9313e6bc61828c865c7b4cf2a4dc4aa655f019401e013795893c9cc3a43",
+      "bytes": 369402,
+      "origin": "MediKristal-Donnees",
+      "source": "dpd",
+      "filename": "allfiles_ap.zip",
+      "relative_path": "dpd/allfiles_ap.zip/8b95c9313e6bc61828c865c7b4cf2a4dc4aa655f019401e013795893c9cc3a43/allfiles_ap.zip",
+      "consumers": [
+        "medikristal-reference"
+      ],
+      "disposition": "medikristal_only"
+    },
+    {
+      "sha256": "080b267ac7cc0c3e2e5c9d6dd1ef3c6edea406eb6be0b09d4d92fdbfa35ac0bf",
+      "bytes": 5603318,
+      "origin": "MediKristal-Donnees",
+      "source": "dpd",
+      "filename": "allfiles_ia.zip",
+      "relative_path": "dpd/allfiles_ia.zip/080b267ac7cc0c3e2e5c9d6dd1ef3c6edea406eb6be0b09d4d92fdbfa35ac0bf/allfiles_ia.zip",
+      "consumers": [
+        "medikristal-reference"
+      ],
+      "disposition": "medikristal_only"
+    },
+    {
+      "sha256": "1cd881bc3e9ccec598d75b619feed3834d63c372e8b8ad71b869e454d9483d95",
+      "bytes": 315297,
+      "origin": "MediKristal-Donnees",
+      "source": "dpd",
+      "filename": "allfiles_dr.zip",
+      "relative_path": "dpd/allfiles_dr.zip/1cd881bc3e9ccec598d75b619feed3834d63c372e8b8ad71b869e454d9483d95/allfiles_dr.zip",
+      "consumers": [
+        "medikristal-reference"
+      ],
+      "disposition": "medikristal_only"
+    },
+    {
+      "sha256": "93dace952fcb3ec4728818857f6ba76bc2d5312f4d83266519b8694b8e798f22",
+      "bytes": 10863613,
+      "origin": "MediKristal-Donnees",
+      "source": "hpo",
+      "filename": "hp.obo",
+      "relative_path": "hpo/hp.obo/93dace952fcb3ec4728818857f6ba76bc2d5312f4d83266519b8694b8e798f22/hp.obo",
+      "consumers": [
+        "medikristal-reference",
+        "pathos-disease-intake"
+      ],
+      "disposition": "shared_exact_source"
+    },
+    {
+      "sha256": "e89aa39c8f97bf5a52c5d160f9250a603681d630ade8ec2679d84ac5aece1f72",
+      "bytes": 35816037,
+      "origin": "MediKristal-Donnees",
+      "source": "hpo",
+      "filename": "phenotype.hpoa",
+      "relative_path": "hpo/phenotype.hpoa/e89aa39c8f97bf5a52c5d160f9250a603681d630ade8ec2679d84ac5aece1f72/phenotype.hpoa",
+      "consumers": [
+        "medikristal-reference",
+        "pathos-disease-intake"
+      ],
+      "disposition": "shared_exact_source"
+    },
+    {
+      "sha256": "c5c7c4a07ad007892a642afd1599314f303eac5dcee89c1d1e315fcf64fa2f0f",
+      "bytes": 4979802,
+      "origin": "MediKristal-Donnees",
+      "source": "cim-11",
+      "filename": "SimpleTabulation-ICD-11-MMS-fr.zip",
+      "relative_path": "cim-11/SimpleTabulation-ICD-11-MMS-fr.zip/c5c7c4a07ad007892a642afd1599314f303eac5dcee89c1d1e315fcf64fa2f0f/SimpleTabulation-ICD-11-MMS-fr.zip",
+      "consumers": [
+        "medikristal-reference",
+        "pathos-disease-intake"
+      ],
+      "disposition": "shared_exact_source"
+    },
+    {
+      "sha256": "f1356588f40953a83e3af2b662deab47c5e269f944d1ea4ed0cfeb2007c7cd39",
+      "bytes": 4214980,
+      "origin": "MediKristal-Donnees",
+      "source": "cim-11",
+      "filename": "SimpleTabulation-ICD-11-MMS-en.zip",
+      "relative_path": "cim-11/SimpleTabulation-ICD-11-MMS-en.zip/f1356588f40953a83e3af2b662deab47c5e269f944d1ea4ed0cfeb2007c7cd39/SimpleTabulation-ICD-11-MMS-en.zip",
+      "consumers": [
+        "medikristal-reference",
+        "pathos-disease-intake"
+      ],
+      "disposition": "shared_exact_source"
+    },
+    {
+      "sha256": "526123718342e00b1905b79ed9de265a9fc51fc8bbe57a7e3852100f65fb4bd8",
+      "bytes": 47999029,
+      "origin": "MediKristal-Donnees",
+      "source": "orphadata",
+      "filename": "fr_product4.xml",
+      "relative_path": "orphadata/fr_product4.xml/526123718342e00b1905b79ed9de265a9fc51fc8bbe57a7e3852100f65fb4bd8/fr_product4.xml",
+      "consumers": [
+        "medikristal-reference",
+        "pathos-disease-intake"
+      ],
+      "disposition": "shared_exact_source"
+    },
+    {
+      "sha256": "4f44e8a61201399911aa1ba44a293c0ccaa5ce11272c47d40862255cb72f6b32",
+      "bytes": 47893357,
+      "origin": "MediKristal-Donnees",
+      "source": "orphadata",
+      "filename": "en_product4.xml",
+      "relative_path": "orphadata/en_product4.xml/4f44e8a61201399911aa1ba44a293c0ccaa5ce11272c47d40862255cb72f6b32/en_product4.xml",
+      "consumers": [
+        "medikristal-reference",
+        "pathos-disease-intake"
+      ],
+      "disposition": "shared_exact_source"
+    },
+    {
+      "sha256": "c742a6c4b2995194aa3479400e08a7c1ad707178bfc80fe9c8cd7afa693ae987",
+      "bytes": 75032750,
+      "origin": "MediKristal-Donnees",
+      "source": "rxnorm",
+      "filename": "RxNorm_full_prescribe_11022026.zip",
+      "relative_path": "rxnorm/RxNorm_full_prescribe_11022026.zip/c742a6c4b2995194aa3479400e08a7c1ad707178bfc80fe9c8cd7afa693ae987/RxNorm_full_prescribe_11022026.zip",
+      "consumers": [
+        "medikristal-reference"
+      ],
+      "disposition": "medikristal_only"
+    },
+    {
+      "sha256": "dbd44dd0fa449bb854f155ad61f52e6d289ad086d47a806c915979813d671030",
+      "bytes": 108029318,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "mondo.json",
+      "relative_path": "Sources/MONDO/mondo.json",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "925a531c463303ea2c00e00ba9c9b36a9651ffcea288134f0bc5c40ee50d65b9",
+      "bytes": 53435198,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "mondo.obo",
+      "relative_path": "Sources/MONDO/mondo.obo",
+      "consumers": [],
+      "disposition": "alternate_serialization_not_independent"
+    },
+    {
+      "sha256": "df8d562a0c6011af36a74eb4000ce81ca7d723e8031010819fb71727c0962bbb",
+      "bytes": 54026799,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product1.xml",
+      "relative_path": "Sources/Orphanet/Alignments/en_product1.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "d494e25cf417bd6c5b4706470bd411517e8be4e84cf9837699ecc1bbdb8ac273",
+      "bytes": 55227030,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "fr_product1.xml",
+      "relative_path": "Sources/Orphanet/Alignments/fr_product1.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "4ee19ff4089c135282763de8d6debeef70874faaf51c7e6a6c4d87141f7b93a7",
+      "bytes": 208486,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_146.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_146.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "6820647bc62f68e7a997917f2edee186fa1f8caf68f29b97a7da9eebba135dd4",
+      "bytes": 5029690,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_147.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_147.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "b71ba21d42e30ed3bf62447b6263b35e7d03685e3a5900306c81740d30459614",
+      "bytes": 219314,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_148.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_148.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "8fee2d807f50ecbfa3c524d178011f8204a4a9b298ccd362c03844b6f29fca98",
+      "bytes": 909135,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_150.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_150.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "6f3dd4a4df04c380f01852e83de53e38fdce44562216958d2e7a16ff5d6e3239",
+      "bytes": 314685,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_152.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_152.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "d2e8007b80e2d776d6f7b9359f63ef098a6c67b65f3b6e09f5e26107e8adb1fd",
+      "bytes": 15716771,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_156.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_156.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "9b8c7234d5c44179940d11c50c58caa345d72244382eb408d4be01a91a61ec62",
+      "bytes": 4530714,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_181.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_181.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "37b9af2a5b4eb0f96ccbdfffe37a9fea84394f6fb8ec2f851b364321893f32f9",
+      "bytes": 190016,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_182.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_182.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "0f0006f5182b5cda14570b6ca1838ffd6645e7049595d3802f375d6585e52fb0",
+      "bytes": 165849,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_183.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_183.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "6616bb426a867d51be08cbc84ab00cacb0b07453650083c6c4f3cdb60ffd1e4c",
+      "bytes": 225199,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_184.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_184.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "530bb54c0f9a33040c6293337705b5fc4221618364f4be480babfa1eb90cef64",
+      "bytes": 186332,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_185.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_185.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "e0ef973d0e27900dfccf9cede2fef817702df77395555132995892f1979f1f30",
+      "bytes": 67467,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_186.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_186.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "7c6cd016af9cb9d588064aa19944614b67c2217098c7768e40d3504fcda0e03f",
+      "bytes": 912262,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_187.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_187.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "aa02ca3906a6d77c20f4cba4e9ed669a75b466e9582f8d93fbb046c14272209f",
+      "bytes": 381029,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_188.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_188.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "af040761b132e3c40fb5e96fba5ec5be843afa4a0897c34acc310b8fa410ddb5",
+      "bytes": 1392310,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_189.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_189.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "982bbdd735bb362bf525ea3251d4838af62cff1364aef4c030367473e0bf1b5d",
+      "bytes": 752866,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_193.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_193.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "b43e7ffafa56c678a0408cdff025197d4ee149f4a6d0443d125ead3f53303e4d",
+      "bytes": 545599,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_194.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_194.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "c3d1a40af2ddd9943f19e7c5dc00389c8f1eb3932805f8729e2f05210ed23c24",
+      "bytes": 374312,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_195.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_195.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "6e4c3a2f97a12cecb9047630606028637d8afc1ef1b9bf7369e5ee1ce17e9f35",
+      "bytes": 270389,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_196.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_196.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "a3ac938bbf8ec6049d9fa85cbab14740a9ad4d47a2d702c5272e7fe57e6e64fd",
+      "bytes": 96133,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_197.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_197.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "379ec48dcb2615096be4a27da61efc02fdba896d77123e9875975685f8114a8c",
+      "bytes": 316304,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_198.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_198.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "bb7cccffe48739825c8df5cbfc4120e4aef2a279c73155f2a03bda538f59bc16",
+      "bytes": 810622,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_199.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_199.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "6257547c5240ddd312332583c4b257dbbe4ac9647c31a153117ecab7541624c5",
+      "bytes": 374650,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_200.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_200.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "82cfb106e1b013f103308bab9c4e4148ab99493f5232e36f8411db4a35758daa",
+      "bytes": 161354,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_201.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_201.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "d6e47a48ab1261aa3544b76c1c42474053255b3160f29dc37b3e1e3875e11e59",
+      "bytes": 1099740,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_202.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_202.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "7707dadee052e6bf66d5eb63d960d04d27ef0ba2400fb448989ecc5eb63d6d7d",
+      "bytes": 151094,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_203.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_203.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "22ed23b50ce42fb6aea2ac2857e0b3afdd3816fcb9cdc5e59ab12a8aa46fa3b8",
+      "bytes": 42737,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_204.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_204.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "984aa0bc033ceac8ba0d985cdf56cfb27035b5eefd651ca3ec5e5674c017261a",
+      "bytes": 246729,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_205.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_205.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "fdde99945f3394f07767f7a1179ceeb9d5386c6cd4220032cc279c899115a76e",
+      "bytes": 178660,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_209.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_209.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "061473ebc471e1fab3f026caf3b18ce1e80319df1d1f38b37d52f5d51e6380a7",
+      "bytes": 9583,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_212.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_212.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "decf226a07cd43e0bad7640b10def8da1feb45db8dbfc49f3fb3530134ba6947",
+      "bytes": 25855,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_216.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_216.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "271ef4beaaf00f6b537871b4b723e5c49a4be31ad9811343e155d619d751915b",
+      "bytes": 93652,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_231.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_231.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "59267c92529cc821e8e4f038214e7efe1d43b118d886dbca172ff29c48c393d3",
+      "bytes": 1576078,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_233.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_233.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "c7b46ad3775725e993da76727acd44319bab6f030b6c960fa73c92888ed9954e",
+      "bytes": 2063,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product3_235.xml",
+      "relative_path": "Sources/Orphanet/Classifications/en_product3_235.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "6b492b3cc61e5a0327de12f59386a07a071760a938d0bbd8f525bc4a5f71b7f0",
+      "bytes": 16178169,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product9_prev.xml",
+      "relative_path": "Sources/Orphanet/Epidemiology/en_product9_prev.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "2658c2fcc43c30c9351475c86053d290a2ab93725b9f1217fb7ae1fc62545c34",
+      "bytes": 16213577,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "fr_product9_prev.xml",
+      "relative_path": "Sources/Orphanet/Epidemiology/fr_product9_prev.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "f1c039f78683beea7ca5b34d1c01c4ec98f80e8ca488eee69770074db1020e39",
+      "bytes": 22612034,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product6.xml",
+      "relative_path": "Sources/Orphanet/Genes/en_product6.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "63d0e31a72141a9efe6746f8fd82c2bae67b4212809a49557a2229fe02cc4a74",
+      "bytes": 12778388,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product7.xml",
+      "relative_path": "Sources/Orphanet/Linearisation/en_product7.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "38fef7e9e398addb147e57df7bb523e5ef072e03c0208ae81b37a2fd200af1ab",
+      "bytes": 6948952,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "en_product9_ages.xml",
+      "relative_path": "Sources/Orphanet/NaturalHistory/en_product9_ages.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "a5d3f22223d895483c483ca788380b7868e127c1d7e7cf72df649f46edff2598",
+      "bytes": 7056890,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "fr_product9_ages.xml",
+      "relative_path": "Sources/Orphanet/NaturalHistory/fr_product9_ages.xml",
+      "consumers": [
+        "pathos-disease-intake"
+      ],
+      "disposition": "pathos_additional_source"
+    },
+    {
+      "sha256": "bc487c9196c3034b8409f027da774b149a5ff710841ad8e6fec3f7d6dcd5b871",
+      "bytes": 69869568,
+      "origin": "Klinik",
+      "source": "pathos-acquisition",
+      "filename": "icdapi-setup-2.6.0.msi",
+      "relative_path": "Sources/WHO/icdapi-setup-2.6.0.msi",
+      "consumers": [],
+      "disposition": "installer_not_medical_data"
+    }
+  ],
+  "owners": {
+    "original_sources": "existing data directories, content addressed",
+    "native_reference": "MediKristal 2.9 five native source bridges; candidate only",
+    "medical_evidence": "Pathos Medical 02 read model and source locators in Staging 01",
+    "procedures": "Kristal Hospital Ops, documentary only",
+    "reasoning": "Klinik pure cumulative engine, synthetic only",
+    "case_and_execution": "MediKristal episode with existing revision and authorization contracts"
+  },
+  "limitations": [
+    "Original MediKristal index and 56 raw source paths not accessible here; compare exact local file bytes with verifier.",
+    "Source hashes prove byte identity, not clinical equivalence or independence.",
+    "Shared source representations must not be summed as independent evidence."
+  ]
+}

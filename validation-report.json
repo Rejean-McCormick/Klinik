@@ -2,142 +2,22 @@
   "scope": "Validation documentaire et sous-ensemble de schéma généré ; pas validation complète OpenAPI/JSON Schema externe, pas test applicatif ou clinique.",
   "checks": [
     {
-      "name": "json:sbom.cdx.json",
+      "name": "json:Klinik-Grande-Visite/package-manifest.json",
       "status": "PASS",
       "detail": ""
     },
     {
-      "name": "json:source-snapshots.json",
+      "name": "json:Klinik-Grande-Visite/scene-audit.json",
       "status": "PASS",
       "detail": ""
     },
     {
-      "name": "json:frontend/pathology-synthetic.json",
+      "name": "json:Klinik-Visite-Studio/package-manifest.json",
       "status": "PASS",
       "detail": ""
     },
     {
-      "name": "json:frontend/intake-catalog.json",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "json:frontend/reported-symptoms.json",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "json:examples/pathology-synthetic.json",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "json:examples/cost.json",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "json:examples/procedure.json",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "json:examples/booking.json",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "json:examples/provider-policy.json",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "json:examples/index.json",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "json:examples/case.json",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "json:examples/evaluation.json",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "json:examples/workflow.json",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "json:examples/followup.json",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "json:examples/result-batch.json",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "json:examples/capability.json",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "json:examples/observation.json",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "json:examples/contribution.json",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "json:contracts/episode-de-soins.schema.json",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "json:contracts/domain.schema.json",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "json:contracts/openapi.json",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "json:contracts/traceability.json",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "json:contracts/episode-de-soins-v2.schema.json",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "json:backend/medikristal/episode_pathway.json",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "json:backend/medikristal/_assets/frontend/pathology-synthetic.json",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "json:backend/medikristal/_assets/frontend/intake-catalog.json",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "json:backend/medikristal/_assets/frontend/reported-symptoms.json",
+      "name": "json:Klinik-Visite-Studio/scene-audit.json",
       "status": "PASS",
       "detail": ""
     },
@@ -153,6 +33,546 @@
     },
     {
       "name": "json:backend/medikristal/_assets/contracts/traceability.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:backend/medikristal/_assets/frontend/intake-catalog.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:backend/medikristal/_assets/frontend/pathology-synthetic.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:backend/medikristal/_assets/frontend/reported-symptoms.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:backend/medikristal/_assets/knowledge/engineering-corpus.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:backend/medikristal/episode_pathway.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:contracts/domain.schema.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:contracts/episode-de-soins-v2.schema.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:contracts/episode-de-soins.schema.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:contracts/openapi.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:contracts/traceability.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:docs/consolidation-engineering-observation.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:docs/consolidation-lineage.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:examples/booking.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:examples/capability.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:examples/case.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:examples/contribution.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:examples/cost.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:examples/evaluation.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:examples/followup.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:examples/index.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:examples/observation.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:examples/pathology-synthetic.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:examples/procedure.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:examples/provider-policy.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:examples/result-batch.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:examples/workflow.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:frontend/intake-catalog.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:frontend/pathology-synthetic.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:frontend/reported-symptoms.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.5/coverage.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.5/http-smoke.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.5/levelupdiag-adapte/levels/MK10/result.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.5/levelupdiag-adapte/levels/MK20/result.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.5/levelupdiag-adapte/levels/MK30/result.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.5/levelupdiag-adapte/levels/MK35/result.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.5/levelupdiag-adapte/levels/MK40/result.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.5/levelupdiag-adapte/levels/N00/result.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.5/levelupdiag-adapte/levels/N01/result.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.5/levelupdiag-adapte/levels/N02/result.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.5/levelupdiag-adapte/levels/N03/result.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.5/levelupdiag-adapte/levels/N04/result.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.5/levelupdiag-adapte/levels/N05/result.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.5/levelupdiag-adapte/levels/N06/result.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.5/levelupdiag-adapte/summary.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.5/levelupdiag-original/levels/MK10/result.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.5/levelupdiag-original/levels/MK20/result.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.5/levelupdiag-original/levels/MK30/result.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.5/levelupdiag-original/levels/MK35/result.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.5/levelupdiag-original/levels/MK40/result.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.5/levelupdiag-original/levels/N00/result.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.5/levelupdiag-original/levels/N01/result.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.5/levelupdiag-original/levels/N02/result.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.5/levelupdiag-original/levels/N03/result.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.5/levelupdiag-original/levels/N04/result.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.5/levelupdiag-original/levels/N05/result.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.5/levelupdiag-original/levels/N06/result.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.5/levelupdiag-original/summary.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.5/reference-probe.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.6/http-smoke.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.6/kristal-v11-check.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.6/kristal-v11-view.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.6/projection-occurrences.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.7/http-smoke.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.7/kristaldiag-v9-summary.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.7/kristaldiag-v9-verdict.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.7/native-workspace-observation/.kristal/v11/authoring.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.7/native-workspace-observation/canon/domain/medikristal/dictionary-catalog.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.7/native-workspace-observation/canon/domain/medikristal/engineering-knowledge.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.7/native-workspace-observation/canon/domain/medikristal/external-crosswalk.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.7/native-workspace-observation/canon/domain/medikristal/identity-registry.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.7/native-workspace-observation/canon/domain/medikristal/semantic-graph.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.7/native-workspace-observation/canon/state.index.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.7/native-workspace-observation/derived/medikristal/candidate-manifest.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.7/native-workspace-observation/derived/medikristal/commands.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.7/native-workspace-observation/derived/medikristal/kit-qualification.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.7/native-workspace-observation/derived/medikristal/medical-profile-sidecar.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.7/native-workspace-observation/derived/medikristal/pack-check.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.7/native-workspace-observation/derived/medikristal/receipt.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.7/native-workspace-observation/derived/medikristal/view-en-CA.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.7/native-workspace-observation/derived/medikristal/view-fr-CA.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.8/http-smoke.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.8/kristaldiag-v9-summary.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.8/kristaldiag-v9-verdict.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.8/native-workspace-observation/.kristal/v11/authoring.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.8/native-workspace-observation/canon/domain/medikristal/dictionary-catalog.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.8/native-workspace-observation/canon/domain/medikristal/engineering-knowledge.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.8/native-workspace-observation/canon/domain/medikristal/external-crosswalk.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.8/native-workspace-observation/canon/domain/medikristal/fixture-en-CA.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.8/native-workspace-observation/canon/domain/medikristal/fixture-fr-CA.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.8/native-workspace-observation/canon/domain/medikristal/identity-registry.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.8/native-workspace-observation/canon/domain/medikristal/semantic-graph.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.8/native-workspace-observation/canon/state.index.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.8/native-workspace-observation/derived/medikristal/candidate-manifest.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.8/native-workspace-observation/derived/medikristal/commands.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.8/native-workspace-observation/derived/medikristal/kit-qualification.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.8/native-workspace-observation/derived/medikristal/medical-profile-sidecar.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.8/native-workspace-observation/derived/medikristal/pack-check.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.8/native-workspace-observation/derived/medikristal/receipt.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.8/native-workspace-observation/derived/medikristal/view-en-CA.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.8/native-workspace-observation/derived/medikristal/view-fr-CA.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.8/reproducibility.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.9/campaign-observation.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.9/facet-adoption.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:preuves-2.9/windows-campaign-status.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:sbom.cdx.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:source-snapshots.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:tools/pathos-visual-provenance.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "json:tools/reconciliation.json",
       "status": "PASS",
       "detail": ""
     },
@@ -1093,7 +1513,7 @@
     }
   ],
   "counts": {
-    "pass": 218,
+    "pass": 302,
     "fail": 0,
     "schemas": 107,
     "operations": 80,

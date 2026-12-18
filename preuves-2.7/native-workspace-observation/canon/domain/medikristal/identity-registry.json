@@ -1,0 +1,68 @@
+{
+  "artifact_type": "kristal_identity_registry",
+  "identities": [
+    {
+      "id": "KQ1",
+      "kind": "entity",
+      "status": "provisional"
+    },
+    {
+      "id": "KQ2",
+      "kind": "entity",
+      "status": "provisional"
+    },
+    {
+      "id": "KQ3",
+      "kind": "entity",
+      "status": "provisional"
+    },
+    {
+      "id": "KQ4",
+      "kind": "entity",
+      "status": "provisional"
+    },
+    {
+      "id": "KQ5",
+      "kind": "entity",
+      "status": "provisional"
+    },
+    {
+      "id": "KQ6",
+      "kind": "entity",
+      "status": "provisional"
+    },
+    {
+      "id": "KP1",
+      "kind": "property",
+      "status": "provisional"
+    },
+    {
+      "id": "KP2",
+      "kind": "property",
+      "status": "provisional"
+    },
+    {
+      "id": "KS1",
+      "kind": "source",
+      "status": "provisional"
+    },
+    {
+      "id": "KS2",
+      "kind": "source",
+      "status": "provisional"
+    },
+    {
+      "id": "KA1",
+      "kind": "assertion",
+      "status": "provisional"
+    },
+    {
+      "id": "KA2",
+      "kind": "assertion",
+      "status": "provisional"
+    }
+  ],
+  "namespace_id": "urn:medikristal:engineering:synthetic:v11",
+  "registry_id": "medikristal-synthetic-provisional",
+  "schema_version": "11.0"
+}

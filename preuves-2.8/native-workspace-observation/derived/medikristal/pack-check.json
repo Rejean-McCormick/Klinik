@@ -1,0 +1,14 @@
+{
+  "framework_version": "11.0.0-draft.4",
+  "graph_id": "medikristal-synthetic-candidate",
+  "language_count": 2,
+  "namespace_id": "urn:medikristal:engineering:synthetic:v11",
+  "profile": "kristal.integration.v11-check/v1",
+  "source_sha256": {
+    "catalog": "cc3dd050c45dcd9cbc947d882038226c0c60bc94bb32f82168daa4065daa2145",
+    "crosswalk": "eee7320ad06f2e832ebf2d5b9bbd57834d0607c8fbeadb9399e21e00d1426ab0",
+    "graph": "5ddfa65c0ccd1a7608eeaa3ebf05a264822e35528e742376d1b67996820a0895",
+    "registry": "fbaecd38b130380f2d55bb83cf73753cbd817b3ad4a4cd1fc73f8e20cc3233e3"
+  },
+  "valid": true
+}

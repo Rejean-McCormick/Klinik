@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 LOCK = ROOT / "backend" / "requirements.lock"
 OUTPUT = ROOT / "sbom.cdx.json"
-PROJECT_VERSION = "2.4.0"
+PROJECT_VERSION = "2.9.1rc1"
 REQ_RE = re.compile(r"^([A-Za-z0-9_.-]+(?:\[[A-Za-z0-9_,.-]+\])?)==([^\s;]+)$")
 
 
@@ -119,7 +119,7 @@ def main() -> None:
     if args.verify_installed:
         _verify_installed(requirements)
     payload = build_payload(requirements)
-    OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({"components": len(payload["components"]), "output": OUTPUT.name}))
 
 

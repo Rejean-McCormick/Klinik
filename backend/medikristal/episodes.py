@@ -17,7 +17,7 @@ from .config import load_settings
 from .db import Entity, EpisodeAnalysis, ExternalVersion, ReservationClaim, get_session, utcnow
 from .episode_catalog import public_lookup
 from .episode_constellation import project_constellation
-from .episode_rules import DEMO_PACKAGE, DEMO_PACKAGE_REF, DEFAULT_RESOURCES, OBSERVATIONS, RESULTS, TESTS, assessment, plans
+from .episode_rules import DEMO_PACKAGE, DEMO_PACKAGE_REF, DEFAULT_RESOURCES, FIXTURE_QUESTIONS, OBSERVATIONS, RESULTS, TESTS, assessment, plans
 from .episode_tasks import REQUESTED
 from .errors import DomainError
 from .security import AuthContext, auth_context
@@ -29,7 +29,7 @@ settings = load_settings()
 LOOPBACK = {"127.0.0.1", "localhost", "::1"}
 LOCAL = AuthContext("00000000-0000-4000-8000-000000000001", "atelier-local", frozenset({"episode:*"}))
 TestCode = Literal["screen", "direct", "confirm"]
-ObservationCode = Literal["discomfort", "itch", "alarm", "belly_cue", "belly_repeat", "cough_cue", "cough_repeat"]
+ObservationCode = Literal[tuple((*OBSERVATIONS, *(q["code"] for _, questions in FIXTURE_QUESTIONS.values() for q in questions)))]
 ResultCode = Literal["positive", "negative", "indeterminate", "unusable", "not_performed"]
 WriteKey = Annotated[str, Header(alias="Idempotency-Key", min_length=1, max_length=200)]
 Match = Annotated[str, Header(alias="If-Match", max_length=64)]
@@ -89,7 +89,9 @@ def access(request: Request, authorization: Annotated[str | None, Header()] = No
         return auth_context(request, authorization)
     origin = request.headers.get("origin")
     allowed_origins = {f"http://{request.url.netloc}", f"https://{request.url.netloc}"}
-    if request.url.hostname not in LOOPBACK or (origin and origin not in allowed_origins):
+    client_host = request.client.host if request.client else None
+    local_peer = client_host in LOOPBACK or (settings.environment == "test" and client_host == "testclient")
+    if not local_peer or request.url.hostname not in LOOPBACK or (origin and origin not in allowed_origins):
         raise DomainError("authentication_required", 401, "L’atelier est accessible depuis son adresse locale.")
     return LOCAL
 
@@ -218,7 +220,7 @@ def command(db: Session, ctx: AuthContext, key: str, name: str, body: dict, run)
 
 @routes.get("/openapi.json", include_in_schema=False)
 def episode_schema():
-    return get_openapi(title="MediKristal — Épisodes", version="2.4.0", routes=routes.routes)
+    return get_openapi(title="Klinik — Épisodes", version="2.4.0", routes=routes.routes)
 
 
 @routes.get("/catalog")

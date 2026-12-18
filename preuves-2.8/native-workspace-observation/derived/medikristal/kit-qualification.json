@@ -1,0 +1,16 @@
+{
+  "catalog_sha256": "cc3dd050c45dcd9cbc947d882038226c0c60bc94bb32f82168daa4065daa2145",
+  "framework_version": "11.0.0-draft.4",
+  "graph_id": "medikristal-synthetic-candidate",
+  "graph_sha256": "5ddfa65c0ccd1a7608eeaa3ebf05a264822e35528e742376d1b67996820a0895",
+  "integration_pack": "coverage-and-check-matched",
+  "languages_tested": [
+    "fr-CA",
+    "en-CA"
+  ],
+  "namespace_id": "urn:medikristal:engineering:synthetic:v11",
+  "profile": "kristal.authoring-framework-qualification/11.0-draft.4",
+  "read_only": true,
+  "reference_coverage_match": true,
+  "valid": true
+}

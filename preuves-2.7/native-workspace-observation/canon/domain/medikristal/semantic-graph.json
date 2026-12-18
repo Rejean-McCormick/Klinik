@@ -1,0 +1,48 @@
+{
+  "artifact_type": "kristal_semantic_graph",
+  "assertions": [
+    {
+      "id": "KA1",
+      "object": {
+        "id": "KQ1",
+        "kind": "entity"
+      },
+      "predicate": "KP2",
+      "sources": [
+        "KS1"
+      ],
+      "subject": "KQ5"
+    },
+    {
+      "id": "KA2",
+      "object": {
+        "id": "KQ5",
+        "kind": "entity"
+      },
+      "predicate": "KP1",
+      "sources": [
+        "KS2"
+      ],
+      "subject": "KQ6"
+    }
+  ],
+  "entities": [
+    "KQ1",
+    "KQ2",
+    "KQ3",
+    "KQ4",
+    "KQ5",
+    "KQ6"
+  ],
+  "graph_id": "medikristal-synthetic-candidate",
+  "namespace_id": "urn:medikristal:engineering:synthetic:v11",
+  "properties": [
+    "KP1",
+    "KP2"
+  ],
+  "schema_version": "11.0",
+  "sources": [
+    "KS1",
+    "KS2"
+  ]
+}

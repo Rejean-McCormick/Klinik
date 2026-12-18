@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "medikristal"
-version = "2.4.0"
-description = "MediKristal modular monolith reference implementation"
+version = "2.9.1rc1"
+description = "Klinik consolidation candidate, engineering only"
 requires-python = ">=3.12"
 dynamic = ["dependencies"]
 
@@ -17,7 +17,7 @@ where = ["."]
 include = ["medikristal*"]
 
 [tool.setuptools.package-data]
-medikristal = ["_assets/contracts/*.json", "_assets/frontend/*"]
+medikristal = ["episode_pathway.json", "_assets/contracts/*.json", "_assets/frontend/*", "_assets/frontend/assets/*", "_assets/knowledge/*.json"]
 
 [tool.pytest.ini_options]
 addopts = "-q"

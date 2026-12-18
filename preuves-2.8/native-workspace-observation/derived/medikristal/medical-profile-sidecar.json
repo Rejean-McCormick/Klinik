@@ -1,0 +1,210 @@
+{
+  "assertion_map": [
+    {
+      "id": "KA1",
+      "original": {
+        "certainty": "not_applicable",
+        "evidence_refs": [
+          {
+            "digest": "sha256:4b672fb8edda2d0a4142886cc8e7953144c39d2796cc9e5a111986ca305579d6",
+            "id": "synthetic-evidence-prevalence",
+            "version": "0.1.0"
+          },
+          {
+            "digest": "sha256:619cc416f13e6a944fc0be6eca96978f400013516aed8ea718a66f9102e9b27c",
+            "id": "synthetic-evidence-sensitivity",
+            "version": "0.1.0"
+          },
+          {
+            "digest": "sha256:d8ae0eceba7966aa5defb3280604bdfc645a47a71acd84ceacb749a35b81e57e",
+            "id": "synthetic-evidence-specificity",
+            "version": "0.1.0"
+          }
+        ],
+        "id": "synthetic-assertion-t1-d1",
+        "object": {
+          "code": "SYN-D1",
+          "system": "urn:medikristal:synthetic",
+          "version": "1"
+        },
+        "predicate": "synthetic_supports",
+        "scope": {
+          "jurisdiction": "TEST",
+          "language": "fr",
+          "population_id": "synthetic-only",
+          "setting": "engineering",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_until": null
+        },
+        "source_refs": [
+          {
+            "record_id": "assertion-1",
+            "source_id": "synthetic-fixture",
+            "source_version": "1"
+          }
+        ],
+        "status": "reviewed",
+        "subject": {
+          "code": "SYN-T1",
+          "system": "urn:medikristal:synthetic",
+          "version": "1"
+        }
+      }
+    },
+    {
+      "id": "KA2",
+      "original": {
+        "certainty": "not_applicable",
+        "evidence_refs": [],
+        "id": "synthetic-mapping-broader-t1",
+        "object": {
+          "code": "SYN-T1",
+          "system": "urn:medikristal:synthetic",
+          "version": "1"
+        },
+        "predicate": "broader_than",
+        "scope": {
+          "jurisdiction": "TEST",
+          "language": "fr",
+          "population_id": "synthetic-only",
+          "setting": "engineering",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_until": null
+        },
+        "source_refs": [
+          {
+            "record_id": "mapping-broader-1",
+            "source_id": "synthetic-fixture",
+            "source_version": "1"
+          }
+        ],
+        "status": "reviewed",
+        "subject": {
+          "code": "SYN-T1-BROAD",
+          "system": "urn:medikristal:synthetic",
+          "version": "1"
+        }
+      }
+    }
+  ],
+  "clinical_admission": false,
+  "clinical_use": "prohibited",
+  "entity_map": [
+    {
+      "concept": {
+        "code": "SYN-D1",
+        "system": "urn:medikristal:synthetic",
+        "version": "1"
+      },
+      "id": "KQ1",
+      "kind": "hypothesis",
+      "labels": {
+        "en-CA": "Fictional syndrome A",
+        "fr-CA": "Syndrome fictif A"
+      }
+    },
+    {
+      "concept": {
+        "code": "SYN-T1",
+        "system": "urn:medikristal:synthetic",
+        "version": "1"
+      },
+      "id": "KQ5",
+      "kind": "investigation",
+      "labels": {
+        "en-CA": "Fictional boolean test",
+        "fr-CA": "Test booléen fictif"
+      }
+    },
+    {
+      "concept": {
+        "code": "SYN-DRUG",
+        "system": "urn:medikristal:synthetic",
+        "version": "1"
+      },
+      "id": "KQ2",
+      "kind": "treatment",
+      "labels": {
+        "en-CA": "Fictional treatment option",
+        "fr-CA": "Option thérapeutique fictive"
+      }
+    },
+    {
+      "concept": {
+        "code": "SYN-Q1",
+        "system": "urn:medikristal:synthetic",
+        "version": "1"
+      },
+      "id": "KQ4",
+      "kind": "question",
+      "labels": {
+        "en-CA": "Fictional question",
+        "fr-CA": "Question fictive"
+      }
+    },
+    {
+      "concept": {
+        "code": "SYN-OBS1",
+        "system": "urn:medikristal:synthetic",
+        "version": "1"
+      },
+      "id": "KQ3",
+      "kind": "observation",
+      "labels": {
+        "en-CA": "Fictional observation",
+        "fr-CA": "Observation fictive"
+      }
+    },
+    {
+      "concept": {
+        "code": "SYN-T1-BROAD",
+        "system": "urn:medikristal:synthetic",
+        "version": "1"
+      },
+      "id": "KQ6",
+      "kind": "concept",
+      "labels": {
+        "en-CA": "Fictional test family",
+        "fr-CA": "Famille fictive d’examens"
+      }
+    }
+  ],
+  "excluded_from_native_graph": [
+    "evidence",
+    "models",
+    "protocols",
+    "optimization_policies",
+    "parameters"
+  ],
+  "lexical_status": "authored_fixture_engineering_consistency_review_only",
+  "namespace_id": "urn:medikristal:engineering:synthetic:v11",
+  "predicate_map": {
+    "broader_than": "KP1",
+    "synthetic_supports": "KP2"
+  },
+  "profile": "medikristal:medical-knowledge-profile:1",
+  "registrar_status": "not_registered",
+  "source": {
+    "description": "Fixture logicielle synthétique dérivée du socle 2.4 ; aucun contenu clinique validé.",
+    "id": "synthetic-fixture",
+    "version": "1"
+  },
+  "source_file": {
+    "path": "engineering-knowledge.json",
+    "sha256": "sha256:92bf0481432d9cb100a9bee306724c3f66fc6dadbba7344ca922e68075a4c32f",
+    "size_bytes": 8152
+  },
+  "source_map": {
+    "KS1": {
+      "record_id": "assertion-1",
+      "source_id": "synthetic-fixture",
+      "source_version": "1"
+    },
+    "KS2": {
+      "record_id": "mapping-broader-1",
+      "source_id": "synthetic-fixture",
+      "source_version": "1"
+    }
+  },
+  "status": "candidate_only"
+}

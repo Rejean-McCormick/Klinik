@@ -9,7 +9,7 @@ from .config import load_settings
 from .errors import DomainError
 
 
-def public_lookup(query: str, limit: int) -> list[dict]:
+def public_lookup(query: str, limit: int, *, source: str | None = None, kind: str | None = None, offset: int = 0) -> list[dict]:
     index = load_settings().public_reference_index
     if index is None or not index.is_file():
         raise DomainError("capability_unavailable", 503, "Aucun index public n’est configuré.")
@@ -22,11 +22,13 @@ def public_lookup(query: str, limit: int) -> list[dict]:
             db.row_factory = sqlite3.Row
             rows = db.execute("""
                 SELECT s.source, r.kind, r.code, r.label, s.filename, s.sha256
-                FROM record r JOIN source_file s ON r.file_id = s.id
-                WHERE r.code = ? COLLATE NOCASE OR r.id IN (SELECT rowid FROM lookup WHERE lookup MATCH ?)
+                FROM (SELECT id FROM record WHERE code = ? COLLATE NOCASE
+                      UNION SELECT rowid FROM lookup WHERE lookup MATCH ?) hits
+                JOIN record r ON r.id = hits.id JOIN source_file s ON r.file_id = s.id
+                WHERE (? IS NULL OR s.source = ?) AND (? IS NULL OR r.kind = ?)
                 ORDER BY CASE WHEN r.code = ? COLLATE NOCASE THEN 0 ELSE 1 END, length(r.label), r.id
-                LIMIT ?
-            """, (query, fts, query, limit))
+                LIMIT ? OFFSET ?
+            """, (query, fts, source, source, kind, kind, query, limit, offset))
             return [dict(row) for row in rows]
     except sqlite3.Error as exc:
         raise DomainError("capability_unavailable", 503, "L’index public est illisible.") from exc

@@ -27,8 +27,8 @@ def in_reference_scope(path: Path) -> bool:
     return not any(part in EXCLUDED_GENERATED_PARTS or part.endswith('.egg-info')
                    for part in relative.parts)
 
-schema=json.loads((ROOT/'contracts/domain.schema.json').read_text())
-api=json.loads((ROOT/'contracts/openapi.json').read_text())
+schema=json.loads((ROOT/'contracts/domain.schema.json').read_text(encoding='utf-8-sig'))
+api=json.loads((ROOT/'contracts/openapi.json').read_text(encoding='utf-8-sig'))
 checks=[]
 def check(name, condition, detail=''):
     checks.append({'name':name,'status':'PASS' if condition else 'FAIL','detail':detail})
@@ -54,7 +54,7 @@ def validate(value, spec, path='$'):
             if k not in value:errors.append(path+':missing '+k)
         props=spec.get('properties',{})
         if spec.get('additionalProperties') is False:
-            for k in value.keys()-props.keys():errors.append(path+':unexpected '+k)
+            for k in sorted(value.keys()-props.keys()):errors.append(path+':unexpected '+k)
         for k,v in value.items():
             if k in props:errors.extend(validate(v,props[k],path+'.'+k))
     if isinstance(value,list) and 'items' in spec:
@@ -83,10 +83,10 @@ def validate(value, spec, path='$'):
     return errors
 
 # Inventaire syntaxique et références.
-for p in ROOT.rglob('*.json'):
+for p in sorted(ROOT.rglob('*.json'), key=lambda p: p.relative_to(ROOT).as_posix()):
     if in_reference_scope(p) and p.name not in ['validation-report.json','manifest.json']:
-        try:json.loads(p.read_text());check('json:'+str(p.relative_to(ROOT)),True)
-        except Exception as e:check('json:'+str(p.relative_to(ROOT)),False,str(e))
+        try:json.loads(p.read_text(encoding='utf-8-sig'));check('json:'+p.relative_to(ROOT).as_posix(),True)
+        except Exception as e:check('json:'+p.relative_to(ROOT).as_posix(),False,str(e))
 def walk(v):
     if isinstance(v,dict):
         yield v
@@ -118,10 +118,10 @@ for path,methods in api['paths'].items():
 check('unique operation IDs',len(set(ids))==len(ids))
 check('OpenAPI version',api['openapi']=='3.1.0')
 
-index=json.loads((ROOT/'examples/index.json').read_text())
+index=json.loads((ROOT/'examples/index.json').read_text(encoding='utf-8-sig'))
 loaded={}
 for entry in index:
-    value=json.loads((ROOT/'examples'/entry['file']).read_text())
+    value=json.loads((ROOT/'examples'/entry['file']).read_text(encoding='utf-8-sig'))
     loaded[entry['schema']]=value
     errors=validate(value,schema['$defs'][entry['schema']])
     check('example:'+entry['file'],not errors,'; '.join(errors))
@@ -150,16 +150,16 @@ def read_markdown(path):
 
 
 bad_links=[]
-for file in ROOT.rglob('*.md'):
+for file in sorted(ROOT.rglob('*.md'), key=lambda p: p.relative_to(ROOT).as_posix()):
     if not in_reference_scope(file):
         continue
     for target in re.findall(r'\]\(([^)]+)\)',read_markdown(file)):
         if '://' in target or target.startswith(('#','mailto:')):continue
         dest=target.split('#')[0]
-        if dest and not (file.parent/dest).exists():bad_links.append(str(file.relative_to(ROOT))+':'+target)
+        if dest and not (file.parent/dest).exists():bad_links.append(file.relative_to(ROOT).as_posix()+':'+target)
 check('local Markdown links',not bad_links,'; '.join(bad_links))
-vision=(ROOT/'docs/01-vision.md').read_text()
-tests=(ROOT/'docs/18-tests.md').read_text()
+vision=(ROOT/'docs/01-vision.md').read_text(encoding='utf-8-sig')
+tests=(ROOT/'docs/18-tests.md').read_text(encoding='utf-8-sig')
 required=set(re.findall(r'MK-\d{3}',vision))
 # Les tables emploient parfois MK-001,002 : développer ce raccourci.
 covered=set()
@@ -168,10 +168,10 @@ for group in re.findall(r'MK-\d{3}(?:,\d{3})*',tests):
 check('requirements test mapping',required<=covered,','.join(sorted(required-covered)))
 check('33 chapters',len(list((ROOT/'docs').glob('[0-9][0-9]-*.md')))==33)
 # Couverture documentaire : références vérifiables, pas exécution de l'application.
-trace=json.loads((ROOT/'contracts/traceability.json').read_text())['entries']
+trace=json.loads((ROOT/'contracts/traceability.json').read_text(encoding='utf-8-sig'))['entries']
 trace_ids=[r['requirement'] for r in trace]
 check('traceability exact requirement coverage',set(trace_ids)==required and len(trace_ids)==len(set(trace_ids)))
-acceptance=(ROOT/'docs/33-acceptance.md').read_text()
+acceptance=(ROOT/'docs/33-acceptance.md').read_text(encoding='utf-8-sig')
 for row in trace:
     problems=[]
     if any(not (ROOT/p).exists() for p in row['chapters']):problems.append('chapter')
@@ -194,10 +194,10 @@ for name,typ,value in extra_neg:check('negative:'+name,bool(validate(value,schem
 check('synthetic conditional strategy cost',20+0.30*500==170)
 
 report={'scope':'Validation documentaire et sous-ensemble de schéma généré ; pas validation complète OpenAPI/JSON Schema externe, pas test applicatif ou clinique.','checks':checks,'counts':{'pass':sum(c['status']=='PASS' for c in checks),'fail':sum(c['status']=='FAIL' for c in checks),'schemas':len(schema['$defs']),'operations':len(ids),'examples':len(index),'chapters':len(list((ROOT/'docs').glob('[0-9][0-9]-*.md')))}}
-(ROOT/'validation-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+(ROOT/'validation-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n', encoding='utf-8', newline='\n')
 md=['# Rapport de validation documentaire','',report['scope'],'',f"Résultat : {report['counts']['pass']} PASS ; {report['counts']['fail']} FAIL.",'','| Vérification | Résultat | Détail |','|---|---|---|']
 md.extend(f"| {c['name']} | {c['status']} | {c['detail'].replace('|','/')} |" for c in checks)
 md.extend(['','Ce validateur contrôle la spécification et les contrats ; il n’exécute pas la suite applicative. Les preuves logicielles exécutées sont consignées dans `APP_VALIDATION.md`. Les hashes des exemples sont des placeholders. La qualification native Kristal/FHIR, la compilation CQL et toute validation clinique restent hors de la portée de ce contrôle documentaire.'])
-(ROOT/'VALIDATION.md').write_text('\n'.join(md)+'\n')
+(ROOT/'VALIDATION.md').write_text('\n'.join(md)+'\n', encoding='utf-8', newline='\n')
 print(json.dumps(report['counts']))
 raise SystemExit(bool(report['counts']['fail']))

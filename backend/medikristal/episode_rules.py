@@ -8,6 +8,7 @@ from __future__ import annotations
 from copy import deepcopy
 
 from .planning import BranchCost, expected_cost
+from .knowledge import episode_config
 from .util import digest
 
 OBSERVATIONS = {
@@ -72,10 +73,18 @@ FIXTURE_QUESTIONS = {
     ]),
 }
 
+# Preserve the legacy two exercises byte-for-byte; reference the two extra
+# source-owned engineering fixtures rather than inventing additional rules.
+_EXTRA = episode_config()
+for _key in ("headache", "backpain"):
+    _row = _EXTRA["fixtures"][_key]
+    FIXTURE_QUESTIONS[_key] = (_row["label"], _row["questions"])
+ALIASES = {(row["region"], row["symptom"]): row["motif"] for row in _EXTRA["aliases"]}
+
 
 def intake_matches(data: dict) -> list[str]:
     declared = {item["id"] for item in data["motifs"]}
-    aliases = {("ventre", "douleur"): "abdpain", (None, "toux"): "cough"}
+    aliases = ALIASES
     for item in data.get("reported_symptoms", []):
         match = aliases.get((item["region"], item["symptom"]))
         if match:

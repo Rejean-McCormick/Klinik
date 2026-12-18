@@ -1,3 +1,7 @@
+> **QUALIFICATION CANDIDATE (2.9.1rc1)** — [release qualification and limitations](docs/QUALIFICATION_2_9_1.md).
+
+> **CONSOLIDATION CANDIDATE (2.9.0rc1, historical)** — [decision, integration scope, validation and retirement gates](docs/CONSOLIDATION.md). Historical reports do not qualify this merged candidate.
+
 # Klinik
 
 A clinical reasoning application based on cumulative hypothesis pruning. Technical baseline: MediKristal 2.4 — Constellation, renamed Klinik. **Engineering prototype, not clinically validated and not authorized for patient care.**
