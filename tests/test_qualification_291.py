@@ -10,11 +10,11 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from medikristal import adapters, config, episode_routing, pathos_adapter, planning, reference_projection
-from medikristal.errors import DomainError
+from klinik import adapters, config, episode_routing, pathos_adapter, planning, reference_projection
+from klinik.errors import DomainError
 
 ROOT = Path(__file__).resolve().parents[1]
-PATHWAY = ROOT / "backend/medikristal/episode_pathway.json"
+PATHWAY = ROOT / "backend/klinik/episode_pathway.json"
 
 
 class QualificationBoundaries(unittest.TestCase):
@@ -69,21 +69,21 @@ class QualificationBoundaries(unittest.TestCase):
         self.assertEqual([r["key"] for r in planning.pareto_front(rows, ["cost", "duration"])], ["a", "c", "d"])
 
     def test_production_requires_secret_and_forbids_local_episode_demo(self):
-        with patch.dict(os.environ, {"MEDIKRISTAL_ENV": "production", "MEDIKRISTAL_AUTH_SECRET": "",
-                                    "MEDIKRISTAL_LOCAL_EPISODE_DEMO": "0"}, clear=False):
+        with patch.dict(os.environ, {"KLINIK_ENV": "production", "KLINIK_AUTH_SECRET": "",
+                                    "KLINIK_LOCAL_EPISODE_DEMO": "0"}, clear=False):
             with self.assertRaisesRegex(RuntimeError, "AUTH_SECRET"):
                 config.load_settings()
-            os.environ["MEDIKRISTAL_AUTH_SECRET"] = "x" * 64
-            os.environ["MEDIKRISTAL_LOCAL_EPISODE_DEMO"] = "1"
+            os.environ["KLINIK_AUTH_SECRET"] = "x" * 64
+            os.environ["KLINIK_LOCAL_EPISODE_DEMO"] = "1"
             with self.assertRaisesRegex(RuntimeError, "limited to"):
                 config.load_settings()
-            os.environ["MEDIKRISTAL_LOCAL_EPISODE_DEMO"] = "0"
+            os.environ["KLINIK_LOCAL_EPISODE_DEMO"] = "0"
             self.assertEqual(config.load_settings().environment, "production")
 
     def test_explicit_configuration_does_not_silently_fallback(self):
-        with patch.dict(os.environ, {"MEDIKRISTAL_INITIAL_CONFIGURATION": '{"mode":"offline_free"}'}):
+        with patch.dict(os.environ, {"KLINIK_INITIAL_CONFIGURATION": '{"mode":"offline_free"}'}):
             self.assertEqual(config.Settings().configuration_default, {"mode": "offline_free"})
-        with patch.dict(os.environ, {"MEDIKRISTAL_INITIAL_CONFIGURATION": "invalid"}):
+        with patch.dict(os.environ, {"KLINIK_INITIAL_CONFIGURATION": "invalid"}):
             with self.assertRaises(json.JSONDecodeError):
                 _ = config.Settings().configuration_default
 
@@ -172,10 +172,10 @@ class QualificationBoundaries(unittest.TestCase):
     def test_reference_fail_closed_without_config_or_with_corrupt_sqlite(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "invalid.sqlite"; p.write_bytes(b"fixture")
-            with patch.dict(os.environ, {"MEDIKRISTAL_PUBLIC_INDEX": "", "MEDIKRISTAL_REFERENCE_PROJECTION": ""}):
+            with patch.dict(os.environ, {"KLINIK_PUBLIC_INDEX": "", "KLINIK_REFERENCE_PROJECTION": ""}):
                 with self.assertRaises(DomainError):
                     reference_projection.status()
-            with patch.dict(os.environ, {"MEDIKRISTAL_PUBLIC_INDEX": str(p), "MEDIKRISTAL_REFERENCE_PROJECTION": str(p)}):
+            with patch.dict(os.environ, {"KLINIK_PUBLIC_INDEX": str(p), "KLINIK_REFERENCE_PROJECTION": str(p)}):
                 for call in (reference_projection.status, lambda: reference_projection.neighbors("HP:1"),
                              lambda: reference_projection.identity_profile("HP:1"),
                              lambda: reference_projection.selected_occurrences([1], "0"*64)):
@@ -193,7 +193,7 @@ class QualificationBoundaries(unittest.TestCase):
             self.assertEqual(reference_projection.key(source, kind, "x"), expected)
 
     def test_knowledge_corpus_rejects_structural_and_scope_corruption(self):
-        from medikristal import knowledge
+        from klinik import knowledge
         original = knowledge.corpus()
         self.assertEqual(knowledge.validate_corpus(original), original)
         mutations = [
@@ -219,7 +219,7 @@ class QualificationBoundaries(unittest.TestCase):
         self.assertEqual(knowledge.corpus(), original)
 
     def test_knowledge_exports_only_exact_selected_synthetic_subset(self):
-        from medikristal import knowledge
+        from klinik import knowledge
         original = knowledge.corpus()
         with self.assertRaises(DomainError):
             knowledge.select_release([], original["protocols"])
@@ -241,13 +241,13 @@ class QualificationBoundaries(unittest.TestCase):
         self.assertTrue(any(row["fallback_locale"] == "en-CA" for row in selected))
 
     def test_native_bridge_status_requires_exact_reference_generation(self):
-        from medikristal import corpus_bridges
+        from klinik import corpus_bridges
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
-            with patch.dict(os.environ, {"MEDIKRISTAL_CORPUS_BRIDGE_ROOT": ""}):
+            with patch.dict(os.environ, {"KLINIK_CORPUS_BRIDGE_ROOT": ""}):
                 with self.assertRaises(DomainError):
                     corpus_bridges.status()
-            with patch.dict(os.environ, {"MEDIKRISTAL_CORPUS_BRIDGE_ROOT": str(root)}):
+            with patch.dict(os.environ, {"KLINIK_CORPUS_BRIDGE_ROOT": str(root)}):
                 status = root / "status.json"
                 with self.assertRaises(DomainError):
                     corpus_bridges.status()
@@ -268,12 +268,12 @@ class QualificationBoundaries(unittest.TestCase):
                         corpus_bridges.attributions("fixture")
 
     def test_native_reader_rejects_wrong_locale_and_receipt_digest(self):
-        from medikristal import kristal_reader
+        from klinik import kristal_reader
         with tempfile.TemporaryDirectory() as d:
             root = Path(d); receipt = root / kristal_reader.PROOF / "receipt.json"
             receipt.parent.mkdir(parents=True); receipt.write_bytes(b"{}")
-            with patch.dict(os.environ, {"MEDIKRISTAL_KRISTAL_WORKSPACE":str(root),
-                                         "MEDIKRISTAL_KRISTAL_RECEIPT_SHA256":"0"*64}):
+            with patch.dict(os.environ, {"KLINIK_KRISTAL_WORKSPACE":str(root),
+                                         "KLINIK_KRISTAL_RECEIPT_SHA256":"0"*64}):
                 for locale in ("xx", "fr-CA"):
                     with self.assertRaises(DomainError) as exc:
                         kristal_reader.read(locale)
@@ -283,9 +283,9 @@ class QualificationBoundaries(unittest.TestCase):
         from contextlib import redirect_stdout
         import io
         import sys
-        from medikristal import security, token_cli
+        from klinik import security, token_cli
         secret = "s" * 64
-        with patch.dict(os.environ, {"MEDIKRISTAL_AUTH_SECRET":secret}), patch.object(security, "settings", config.Settings()):
+        with patch.dict(os.environ, {"KLINIK_AUTH_SECRET":secret}), patch.object(security, "settings", config.Settings()):
             def issue(ttl):
                 output = io.StringIO()
                 with patch.object(sys,"argv",["token_cli","--tenant","test-tenant","--principal","test-principal",

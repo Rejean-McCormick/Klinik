@@ -26,7 +26,7 @@ Les changements d'activation ou publication sont des commandes explicites. Le cl
 
 ## Événements
 
-Enveloppe : event_id UUID, event_type namespacé/versionné, tenant_id, occurred_at, aggregate_type/id/revision, correlation_id, causation_id, classification, payload_ref/digest, producer. Types initiaux : `medikristal.observation.recorded.v1`, `.observation.amended.v1`, `.evaluation.completed.v1`, `.proposal.superseded.v1`, `.booking.updated.v1`, `.knowledge.published.v1`, `.knowledge.revoked.v1`, `.contribution.updated.v1`.
+Enveloppe : event_id UUID, event_type namespacé/versionné, tenant_id, occurred_at, aggregate_type/id/revision, correlation_id, causation_id, classification, payload_ref/digest, producer. Types initiaux : `klinik.observation.recorded.v1`, `.observation.amended.v1`, `.evaluation.completed.v1`, `.proposal.superseded.v1`, `.booking.updated.v1`, `.knowledge.published.v1`, `.knowledge.revoked.v1`, `.contribution.updated.v1`.
 
 Transport interne at-least-once ; inbox déduplique event_id et vérifie digest. Ordre garanti seulement par aggregate_revision et consommateur ; gérer trous et événements hors ordre par attente/relecture propriétaire. Pas de données patient dans les événements de connaissances publics. Dead-letter avec raison et reprise auditée. Les webhooks sont authentifiés, signés, horodatés et protégés contre rejeu ; bloquer destinations non autorisées et SSRF.
 
@@ -60,7 +60,7 @@ Les nouvelles opérations et événements sont définis au [chapitre 30](30-oper
 
 Les mutations d’objets retournent l’ETag de la ressource renvoyée ; la réception de résultats retourne la révision du cas dans le reçu. Le client peut relire le cas pour obtenir son ETag. Les listes de connaissances acceptent des filtres documentés ; un code qualifié est `system|code`, avec encodage HTTP normal de sa valeur.
 
-Les noms courts d’événements des chapitres 26–33 sont des noms logiques. Le nom transport est `medikristal.<nom>.v1`. `knowledge.published` et `knowledge.revoked` restent les noms canoniques ; les révocations de release du chapitre 30 emploient donc `knowledge.revoked`. Les droits des consommateurs restent vérifiés lors de la résolution des références.
+Les noms courts d’événements des chapitres 26–33 sont des noms logiques. Le nom transport est `klinik.<nom>.v1`. `knowledge.published` et `knowledge.revoked` restent les noms canoniques ; les révocations de release du chapitre 30 emploient donc `knowledge.revoked`. Les droits des consommateurs restent vérifiés lors de la résolution des références.
 
 ## Projection visuelle de l'atelier fictif
 

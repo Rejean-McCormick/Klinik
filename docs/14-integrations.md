@@ -2,13 +2,13 @@
 
 ## Principe
 
-MediKristal reste propriétaire de ses états métier locaux. Les produits étrangers conservent leurs propres états. Les échanges portent commandes explicites, résultats, snapshots immuables et références ; jamais une base partagée ni une permission d'écrire des tables étrangères.
+Klinik reste propriétaire de ses états métier locaux. Les produits étrangers conservent leurs propres états. Les échanges portent commandes explicites, résultats, snapshots immuables et références ; jamais une base partagée ni une permission d'écrire des tables étrangères.
 
 ## FHIR
 
 Baseline de conception de l'adaptateur initial : FHIR R4 4.0.1, à confirmer avec les versions retenues du moteur et de l'établissement au lot L0. R5 est un adaptateur distinct ; ne pas mélanger champs R4/R5. Le noyau conserve des types indépendants de FHIR. Les profils locaux/québécois ne sont pas inventés : importer leur définition exacte avant d'affirmer la conformance.
 
-| Domaine MediKristal | Ressources candidates |
+| Domaine Klinik | Ressources candidates |
 |---|---|
 | Identité/contexte | Patient, Encounter, Practitioner, Organization |
 | Observations/résultats | Observation, DiagnosticReport, Specimen |
@@ -23,11 +23,11 @@ Baseline de conception de l'adaptateur initial : FHIR R4 4.0.1, à confirmer ave
 
 Une hypothèse calculée n'est pas une Condition confirmée. Une proposition de médicament n'est pas MedicationRequest autorisée. Les ressources candidates sont des mappings à qualifier. Lire CapabilityStatement, profils et opérations réels du serveur ; les ressources présentes dans la norme ne prouvent pas leur support distant. Stocker original, références, version et pertes éventuelles de conversion. Un mapping avec perte critique bloque exécution.
 
-CQL/ELM : conserver source, compilation, dépendances terminologiques et version du moteur. Aucun support « tout CQL » sans tests. Les capacités sélectionnées font l'objet de fixtures positives/négatives. Les serveurs Snowstorm/HAPI et CQF sont des composants candidats, pas des dépendances déjà qualifiées de MediKristal.
+CQL/ELM : conserver source, compilation, dépendances terminologiques et version du moteur. Aucun support « tout CQL » sans tests. Les capacités sélectionnées font l'objet de fixtures positives/négatives. Les serveurs Snowstorm/HAPI et CQF sont des composants candidats, pas des dépendances déjà qualifiées de Klinik.
 
 ## Current Pathos integration (2026-12-03)
 
-The opt-in `medikristal.pathos_adapter` reads the private Pathos Medical 02 evidence store and the Staging 01 v11 rehearsal through the pinned Integration Pack. The separate authenticated development-only [Pathos workshop](PATHOS_WORKSHOP.md) consumes Medical 02 through the adapter; it does not expose clinical routes, export, identity admission, clinical inference or publication. See [the current integration contract](PATHOS_INTEGRATION.md). The historical export status below remains unchanged.
+The opt-in `klinik.pathos_adapter` reads the private Pathos Medical 02 evidence store and the Staging 01 v11 rehearsal through the pinned Integration Pack. The separate authenticated development-only [Pathos workshop](PATHOS_WORKSHOP.md) consumes Medical 02 through the adapter; it does not expose clinical routes, export, identity admission, clinical inference or publication. See [the current integration contract](PATHOS_INTEGRATION.md). The historical export status below remains unchanged.
 
 ## État de l’intégration Kristal
 
@@ -42,7 +42,7 @@ La spécification 1.1 conserve un historique issu du Framework 5.0.0-rc.2. Ce pr
 
 ## Premier profil d’export proposé
 
-Traiter `medikristal:medical-knowledge-profile:1` comme un identifiant de travail. Choisir avec le consommateur les objets exportés, le schéma exact, le namespace, le registre d’identités, les fichiers lexicaux et leurs empreintes. Figer la version du mapping. Conserver le code source et sa version. Utiliser un crosswalk pour les correspondances admises. Une ambiguïté reste explicite et bloque le mapping si elle touche une assertion exigée.
+Traiter `klinik:medical-knowledge-profile:1` comme un identifiant de travail. Choisir avec le consommateur les objets exportés, le schéma exact, le namespace, le registre d’identités, les fichiers lexicaux et leurs empreintes. Figer la version du mapping. Conserver le code source et sa version. Utiliser un crosswalk pour les correspondances admises. Une ambiguïté reste explicite et bloque le mapping si elle touche une assertion exigée.
 
 Construire une fixture à partir d’une release synthétique et d’une liste de types d’objets autorisés. Écarter cas, identifiants individuels, hypothèses calculées pour un cas et reçus opérationnels, y compris leurs références imbriquées. Vérifier droits, provenance, stabilité du mapping et erreurs avec les outils du profil cible. Rejouer la lecture sur le consommateur choisi, puis archiver la preuve liée à l’empreinte de l’artefact. Tenir distincts export validé, import de workspace, activation d’un Runtime Pack et projection UCKK.
 

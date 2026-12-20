@@ -15,10 +15,10 @@ def child(root,rel):
 SOURCES={"cim-11","dpd","hpo","orphadata","rxnorm"}
 FILES={"identity-registry.json","semantic-graph.json","external-crosswalk.json","dictionary-catalog.json","source-identities.json","source-record-sets.json"}
 
-def verify(root):
+def verify(root, observation):
     root=root.resolve()
     status=doc(root/"status.json")
-    observed=doc(Path(__file__).resolve().parents[1]/"preuves-2.9/windows-campaign-status.json")
+    observed=doc(observation)
     if status["phase"]!="native_builds_complete" or status["clinical_admission"] is not False or status["publication"]!="not_authorized":
         raise ValueError("Incomplete or out-of-scope campaign")
     plan=doc(root/"prepared/preparation.json")
@@ -39,10 +39,10 @@ def verify(root):
         if r["commitment"]!=b["commitment"] or r["commitment"]!=pinned[name]["commitment"] or r["snapshot_sha256"]!=pinned[name]["snapshot_sha256"]:raise ValueError("Commitment mismatch: "+name)
         w=child(root,r["workspace"])
         for f,h in r["files"].items():
-            if sha(child(w,"canon/domain/medikristal/"+f))!=h:raise ValueError("Native artifact drift: "+name+"/"+f)
-        for f,k in (("build/v9/state-snapshot.json","snapshot_sha256"),("build/v9/build-receipt.json","build_receipt_sha256"),("derived/medikristal/qualification.json","qualification_sha256")):
+            if sha(child(w,"canon/domain/klinik/"+f))!=h:raise ValueError("Native artifact drift: "+name+"/"+f)
+        for f,k in (("build/v9/state-snapshot.json","snapshot_sha256"),("build/v9/build-receipt.json","build_receipt_sha256"),("derived/klinik/qualification.json","qualification_sha256")):
             if sha(child(w,f))!=r[k]:raise ValueError("Native evidence drift: "+name+"/"+f)
-        state=doc(child(w,"build/v9/state-snapshot.json"));qual=doc(child(w,"derived/medikristal/qualification.json"));build=doc(child(w,"build/v9/build-receipt.json"))
+        state=doc(child(w,"build/v9/state-snapshot.json"));qual=doc(child(w,"derived/klinik/qualification.json"));build=doc(child(w,"build/v9/build-receipt.json"))
         if (state["logical_commitment"]["digest"]!=r["commitment"] or state["state_ref"]!=r["state_ref"] or len(state["members"])!=r["members"] or r["members"]!=6
           or qual["valid"] is not True or qual["reference_coverage_match"] is not True or build["state_logical_commitment"]!=state["logical_commitment"]):
             raise ValueError("Qualification evidence inconsistent: "+name)
@@ -52,8 +52,8 @@ def verify(root):
     return result
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--root",required=True,type=Path);p.add_argument("--output",required=True,type=Path);a=p.parse_args()
-    try:report={"verdict":"PASS","bridges":verify(a.root),"clinical_admission":False}
+    p=argparse.ArgumentParser();p.add_argument("--root",required=True,type=Path);p.add_argument("--output",required=True,type=Path);p.add_argument("--observation",required=True,type=Path);a=p.parse_args()
+    try:report={"verdict":"PASS","bridges":verify(a.root,a.observation),"clinical_admission":False}
     except (OSError,ValueError,TypeError,KeyError) as e:report={"verdict":"BLOCKED","error":str(e),"clinical_admission":False}
     with a.output.open("x",encoding="utf-8") as f:json.dump(report,f,indent=2);f.write("\n")
     print(report["verdict"]);sys.exit(0 if report["verdict"]=="PASS" else 1)

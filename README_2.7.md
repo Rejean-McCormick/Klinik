@@ -1,4 +1,6 @@
-# MediKristal 2.7 — raccordement natif et revue des connaissances
+> Engineering design description; previous observations are not validation of the current checkout.
+
+# Klinik 2.7 — raccordement natif et revue des connaissances
 
 Livraison technique d'ingénierie alignée sur la référence documentaire 3.0.
 Le produit reste non admis cliniquement. Ce lot ne crée ni nouvel archétype,
@@ -24,11 +26,11 @@ est synthétique, les couches lexicales natives restent volontairement vides ;
 le Studio montre les libellés de fixture avec ce statut.
 
 Le build natif produit un State Snapshot v9 et ses engagements natifs. Le reçu
-local `derived/medikristal/receipt.json` lie le build, les preuves et les entrées
+local `derived/klinik/receipt.json` lie le build, les preuves et les entrées
 à leurs SHA-256. Ce reçu est une observation locale, non une signature de
 publication. La qualification indépendante KristalDiag 1.0.0-alpha.4 testée sur
 le build v9 (profil V9-State-Reader) est distincte du check v11 par Kit/Framework.
-Les preuves figées sont consultables dans `preuves-2.7/native-workspace-observation/`.
+Les preuves figées sont consultables dans the retired engineering observations (new qualification required).
 Aucun appel à publish-v9 ni activate-v9. Une interruption laisse le nouveau
 workspace inspectable ; ne pas écraser ni réutiliser silencieusement un workspace
 partiel. Le script ne remplace pas le workflow de récupération du Kit.

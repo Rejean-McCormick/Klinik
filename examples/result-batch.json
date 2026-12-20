@@ -10,7 +10,7 @@
       "replaces_id": null,
       "observation": {
         "concept": {
-          "system": "urn:medikristal:synthetic",
+          "system": "urn:klinik:synthetic",
           "code": "SYN-T1",
           "version": "1"
         },

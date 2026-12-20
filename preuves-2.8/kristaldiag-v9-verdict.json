@@ -1,9 +1,0 @@
-{
-  "tool": "KristalDiag",
-  "tool_version": "1.0.0-alpha.4",
-  "profile": "V9-State-Reader",
-  "verdict": "PASS",
-  "counts": {
-    "PASS": 14
-  }
-}

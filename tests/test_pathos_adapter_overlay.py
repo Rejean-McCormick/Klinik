@@ -3,8 +3,8 @@ import os, sys, unittest
 from pathlib import Path
 backend = Path(__file__).resolve().parents[1] / 'backend'
 sys.path.insert(0, str(backend))
-from medikristal import pathos_adapter as m
-assert Path(m.__file__).resolve() == (backend / 'medikristal/pathos_adapter.py').resolve()
+from klinik import pathos_adapter as m
+assert Path(m.__file__).resolve() == (backend / 'klinik/pathos_adapter.py').resolve()
 class ContractTests(unittest.TestCase):
     def test_invalid_observation(self):
         with self.assertRaises(ValueError):m.Observation('free text','present')

@@ -2,12 +2,12 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 
-from medikristal.config import load_settings
-from medikristal.db import SessionLocal, ConfigurationState
-from medikristal.provider_budget import reserve_provider_budget
-from medikristal.security import AuthContext
-from medikristal.store import create_entity, get_configuration
-from medikristal.errors import DomainError
+from klinik.config import load_settings
+from klinik.db import SessionLocal, ConfigurationState
+from klinik.provider_budget import reserve_provider_budget
+from klinik.security import AuthContext
+from klinik.store import create_entity, get_configuration
+from klinik.errors import DomainError
 
 
 def _ts(days):

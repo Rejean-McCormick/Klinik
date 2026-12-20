@@ -10,11 +10,11 @@ if (-not (Test-Path -LiteralPath $python -PathType Leaf)) {
     else { & python.exe -m venv $venv }
 }
 & $python -m pip install --disable-pip-version-check --quiet -r (Join-Path $PSScriptRoot 'requirements.txt')
-if (-not $env:MEDIKRISTAL_CHROMIUM_EXECUTABLE) {
+if (-not $env:KLINIK_CHROMIUM_EXECUTABLE) {
     & $python -m playwright install chromium
 }
-& pwsh -NoProfile -ExecutionPolicy Bypass -File (Join-Path $repo 'Start-MediKristal.ps1') -NoBrowser
-$reports = Join-Path $env:USERPROFILE 'Downloads/MediKristal-Demo-Rapports'
+& pwsh -NoProfile -ExecutionPolicy Bypass -File (Join-Path $repo 'Start-Klinik.ps1') -NoBrowser
+$reports = Join-Path $env:USERPROFILE 'Downloads/Klinik-Demo-Rapports'
 $output = Join-Path $reports ('recueil-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N').Substring(0,6))
 $env:PYTHONUTF8 = '1'
 $PSNativeCommandUseErrorActionPreference = $false

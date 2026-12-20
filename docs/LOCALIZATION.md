@@ -11,7 +11,7 @@ This is a partial English localization of Klinik-Optimise, not a complete transl
 
 ## Preserved or not fully translated
 
-- The 33 numbered legacy MediKristal specification chapters, historical release documents, integration and qualification reports, generated contract descriptions and traceability descriptions. They are kept in place to preserve their meaning and links, rather than replaced with summaries.
+- The 33 numbered legacy Klinik specification chapters, historical release documents, integration and qualification reports, generated contract descriptions and traceability descriptions. They are kept in place to preserve their meaning and links, rather than replaced with summaries.
 - Some legacy dynamic messages, scenario metadata, scripts, comments, examples and previously stored display strings may remain French.
 - The official public Kristal name and slug (`Kristal Pathologie`, `pathologie`), historical package names, URLs, URNs, schema identifiers and data keys are preserved. The original Konstellation layout module is unchanged.
 - No clinical rules, probability weights, diagnostic thresholds, migrations or storage contracts are intentionally changed. Display-label changes alter the bytes and digests of synthetic reference packages; stored historical snapshots are not migrated.

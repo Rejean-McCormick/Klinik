@@ -1,3 +1,0 @@
-{"pass": 288, "fail": 0, "schemas": 107, "operations": 80, "examples": 12, "chapters": 33}
-runtime assets synchronized
-{"components": 8, "output": "sbom.cdx.json"}

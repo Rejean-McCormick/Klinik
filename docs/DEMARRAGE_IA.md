@@ -1,6 +1,6 @@
 # Démarrage d’une intervention de codage
 
-Le dossier `docs/` décrit l’évolution du dépôt MediKristal 0.2.0. Commencer par **MK-SF-01** du [backlog](BACKLOG_SYSTEME_FINAL.md). Le premier objectif est de reproduire le socle d’ingénierie sur un checkout complet, puis de livrer le parcours synthétique du cas.
+Le dossier `docs/` décrit l’évolution du dépôt Klinik 0.2.0. Commencer par **MK-SF-01** du [backlog](BACKLOG_SYSTEME_FINAL.md). Le premier objectif est de reproduire le socle d’ingénierie sur un checkout complet, puis de livrer le parcours synthétique du cas.
 
 ## Sources de décision
 
@@ -14,15 +14,15 @@ Le dossier `docs/` décrit l’évolution du dépôt MediKristal 0.2.0. Commence
 
 | Besoin | Points d’entrée à lire |
 | --- | --- |
-| API, droits, contrat | `backend/medikristal/app.py`, `api.py`, `security.py`, `contracts.py`, `tools/build_contracts.py`, `tools/contract_extensions.py` |
-| Cas, transactions et historique | `backend/medikristal/store.py`, `db.py`, `backend/alembic/versions/` |
+| API, droits, contrat | `backend/klinik/app.py`, `api.py`, `security.py`, `contracts.py`, `tools/build_contracts.py`, `tools/contract_extensions.py` |
+| Cas, transactions et historique | `backend/klinik/store.py`, `db.py`, `backend/alembic/versions/` |
 | Réservations, messages et reprise | `api.py` pour les opérations de booking, `adapters.py`, `worker.py`, `db.py` pour claims, inbox et outbox |
 | Données synthétiques et calcul | `synthetic.py`, `planning.py`, `examples/`, `tests/test_core_acceptance.py` |
 | Sources et export | `importers.py`, `scripts/import_local_catalog.py`, port de publication et route `/api/v1/knowledge/exports` |
 | Interface | `frontend/index.html`, `app.js`, `styles.css`. Les actifs embarqués se synchronisent via `tools/sync_runtime_assets.py`. |
 | Déploiement et preuves | `backend/pyproject.toml`, `backend/requirements.lock`, `deploy/docker-compose.yml`, `.github/workflows/ci.yml`, `tools/check_delivery_integrity.py` |
 
-Les noms courts dans le tableau désignent les modules de `backend/medikristal/` ou les fichiers du dossier cité dans la même ligne.
+Les noms courts dans le tableau désignent les modules de `backend/klinik/` ou les fichiers du dossier cité dans la même ligne.
 
 ## Boucle de travail par ticket
 

@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"backend"))
-from medikristal.reference_projection import build,metadata,readonly,sha256_file
+from klinik.reference_projection import build,metadata,readonly,sha256_file
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)

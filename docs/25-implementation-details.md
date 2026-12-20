@@ -61,7 +61,7 @@ Valeurs de départ : offline_free, network_scope=none, intended_use=engineering,
 
 Le contrat joint inclut les commandes métier centrales. La gestion complète des comptes, délégations, consentements, pièces jointes, import FHIR établissement et catalogues volumineux doit suivre les mêmes invariants et être étendue avant leur livraison. Choisir une bibliothèque d'identité ou un IdP compatible ne dispense pas des grants locaux. Les uploads utilisent une autorisation dédiée, une limite de taille, un stockage de quarantaine et un identifiant opaque ; `uploaded_file_ref` ne doit jamais accepter un chemin arbitraire du serveur.
 
-Les profils FHIR et adaptateurs IK/Koali précis ne sont pas fournis par les snapshots MediKristal. Les types internes n'autorisent pas à inventer leurs routes. Cette limite est un point de raccordement documenté, pas un stub qui retourne succès.
+Les profils FHIR et adaptateurs IK/Koali précis ne sont pas fournis par les snapshots Klinik. Les types internes n'autorisent pas à inventer leurs routes. Cette limite est un point de raccordement documenté, pas un stub qui retourne succès.
 
 ## Journal d'explication et reproductibilité
 

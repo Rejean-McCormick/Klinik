@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:medikristal:schema:episode-de-soins:1.0",
+  "$id": "urn:klinik:schema:episode-de-soins:1.0",
   "title": "Projection privée d’un épisode de soins",
   "type": "object",
   "additionalProperties": false,
   "required": ["format", "visibility", "recipe", "primary_arketype", "supporting_arketypes", "representation", "episode", "observations", "timeline", "assessment", "handoff", "digest"],
   "properties": {
-    "format": {"const": "medikristal.episode-de-soins/1.0"},
+    "format": {"const": "klinik.episode-de-soins/1.0"},
     "visibility": {"const": "restricted"},
     "recipe": {"const": "dossier-medical"},
     "primary_arketype": {"const": "ARK-19"},

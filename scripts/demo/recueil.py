@@ -116,7 +116,7 @@ try:
         local = api.get("/api/v2/intake/session")
         assert version.ok and version.json()["info"]["version"] == "2.4.0"
         assert local.ok and local.json()["local"] is True, "L’atelier local est requis."
-        executable = os.environ.get("MEDIKRISTAL_CHROMIUM_EXECUTABLE")
+        executable = os.environ.get("KLINIK_CHROMIUM_EXECUTABLE")
         browser = runner.chromium.launch(**({"executable_path": executable} if executable else {}))
         for width in (1360, 390):
             page = browser.new_page(viewport={"width": width, "height": 920})
@@ -142,10 +142,10 @@ finally:
     pictures = "".join(f'<figure><img src="{path}" width="640"><figcaption>{html.escape(caption)}</figcaption></figure>'
                        for caption, path in steps)
     (out / "index.html").write_text(f"""<!doctype html><html lang="fr"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>MediKristal 2.4 · Recueil</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Klinik 2.4 · Recueil</title>
 <style>body{{max-width:70rem;margin:2rem auto;background:#eef5f2;color:#123b32;font:17px system-ui;padding:0 1rem}}
 figure{{background:white;border-radius:.6rem;padding:1rem}} img{{max-width:100%;height:auto}}
-pre{{white-space:pre-wrap}}</style><h1>MediKristal 2.4 · Recueil cumulatif</h1><h2>{status}</h2>
+pre{{white-space:pre-wrap}}</style><h1>Klinik 2.4 · Recueil cumulatif</h1><h2>{status}</h2>
 {f"<pre>{html.escape(failure)}</pre>" if failure else ""}{pictures}</html>""", encoding="utf-8")
 print(out / "index.html")
 if failure:

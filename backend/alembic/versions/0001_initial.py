@@ -1,4 +1,4 @@
-"""initial MediKristal persistence"""
+"""initial Klinik persistence"""
 from alembic import op
 import sqlalchemy as sa
 

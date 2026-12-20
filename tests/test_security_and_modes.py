@@ -33,11 +33,11 @@ def test_missing_if_match_is_428(client, all_headers):
 
 
 def test_token_cli_emits_case_grants(monkeypatch, capsys, tenant_one):
-    from medikristal.security import decode_token
-    from medikristal.token_cli import main
+    from klinik.security import decode_token
+    from klinik.token_cli import main
     case_id = '00000000-0000-4000-8000-000000000123'
     monkeypatch.setattr('sys.argv', [
-        'medikristal-token', '--tenant', tenant_one, '--principal', 'professional-cli',
+        'klinik-token', '--tenant', tenant_one, '--principal', 'professional-cli',
         '--permission', 'cases:read', '--case-grant', case_id, '--ttl', '3600',
     ])
     main()
@@ -50,7 +50,7 @@ def test_token_cli_emits_case_grants(monkeypatch, capsys, tenant_one):
 
 
 def test_case_operation_does_not_leak_to_principal_without_case_grant(client, all_headers, tenant_one):
-    from medikristal import synthetic as syn
+    from klinik import synthetic as syn
     from .helpers import evaluate_binary, new_case, observation_body, post
     from .conftest import signed_token
 

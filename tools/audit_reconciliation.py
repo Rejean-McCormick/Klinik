@@ -1,4 +1,4 @@
-"""Read-only local reconciliation of the pinned MediKristal and Pathos generations."""
+"""Read-only local reconciliation of the pinned Klinik and Pathos generations."""
 import argparse
 from collections import Counter, defaultdict
 from contextlib import closing
@@ -26,7 +26,7 @@ def readonly(path):
 
 
 def catalogue_reconciliation(manifest, index_rows, projection_rows, pathos_catalog):
-    expected = {(r["source"], r["filename"], r["sha256"]) for r in manifest["source_catalog"] if r["origin"] == "MediKristal-Donnees"}
+    expected = {(r["source"], r["filename"], r["sha256"]) for r in manifest["source_catalog"] if r["origin"] == "medical-sources"}
     index = {(r["source"], r["filename"], r["sha256"]) for r in index_rows}
     projection = {(r["source"], r["filename"], r["sha256"]) for r in projection_rows}
     pathos = {r["sha256"] for r in pathos_catalog}
@@ -47,7 +47,7 @@ def main():
         p.add_argument("--"+name, type=Path, required=True)
     a = p.parse_args()
     m = json.loads(Path(__file__).with_name("reconciliation.json").read_text(encoding="utf-8"))
-    report = {"format":"medikristal.local-reconciliation-observation/1", "scope":"read-only engineering; no clinical admission or deletion", "checks":{}, "files":[]}
+    report = {"format":"klinik.local-reconciliation-observation/1", "scope":"read-only engineering; no clinical admission or deletion", "checks":{}, "files":[]}
     checks = report["checks"]
     def check(name, value):
         checks[name] = bool(value)
@@ -83,7 +83,7 @@ def main():
                 check(key,relation[key])
             check("six_shared_sources",relation["shared_exact_source_count"]==6)
             report["projection_occurrences_by_predicate"]=counts
-            check("projection_count",sum(counts.values())==m["observed_lineage"]["medikristal_projection_occurrences"])
+            check("projection_count",sum(counts.values())==m["observed_lineage"]["klinik_projection_occurrences"])
             with closing(readonly(actual["pathos_medical"][0])) as db:
                 acounts=dict(db.execute("select source,count(*) from annotation_index group by source"))
             with closing(readonly(actual["pathos_layered"][0])) as db:
@@ -95,7 +95,7 @@ def main():
         else:
             check("derived_database_queries_safe",False)
         for r in m["source_catalog"]:
-            root=a.medical_root if r["origin"]=="MediKristal-Donnees" else a.klinik_root
+            root=a.medical_root if r["origin"]=="medical-sources" else a.klinik_root
             path=root/r["relative_path"]
             if not path.is_file(): state="missing"
             elif path.stat().st_size!=r["bytes"]: state="size_mismatch"

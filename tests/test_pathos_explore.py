@@ -1,7 +1,7 @@
 """Real-source regression of the unified research workspace."""
 import os
 import pytest
-from medikristal import pathos_workshop as w
+from klinik import pathos_workshop as w
 from tests.conftest import signed_token
 
 @pytest.fixture
@@ -12,7 +12,7 @@ def port():
 
 @pytest.fixture
 def access(monkeypatch):
-    monkeypatch.setenv('KLINIK_PATHOS_WORKSHOP','1');monkeypatch.setenv('MEDIKRISTAL_LOCAL_EPISODE_DEMO','1');monkeypatch.setenv('MEDIKRISTAL_ENV','test')
+    monkeypatch.setenv('KLINIK_PATHOS_WORKSHOP','1');monkeypatch.setenv('KLINIK_LOCAL_EPISODE_DEMO','1');monkeypatch.setenv('KLINIK_ENV','test')
     return {'Authorization':'Bearer '+signed_token('t','reviewer',['pathos:review'])}
 
 def test_catalog(port):

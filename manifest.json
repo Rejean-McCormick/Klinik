@@ -1,5 +1,5 @@
 {
-  "format": "medikristal.delivery-manifest/2",
+  "format": "klinik.delivery-manifest/2",
   "document_version": "2.9.1-qualification-candidate",
   "api_version": "2.9.1rc1",
   "files": [
@@ -10,8 +10,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "bytes": 2711,
-      "sha256": "c629a77ab88715d9daa0fe71989899e4075ecd6b9f7ea911e29e4ecd72cff57c"
+      "bytes": 2641,
+      "sha256": "65dbadb7d7b0f8ee4c8e336682eea6eda60a3cf1408c585b383daf5d91cfebb8"
     },
     {
       "path": ".gitignore",
@@ -20,13 +20,13 @@
     },
     {
       "path": "AGENTS.md",
-      "bytes": 4743,
-      "sha256": "b59f85b70a15fe9176990c7a88e65b285f120df57e5f16e9a3a47ad487ce900a"
+      "bytes": 4725,
+      "sha256": "08bbf11cbd445f10f37cf452bb1aad17366120b1b0629bf36c47d64aee8e10f3"
     },
     {
       "path": "APP_VALIDATION.md",
-      "bytes": 4474,
-      "sha256": "e8c45be1224964537d74bc6d8b66b9afd67dbb7091cf09b7e57bd17ce5f6973c"
+      "bytes": 288,
+      "sha256": "ee8f1c825fbf47d2c866bc6f53464499f0770004e98876047a24bd29fee04489"
     },
     {
       "path": "CHANGELOG.md",
@@ -35,13 +35,13 @@
     },
     {
       "path": "IMPLEMENTATION.md",
-      "bytes": 4826,
-      "sha256": "3deb08e6916446a3e9f77c7aaa9813925e6fb2e1fe104ea6c74798f0f7eec276"
+      "bytes": 4751,
+      "sha256": "4fa6710b2c28fbcf7560ce4685bb7a07ceea3aacf56f44dc1f2c9e106892057e"
     },
     {
       "path": "Importer-bases-medicales.bat",
-      "bytes": 342,
-      "sha256": "ee28c1f1e11b9df04a1143ba6876df2b0949e072345577a1fde286170dd051fb"
+      "bytes": 322,
+      "sha256": "cc7243c589b22b62b0c9b3b6e1af5cd89fc504eae56f3d0038da1f68b4dcd2d4"
     },
     {
       "path": "Klinik-Grande-Visite-MP4/README.md",
@@ -680,53 +680,43 @@
     },
     {
       "path": "Makefile",
-      "bytes": 746,
-      "sha256": "c845a5d829bbb7d2cf564e2cd607a9e508a3ab6e31e489ca238018f535fca7a5"
+      "bytes": 726,
+      "sha256": "0d9d9ac186bc6310058b00cc47246165f3987de8d6d1cb70e092dd8122b73a34"
     },
     {
       "path": "README.md",
-      "bytes": 6599,
-      "sha256": "e6dac657a3eb986d72de815faad62a27608c707bdccf04905fe515b797a58399"
+      "bytes": 6029,
+      "sha256": "3bd3b020abf93aaebf25cd5eeb95550027f3bd7a7ba15f2f22d205ca44525660"
     },
     {
       "path": "README_2.5.md",
-      "bytes": 4715,
-      "sha256": "ce9c5a6f2e4970d6ff006749ee1922e41589c4dec2f0e9d16bf3e5eda9509875"
+      "bytes": 4858,
+      "sha256": "242aee00b4d3c69c9da8bf792ba161d06c0743214f251ba5a9b3fa2a87f516d1"
     },
     {
       "path": "README_2.6.md",
-      "bytes": 4469,
-      "sha256": "f1d028e8df0653e0258b5574f3b2233b1101d1982619553629088e63a0d4de37"
+      "bytes": 4616,
+      "sha256": "1436db316291a93b599c5ec27f29ac82c20ce74f9b51a9564f579ebd25eda480"
     },
     {
       "path": "README_2.7.md",
-      "bytes": 6165,
-      "sha256": "c914839e8463cae28f8b1c40d0b42cd14e1014accde08b215edcf8383bc16a89"
+      "bytes": 6278,
+      "sha256": "df1bba76ab4740a0edccc48112fc94c318fd9c9893d11ec483bf8c517a5c93cb"
     },
     {
       "path": "README_2.8.md",
-      "bytes": 7076,
-      "sha256": "eed9568ce9337987561b78dc27d9a5fa3eeab83326c43513f3c7d12d2f308b92"
+      "bytes": 7218,
+      "sha256": "39a35891a9c476539549b776c14fde7bbcb2610ca817e6e07f52ed77c3fca285"
     },
     {
       "path": "README_2.9.md",
-      "bytes": 4820,
-      "sha256": "a8ac52e7ac1bf0934cb782c1112a2706f723b3a07fce57207163b417a800f4d8"
-    },
-    {
-      "path": "SNAPSHOT_INDEX.txt",
-      "bytes": 22029,
-      "sha256": "9fc3b4e51e5d1f2d95ee76215dbf015a742d3259e62c7a7a162f2c8fb5442fa7"
+      "bytes": 4967,
+      "sha256": "8ffa4aecc303a8f1751487e5357399255ecfce54adf6fc018c6cb3f38c4e8d28"
     },
     {
       "path": "Start-Klinik.ps1",
-      "bytes": 2742,
-      "sha256": "88790b228911b377124894e79da8070b0158b31b4dece4b39cec61e5e3362c39"
-    },
-    {
-      "path": "Start-MediKristal.ps1",
-      "bytes": 370,
-      "sha256": "d67c0fcb6e022728d896558e0971d7c4ce7ef5b361130e0e44194e87cba0db1e"
+      "bytes": 3088,
+      "sha256": "ba9501fe5c9549cdd4d15d31915f0af8e160f59c8937e37e79aefa713be01126"
     },
     {
       "path": "Start-Pathos-Workshop.cmd",
@@ -735,8 +725,8 @@
     },
     {
       "path": "Start-Pathos-Workshop.ps1",
-      "bytes": 3261,
-      "sha256": "6fe50f41145d590b7f46fdc6370f45c7a1e9fb3a5698a1b459b82b159a47d634"
+      "bytes": 3216,
+      "sha256": "f1c207bf5855ee669e14d777e6fad85a9fc8f3e14386a14d22087666487893e3"
     },
     {
       "path": "Telecharger-bases-medicales.bat",
@@ -745,23 +735,23 @@
     },
     {
       "path": "VALIDATION.md",
-      "bytes": 16655,
-      "sha256": "5ddb50128ebfdfe4876ac7812fc7a3b7156cf8c9fb28788f2f19c5d4eadf3d98"
+      "bytes": 10525,
+      "sha256": "828a9967d6fd55b2286db84cc478e20250f19e4ac614b288f74d2b6e4112d2aa"
     },
     {
       "path": "backend/Dockerfile",
-      "bytes": 604,
-      "sha256": "a1bd485309e6bc12f43c77bdc7be24a8686bcdfc2fdca1adcd8f15a29c28b204"
+      "bytes": 569,
+      "sha256": "404097d553b26730549106cf9e19650a3b6d637ab663c65f832eec7b5806d1b1"
     },
     {
       "path": "backend/alembic.ini",
-      "bytes": 610,
-      "sha256": "84a733f4dffd5b8db41df0f5bf9ddde7df70d1aead509e208d481f63d71965d6"
+      "bytes": 595,
+      "sha256": "d606514c8338596485bc12b64d23358a3cb86bb21ec06093be806f70ba5ca73e"
     },
     {
       "path": "backend/alembic/env.py",
-      "bytes": 1128,
-      "sha256": "ab8e2dd8e8c2b59bf487357ea945aec524b193dbe81fe00dc039e7940928ac52"
+      "bytes": 1118,
+      "sha256": "94d2edaceaef8002e2fccae9b6949f9d7c272cb5ab048660ae48ccebccb3022f"
     },
     {
       "path": "backend/alembic/script.py.mako",
@@ -770,8 +760,8 @@
     },
     {
       "path": "backend/alembic/versions/0001_initial.py",
-      "bytes": 4585,
-      "sha256": "2dccf5acef1bd96ff8ce8c932173da7b03646ac667f643e54ff80b6c45cab3a1"
+      "bytes": 4580,
+      "sha256": "cc3780c5b763e8bd9b203cd9032db9663c0c37d75192c995fa91c70db25605a9"
     },
     {
       "path": "backend/alembic/versions/0002_integrity.py",
@@ -784,939 +774,939 @@
       "sha256": "bf44dcd42bcf5f2d8458974c8e32e9410afc4e70cab0e365f6ff508dbfc8c8d3"
     },
     {
-      "path": "backend/medikristal/__init__.py",
+      "path": "backend/klinik/__init__.py",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "backend/medikristal/_assets/contracts/domain.schema.json",
-      "bytes": 108097,
-      "sha256": "26e05bac6fce5db6a9413919a25eb56d2c45b51427c0b113d1814da8aa3673d6"
+      "path": "backend/klinik/_assets/contracts/domain.schema.json",
+      "bytes": 108087,
+      "sha256": "ef6dbe0c9d3f08bddd3dae1cd9ba4dc3705e6cc8f6772010776c500a13c625ce"
     },
     {
-      "path": "backend/medikristal/_assets/contracts/openapi.json",
+      "path": "backend/klinik/_assets/contracts/openapi.json",
       "bytes": 171453,
       "sha256": "aa9a99eded2a2ba7b0a15e51d7f96d8baa25d7a7fdcaccbfc6b8532cd3a84e21"
     },
     {
-      "path": "backend/medikristal/_assets/contracts/traceability.json",
-      "bytes": 20107,
-      "sha256": "b1fac8403edca878993d19b0897e1a3df74454f6fe14bfc05446c56c9b896431"
+      "path": "backend/klinik/_assets/contracts/traceability.json",
+      "bytes": 20102,
+      "sha256": "655096423df5e6b8efb613a9b58bd3915a02e649c38bc80644d528c9a348c422"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/app.js",
-      "bytes": 17813,
-      "sha256": "33c2abde259650d2ab109987626971942205e3b6237013e23c0860a747f72a1c"
+      "path": "backend/klinik/_assets/frontend/app.js",
+      "bytes": 17808,
+      "sha256": "05cd13697662374d9f1e69c8eff5db9bba23f6a0fdd173180eb712021fd8821f"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/assets/facet-host.css",
-      "bytes": 6100,
-      "sha256": "2c548ce23ba9232a0910ca982fb407b83ced986c386d9a19db0cf3751acb4725"
+      "path": "backend/klinik/_assets/frontend/assets/facet-host.css",
+      "bytes": 6090,
+      "sha256": "54aa7be4b16aa52288935353ab2ee5a1e0b6e762f4096b87b93469917fca7f13"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/assets/facet-shared.css",
+      "path": "backend/klinik/_assets/frontend/assets/facet-shared.css",
       "bytes": 5570,
       "sha256": "d79ef206649bb8189196d63e6d758b83bfe9f07e2db7eeedab62293c4620cde5"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/assets/facet-theme.js",
-      "bytes": 1156,
-      "sha256": "757c1fcfc108cecbda98d26255d513f7909c28e4cff81afac8bc84872ba024fa"
+      "path": "backend/klinik/_assets/frontend/assets/facet-theme.js",
+      "bytes": 1151,
+      "sha256": "bdceed983e16b0c87615538e0ec7d502f4bac32514de488ae654596aaa044c5f"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/assets/facet-tokens.css",
+      "path": "backend/klinik/_assets/frontend/assets/facet-tokens.css",
       "bytes": 3905,
       "sha256": "f9fc93167353df44a577c1a85aff58947da1d94254c071f3e60b6adabb8fef92"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/assets/logo-k.svg",
+      "path": "backend/klinik/_assets/frontend/assets/logo-k.svg",
       "bytes": 1578,
       "sha256": "6b02eaf8ab47803f58e8fd56c942c9438639c7a303fdb6a5ba4c5a3f9e137b28"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/episode.html",
+      "path": "backend/klinik/_assets/frontend/episode.html",
       "bytes": 1113,
       "sha256": "2c461fac075c257bb1d063eeb98fd2aa19fb669734f7d5a6b363ae1686b5738f"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/episodes.css",
+      "path": "backend/klinik/_assets/frontend/episodes.css",
       "bytes": 5358,
       "sha256": "d95af312d16e42f76012e313b99eed7a8be815c02f7b7b7ce72751a9c1ffdf38"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/episodes.js",
-      "bytes": 25808,
-      "sha256": "2d1a50acd5ef4cc4e06fb5caa66193281f7373a3f977a71c43070d22d1d90993"
+      "path": "backend/klinik/_assets/frontend/episodes.js",
+      "bytes": 25798,
+      "sha256": "a494fb01c62f121e4d29e6ea19c6c35ce2794ea5f1c50bea34f121c59994ef75"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/index.html",
+      "path": "backend/klinik/_assets/frontend/index.html",
       "bytes": 8889,
       "sha256": "28701222a732a17e720f237e8ab203de86f6b128a504e5437c8d5e8c732fe5b1"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/intake-catalog.json",
+      "path": "backend/klinik/_assets/frontend/intake-catalog.json",
       "bytes": 14189,
       "sha256": "7fca66f576cd543f2981533f71af1146c2cad077c37d66972b199eedf38159e5"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/intake.css",
+      "path": "backend/klinik/_assets/frontend/intake.css",
       "bytes": 1040,
       "sha256": "c8e1be95e0574af33a57f7c41928f16c622c413b7f48f58fdb0570a15ecf8b9f"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/intake.html",
+      "path": "backend/klinik/_assets/frontend/intake.html",
       "bytes": 1824,
       "sha256": "40b13d82094d544a743476350fd9b27f11db1b06b134b0af2cd7c8255b2b075b"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/intake.js",
-      "bytes": 18077,
-      "sha256": "9f3463b59fe1931b66e8f05c283dace7a9492056690f4128c5ae320f25999067"
+      "path": "backend/klinik/_assets/frontend/intake.js",
+      "bytes": 18072,
+      "sha256": "a348506e10204dd9dc403a84ea91720ce17dcb165d8e6014fbc5f6478af98432"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/konstellation-layout.mjs",
+      "path": "backend/klinik/_assets/frontend/konstellation-layout.mjs",
       "bytes": 1504,
       "sha256": "de5b91bb77a97c5d94befa9889a84225c87b300cc5058b6ccc4b730c952e6d54"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-MatrixProfileView.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-MatrixProfileView.mjs",
       "bytes": 3381,
       "sha256": "18d979eb977b9fab7758225e4549deddab5cb41ebeb33c4efb3f27c0b8242a5d"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-MultiscaleLayerView.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-MultiscaleLayerView.mjs",
       "bytes": 5298,
       "sha256": "2e928a9cf65e6ee6d953ea7ef5bc53eb9fd860d22003f9635808680f24611493"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-TraceabilityView.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-TraceabilityView.mjs",
       "bytes": 3995,
       "sha256": "a0062c9458c13dbe2a143832c54b7a4a46e57b71651eb26e89b9be8a0ff32f9c"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-bridge.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-bridge.mjs",
       "bytes": 989,
       "sha256": "0a9a48f1350fa94e252458bc0fbf1e839668d0e8e26bfcafb28f48c22bb06885"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-01126e0648fb84e71ff6.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-01126e0648fb84e71ff6.mjs",
       "bytes": 21,
       "sha256": "1f09e0f9cdf221279401eb3fdf83e6b411c46981b27ebb2451460009d7f1e429"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-017dac34ad713df689c0.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-017dac34ad713df689c0.mjs",
       "bytes": 3143,
       "sha256": "cc97204559d6adede31fc61381bc22a124c660240d5cda293417d95d8441cd1d"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-063482036e5a8073e62a.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-063482036e5a8073e62a.mjs",
       "bytes": 6256,
       "sha256": "3197cbb378c6a2bae7c9d5966fb3a2f11916a162f3c6cc51ed9d9af715463e00"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-09ae330904be60cd211b.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-09ae330904be60cd211b.mjs",
       "bytes": 9076,
       "sha256": "7c640793de68b16fbd93bafe759c87414233b32b2d2363a9f2e4d827fc9ee4fa"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-0a6334f500fa1d3cdc0d.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-0a6334f500fa1d3cdc0d.mjs",
       "bytes": 1879,
       "sha256": "b5864c77b8270bf2a8bae2c0df0d7e00c12e181dd1d5af2908e4ec64c24c7648"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-0b0e47ea08bbf2503917.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-0b0e47ea08bbf2503917.mjs",
       "bytes": 1645,
       "sha256": "bbb124c999b0e83539d06b295bf113e5c03da55109dff1ad54d843aefec7e85a"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-0b9ce87fb0a9bdaf9e59.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-0b9ce87fb0a9bdaf9e59.mjs",
       "bytes": 688,
       "sha256": "060fe3989ebaeb58ae17e54bed03d05d85ae920134d1190a3e3485b01c88fe2e"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-14ea1b548182f6b76542.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-14ea1b548182f6b76542.mjs",
       "bytes": 2423,
       "sha256": "dee72099f192667f0ad225dbf2ad2972395e4074eb27f02ce59d2cb01556c18b"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-155def1a85f4d0ada704.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-155def1a85f4d0ada704.mjs",
       "bytes": 635,
       "sha256": "8a131f48ec6eb4e43dc698818167cd117d385dd8f42574e698d9deb2bb1a378d"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-15b7571bea436bee7f63.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-15b7571bea436bee7f63.mjs",
       "bytes": 960,
       "sha256": "245434cb315fd24a1d21af20c9df1a4d9a4bcfcf46ff2746b7cb38696979118c"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-17262c352097b59f6a88.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-17262c352097b59f6a88.mjs",
       "bytes": 10939,
       "sha256": "b5e1d05764547c8480871149e49f12fbba552a28ae7e8b86d6d081e49356685e"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-184da8878103ab72b479.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-184da8878103ab72b479.mjs",
       "bytes": 18506,
       "sha256": "6e460f268f5fbfda2e02aad1c1354e945e53743635372ce659df74d5b2414471"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-1923d5ce4afb2a0c65f2.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-1923d5ce4afb2a0c65f2.mjs",
       "bytes": 1387,
       "sha256": "cbb186e98b2ddf6126003e1072ed2889464a7ee32bdc2210dd3fcf8ffd91739e"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-1a9102d31d4591ae7f9c.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-1a9102d31d4591ae7f9c.mjs",
       "bytes": 2990,
       "sha256": "c4f47ce709f9228c7fcc4371d02d1cdea4c053165319e817bef4c69bf2cfa255"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-2223220115dcdfae85c2.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-2223220115dcdfae85c2.mjs",
       "bytes": 1025,
       "sha256": "ee0d80a7c2dd6bdb9b5c96dd4f3a217305d38df02f507efaf0fb51e9c9fdaa9d"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-2cd046fceeb5b000611b.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-2cd046fceeb5b000611b.mjs",
       "bytes": 2075,
       "sha256": "e5713e0d0e2780a16577d5a6c5c217ebbc5ea355a4e1c533f4d90ff9b538b5d1"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-2d018ac3e49392f6959f.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-2d018ac3e49392f6959f.mjs",
       "bytes": 15817,
       "sha256": "e5b1222954719d6d643418690a9fbe86941c2d5d4d4380483c685c130d6ca474"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-323e9a4984da0746f97c.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-323e9a4984da0746f97c.mjs",
       "bytes": 5762,
       "sha256": "5f5d09f889f1869f5a1cbc47ca2f25549b302f4217e6ac2b90787dba1b23fcdb"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-32fa35f25b71e8584bb4.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-32fa35f25b71e8584bb4.mjs",
       "bytes": 548,
       "sha256": "cae94a305dd52f24004b87fb7d929875b10fb2c3a970ea8b6cc9dd5cf03c74f2"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-33843e09ce45f2fa0d8f.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-33843e09ce45f2fa0d8f.mjs",
       "bytes": 39141,
       "sha256": "1c76048fe2f23cc2107d8e815642d2e85862718f79818748585db91f2257e9f7"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-34f4a1f0942357c627bf.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-34f4a1f0942357c627bf.mjs",
       "bytes": 1435,
       "sha256": "503a43446f5c740f208e9349421869b10eb3d5571fd68ec2c25471e9cb9fa980"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-36f3c13d2c3244a6f88b.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-36f3c13d2c3244a6f88b.mjs",
       "bytes": 1605,
       "sha256": "779472098019a3762343706b4ca5f5475a355fd06bbafcdb6e6a3104b97b3cd3"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-39692f397d65eda9f845.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-39692f397d65eda9f845.mjs",
       "bytes": 1834,
       "sha256": "d0808bdbb5e6996a4c538278bbaca64695d2c7522dbb200eb030890f32a97e39"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-3cedf9565f12173d3f1c.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-3cedf9565f12173d3f1c.mjs",
       "bytes": 1651,
       "sha256": "668660cabec14effa82b05128d39413ee34f0457b64c7dbf24f9316046497302"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-3dc5e6192fa3c3ff82ca.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-3dc5e6192fa3c3ff82ca.mjs",
       "bytes": 811,
       "sha256": "bc3e3a78b276d2e3fd2d9a145178c4041b5ea000e4bc375d8755484e3ed50087"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-3ee93de381a9c028c3ce.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-3ee93de381a9c028c3ce.mjs",
       "bytes": 3179,
       "sha256": "9fcae69f88b4c59d4e5154b787fbe01a4adfc56da10f072749f7c20b043c7696"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-46465672d35ec9c47757.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-46465672d35ec9c47757.mjs",
       "bytes": 742,
       "sha256": "9f6a884f7da78925046c86455a4380eb3cde5082d4bfa96b544c7730b054cff2"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-474d384892861fb6ce70.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-474d384892861fb6ce70.mjs",
       "bytes": 1025,
       "sha256": "237159220cb175248b83207f1e416580e8eb37b966d3e9f317dd8d3a1185ff3e"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-47629cb4abe30fa55ba7.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-47629cb4abe30fa55ba7.mjs",
       "bytes": 1379,
       "sha256": "12f38c17c3402551e81b11343157823ba112edf5f6cb616ea2621e323a06ddd4"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-49650ad1e80796dc0e9a.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-49650ad1e80796dc0e9a.mjs",
       "bytes": 13694,
       "sha256": "fc88444424603b696acf2cb8783706488e9ad0860743fd76226e335e746d5e4e"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-4a6ed7a6ed6f048d3018.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-4a6ed7a6ed6f048d3018.mjs",
       "bytes": 5675,
       "sha256": "150cce42ab6cf78585a319f499896bd35fa83832d3b531ff37e428c570360848"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-4a7a2588d440f9b36fa2.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-4a7a2588d440f9b36fa2.mjs",
       "bytes": 8318,
       "sha256": "dd2c071ba50456a402c0550b85ae005018d55eee56f31236209386a5c452c0e3"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-54599031f6c42b8de9fa.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-54599031f6c42b8de9fa.mjs",
       "bytes": 1011,
       "sha256": "3f72a6345d2dc5bc7e0a87c43adbb05cc141b8d9c1b6278f43cb44b39be94c83"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-54bf071b7bc8f81564a3.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-54bf071b7bc8f81564a3.mjs",
       "bytes": 10356,
       "sha256": "e28848b701f4a2ebce7df5ece4dcc46da233b292c4edd08048bfa68e8e9919b6"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-5930f013ab12a959e415.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-5930f013ab12a959e415.mjs",
       "bytes": 1656,
       "sha256": "fedd2e3b62ae6fdf2cc277f21d43f9244db885590b917d6f608c1891db244170"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-5a799e727323c9abc7d3.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-5a799e727323c9abc7d3.mjs",
       "bytes": 572,
       "sha256": "9ec142f01f5f9ddfb94c7ab7000843bd61a3a5ee3455aa54e161e8717e4d7253"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-5b6f74f30f0d1393e1ef.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-5b6f74f30f0d1393e1ef.mjs",
       "bytes": 100,
       "sha256": "641539bc19785c415200594c3f347a020d0dabbea4219c075e85eedbd46ba38e"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-5b98be4646e40d66275a.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-5b98be4646e40d66275a.mjs",
       "bytes": 4023,
       "sha256": "b17277de50663ed06fcd8172f801e879d0db1367c3ac75a81a970c275ad0e06a"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-5d21b093479b686ef65a.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-5d21b093479b686ef65a.mjs",
       "bytes": 3887,
       "sha256": "bb32f095a520b8c2950019c663a542aee29cefaf595c3fec55fb6fab91a9c76a"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-5d5a38e6f00adc796490.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-5d5a38e6f00adc796490.mjs",
       "bytes": 2723,
       "sha256": "817c97fe6df402e7ecc02829801ff8c6829b9db11960e10bd74c2bb4e7510271"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-5df2811034a4f76e8122.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-5df2811034a4f76e8122.mjs",
       "bytes": 3738,
       "sha256": "ab4f44fb6f25bd0cefb904681bea7488b1b88999a3d44efa69daa5b76b01ff8f"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-624c81a2818dd2ed27e0.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-624c81a2818dd2ed27e0.mjs",
       "bytes": 774,
       "sha256": "2b751fcc9898f658e66f53ff0ca0c463583861c3718a149ab6fb0f8a956e5af3"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-6259ffea1750194bd05d.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-6259ffea1750194bd05d.mjs",
       "bytes": 5226,
       "sha256": "6f03d13898d489c155e21bab770fe4f4fd10559091d11a020bb33b75aba14e15"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-62e4338b48efbcd7b18d.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-62e4338b48efbcd7b18d.mjs",
       "bytes": 8437,
       "sha256": "5e2f218a155cae5255dad4ee5a103d47c1fb6846f4f0d356b4a6e185af202f0c"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-65ce966dab1ced758dd4.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-65ce966dab1ced758dd4.mjs",
       "bytes": 924,
       "sha256": "10f399f0ecad32c8ed473aa739fe601c1fe30d8d624a616f65fdb200d364347c"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-676a695d6cc6237ca301.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-676a695d6cc6237ca301.mjs",
       "bytes": 12447,
       "sha256": "0fddd4446282208b9957152de977d2cbc8608eca771fba2c1c6cf069bfeda369"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-677fadfd389bcb516ff8.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-677fadfd389bcb516ff8.mjs",
       "bytes": 10114,
       "sha256": "2427a336d85ceb5b2dcbb39433868ae3f112e6ae9891506875dc0aac5bde438b"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-68d406715ed317afeeaa.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-68d406715ed317afeeaa.mjs",
       "bytes": 5667,
       "sha256": "ea32cdfb26d413360a745f24763d94a0261de88c1a641a7b38cc88643736995d"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-6ab67b3ecdebf0cafe94.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-6ab67b3ecdebf0cafe94.mjs",
       "bytes": 577,
       "sha256": "ea5e0f8e35685e01c85840d884b7dd1d3f47e8b04ae5835db3d8e70590ed51c9"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-6b39ff0c2cc15ac3753f.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-6b39ff0c2cc15ac3753f.mjs",
       "bytes": 1955,
       "sha256": "5f1ec53159d3b9a6321e8c021555d2e862f08193108f62b520ac68e8b199ca09"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-7258a52cb5194f2bfe63.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-7258a52cb5194f2bfe63.mjs",
       "bytes": 3386,
       "sha256": "a5f5e32c2fb4232ec8d8f1b568189b46571952c9b5c3798b228f42a8947ceb96"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-742fb3d379814252aa04.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-742fb3d379814252aa04.mjs",
       "bytes": 14534,
       "sha256": "d7b76e4617d1a5635549dc02220fc38864f0c598aa3bf1e4e1f65b0de393dbf5"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-7a4217db91653fa8936f.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-7a4217db91653fa8936f.mjs",
       "bytes": 186,
       "sha256": "a911ffcffc800c74b3aea515a7e21714084aa8639e008836671552193ba12338"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-7b599967edb64e72f367.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-7b599967edb64e72f367.mjs",
       "bytes": 7861,
       "sha256": "a19e9c6be917acc26dd941ad653097965262a2ba06cb3f6dd4bd2dc6c15dae63"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-7c12d166ea97ccfc771c.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-7c12d166ea97ccfc771c.mjs",
       "bytes": 8410,
       "sha256": "44aec8ff478cb502da6ee134df0c028f3d16fc657d276cd821e39f9c6a3fd143"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-7c34a9e8735646271a22.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-7c34a9e8735646271a22.mjs",
       "bytes": 4631,
       "sha256": "a38fb0e88bc5bfd8f440475eba315b0ebcf03b0ef975937c9350c6299a40ce86"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-80c4b8acf812ebfef970.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-80c4b8acf812ebfef970.mjs",
       "bytes": 24390,
       "sha256": "78bce5744f21a476dfdc6d88e75d5f37783d5d1c691629469b0c69d2893d3b74"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-80fe9905289a1c92210f.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-80fe9905289a1c92210f.mjs",
       "bytes": 3636,
       "sha256": "799e9d1524b3c507bf3c381733340aa47377832604cdc56e4247156e5969fc37"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-81ef72265b18f116148b.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-81ef72265b18f116148b.mjs",
       "bytes": 6155,
       "sha256": "cdaab84022d1fcdb267cdcb816edde8ba6f4d19887cd46cca745f34dcb58ba1f"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-854c3d4aa0a775f88c18.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-854c3d4aa0a775f88c18.mjs",
       "bytes": 1752,
       "sha256": "b812c9f9e6976e461c93a831d2de53714c24a846557b10cbaf0e136ff0e42fa2"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-8a92fa8d1e8841133073.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-8a92fa8d1e8841133073.mjs",
       "bytes": 189,
       "sha256": "ed0342b9e8915833c1edc24c55ad8ddd59b8f426f7f9db25f0796490163d399b"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-8d621db4f5c10785c419.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-8d621db4f5c10785c419.mjs",
       "bytes": 6305,
       "sha256": "4ec1c524beac198a7b6b7b92cf6ff419423ab72fba1b133e6fab835dceb452b0"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-8ec48a0fe44ac6663d31.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-8ec48a0fe44ac6663d31.mjs",
       "bytes": 600,
       "sha256": "fb105f79ec805a76bab151563951d7581f99f9d0b6ccb45665d97a2b619d2903"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-8fb32ee8fbc299ea14a4.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-8fb32ee8fbc299ea14a4.mjs",
       "bytes": 12076,
       "sha256": "9ba873a201bf7ea715737a467c24068835cab27eabaab80cbc5c0d1065835528"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-914e976efdcf21980f51.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-914e976efdcf21980f51.mjs",
       "bytes": 248,
       "sha256": "2da47d14a2e7dcfb5d7cb9936a32e721c009b02ac4527ffc717589a4871a7c77"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-921b6b6bc25e13fead63.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-921b6b6bc25e13fead63.mjs",
       "bytes": 3271,
       "sha256": "6569e80724ea0b4645033235172463b586d14b429ce1e7889e58b9e43db78060"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-9226a40666ec67677e7c.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-9226a40666ec67677e7c.mjs",
       "bytes": 1230,
       "sha256": "f2d248efc3221f69c06df591b8962ab8ffd691e8b093683814d48977dbfa78f5"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-9676911757a440b61f43.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-9676911757a440b61f43.mjs",
       "bytes": 3642,
       "sha256": "3da7b68887477945656dd7ee6ff2c06d31c2f84598b625370e003ff985f44ead"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-99f6399716d42a66e714.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-99f6399716d42a66e714.mjs",
       "bytes": 1632,
       "sha256": "05db2e9763bd31b0c7a7f8459f9807694f49bd2b7b4d0877c3346bb3e11ecbd9"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-9a4dda7de179501b0cc0.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-9a4dda7de179501b0cc0.mjs",
       "bytes": 9740,
       "sha256": "1dfabb5beaa255fb949653afa14016085d0e99d04a194655fd0e192dbb967d6d"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-9a66d05170a3e610f9b9.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-9a66d05170a3e610f9b9.mjs",
       "bytes": 13043,
       "sha256": "f2518bc0c1a64def15dd94c8c28fbc3aff9268f71d25e993c4d9b9db5b3c0fff"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-9bdd91b021aac682f7ed.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-9bdd91b021aac682f7ed.mjs",
       "bytes": 3407,
       "sha256": "fa17c0fe427ad19e7cbad983b26bd4b79f81451d1dd538d6208240b9b735ec4c"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-a4acb1cbe20f4b0a2b51.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-a4acb1cbe20f4b0a2b51.mjs",
       "bytes": 376,
       "sha256": "7fea489f7695114dfd613a8840943e9993e668ba4fa543ab3b2c05dcf59b1ddf"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-aca0e3aa0d8aa87efc74.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-aca0e3aa0d8aa87efc74.mjs",
       "bytes": 1087,
       "sha256": "42d462ed20b7b4b80c6f0510a7a04890169bb06c127740283b1f6009ec1bef25"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-ad4161ade32524f43d99.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-ad4161ade32524f43d99.mjs",
       "bytes": 11039,
       "sha256": "59f7df7e332ad3bee74140559dd4bfdcc4f594876e406fdf96f8049feb078006"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-b26653af3ea1f917edd6.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-b26653af3ea1f917edd6.mjs",
       "bytes": 18785,
       "sha256": "ca88e10f51b35b9006432977a362b7532bb58a25b26edce18d194006e40fe7e9"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-ba2df011c1ef3f98fc09.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-ba2df011c1ef3f98fc09.mjs",
       "bytes": 4878,
       "sha256": "74dffa958e45cf506235a14d2ae721e4821e67f6a72bb3e346dd51b67e46d887"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-bae79f34ae5086930a31.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-bae79f34ae5086930a31.mjs",
       "bytes": 11002,
       "sha256": "eb8f6919925228a3d34000f19ae307cc9aca2dd4e1e10eb7bc074a1cd3cc6aa7"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-baf021f387bc564db0dc.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-baf021f387bc564db0dc.mjs",
       "bytes": 388,
       "sha256": "d949e5cdbfebc76a6642b1901095e900fc3f2262d8dc0373aa44850a9bc75522"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-c182bcb7fef27f5b3adc.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-c182bcb7fef27f5b3adc.mjs",
       "bytes": 3326,
       "sha256": "eafadde702fb72f476084979b27f6e81e78b0e9653eb405f4a7635bf3df27b75"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-c19074c05f9c0a971761.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-c19074c05f9c0a971761.mjs",
       "bytes": 4711,
       "sha256": "6e279cedbec27e13f868bb4b81aebef524a3da17162baea1bd36c9b2dd788e02"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-c5af1ecbf52b7a8eb4db.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-c5af1ecbf52b7a8eb4db.mjs",
       "bytes": 1778,
       "sha256": "8ccff1d89ae33416bea7ab4080ec6ca5dc388e8eca537a1b9a024b53f0fa5d67"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-c6e9371964c7e3f92c5a.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-c6e9371964c7e3f92c5a.mjs",
       "bytes": 1629,
       "sha256": "1cd14c15316cf406117bb8c52460088951454d760687400435dd4ad9d70bb71a"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-c7e0d243c43e0c4c5a40.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-c7e0d243c43e0c4c5a40.mjs",
       "bytes": 708,
       "sha256": "41adbe9a1d3680ac22a7978ba9ac187d867fa28bdb4abbf2df32e72e79d02d30"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-c86501177e78b02579f8.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-c86501177e78b02579f8.mjs",
       "bytes": 537,
       "sha256": "4807cfd43b6c91bbcc3a361c4a9e9df630c15abf0add7db4d503300131f01bc7"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-c966c4bd6af1bde9822b.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-c966c4bd6af1bde9822b.mjs",
       "bytes": 21229,
       "sha256": "49feab269af99a75a582b7775a5c4856ea3d5f3e79104daac20fea3087734440"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-ca32eaf710bcf6851db6.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-ca32eaf710bcf6851db6.mjs",
       "bytes": 14542,
       "sha256": "e938d55e238e5fdc98545ccbf25d80e6242b4173c9ad4a68e1fb29f61df2d212"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-cff19d395ed55133d5d8.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-cff19d395ed55133d5d8.mjs",
       "bytes": 2894,
       "sha256": "0f63addd55208e757cadc4372d6d02e6b17ed0c718d2e00ee304ef225f7c0914"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-d881c54416311a79f855.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-d881c54416311a79f855.mjs",
       "bytes": 10077,
       "sha256": "415f93eeaa8920943c6d2c0ee62031ef3b5df01239e7981ba6d341f622fa171e"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-d99420b6a53109770898.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-d99420b6a53109770898.mjs",
       "bytes": 2035,
       "sha256": "b729bc7f428bd8fffcb669f0b57096f566999cee6e28a7be1858ae8f155bd507"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-da3375fdd8f271bcbe92.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-da3375fdd8f271bcbe92.mjs",
       "bytes": 22,
       "sha256": "187aea5dbf198bf211cc9d099aa500f9119eef33eae6303e5fbe43f901c0e5e1"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-dc095ce29d71fb396ca2.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-dc095ce29d71fb396ca2.mjs",
       "bytes": 740,
       "sha256": "60809ca5c6f0ae225656be94ecd306f563701e7ece7056f42a48dc7304c78516"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-ddbfa1e5916cb9ed0c84.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-ddbfa1e5916cb9ed0c84.mjs",
       "bytes": 6852,
       "sha256": "150751a805f5eefef10f2914a2e9f2115551b38a59b81934409726bbe263e5ad"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-de778d234685aa7f80eb.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-de778d234685aa7f80eb.mjs",
       "bytes": 2904,
       "sha256": "8f3740c5495c8acf6c0170d49a50190cc22a9fc7e91213bbc1594aa048a72ac8"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-df298608c72221da0642.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-df298608c72221da0642.mjs",
       "bytes": 565,
       "sha256": "91094eecca0accf8a6183092691777fdbccdc583c3e8d16223b6e616a7991a24"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-e390333a2eb45d5d07bb.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-e390333a2eb45d5d07bb.mjs",
       "bytes": 1675,
       "sha256": "9d6c9534f12c78d2fb98f56f928ce9ac8d02f33fa01c4640c35dda75f5a2f46f"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-e3e2d6358eede530a844.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-e3e2d6358eede530a844.mjs",
       "bytes": 1621,
       "sha256": "9e615b4198b1922bafcf27d62b35a58f7b8243468f08e35a2ba18385975ff68f"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-e5c288de64ceed4c8b6b.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-e5c288de64ceed4c8b6b.mjs",
       "bytes": 1734,
       "sha256": "a281b0e1a143c27684cd95f7f3d1ee9f8fb7261ab3383a125dd9499d5ab51f15"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-e6469c755f32493edfaa.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-e6469c755f32493edfaa.mjs",
       "bytes": 2317,
       "sha256": "7b8b94e24dbcf486a44b37afbcbb241588d2b7f1c61fadc97b17d9a78ee20e92"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-e94c12a27f2ee7a726c7.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-e94c12a27f2ee7a726c7.mjs",
       "bytes": 571,
       "sha256": "5f15dd885f983a9b8212d103dbfe5b9c8e66896618b5e67e10a7c7fde3da9eb9"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-efcc2b4233080492bcac.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-efcc2b4233080492bcac.mjs",
       "bytes": 1608,
       "sha256": "db0ed417c113115fd89867f201a814136c46cc4ec886c4794556814d1ee81299"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-f0a51d4956f4751ef041.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-f0a51d4956f4751ef041.mjs",
       "bytes": 194,
       "sha256": "a41817f5665e5ac277baafdeafebd6992b18c3f4296585696bcb7b5f69d904ba"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-f121caaa335e792938b7.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-f121caaa335e792938b7.mjs",
       "bytes": 12034,
       "sha256": "7f7ab8fbd9ec22c31a56685155a94be7fcc38f899fa0eb28e8fbbebb0f746af1"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-f7c6da053149ec61d247.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-f7c6da053149ec61d247.mjs",
       "bytes": 2154,
       "sha256": "a3731c30c4026f43f5c0b960a92663a92d5e256db7f9cefb3fcd51987b401283"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-k-fcee656652e627bf34ed.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-k-fcee656652e627bf34ed.mjs",
       "bytes": 2152,
       "sha256": "f68dc554227165df746f890fd0188ead803e78e8288a61787e5ece4bad7bcc7c"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-projection.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-projection.mjs",
       "bytes": 4539,
       "sha256": "c0773f31fc72a5aa458c82ee192d0984d2d01b174b1d581dafbda10c3500d6fb"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/kv-svelte-runtime.mjs",
+      "path": "backend/klinik/_assets/frontend/kv-svelte-runtime.mjs",
       "bytes": 61,
       "sha256": "4a280d0c63a5e6e00cb5b0556b58d6a93cfa3a83458893bca59587c0ef45fcba"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/pathology-demo.css",
+      "path": "backend/klinik/_assets/frontend/pathology-demo.css",
       "bytes": 12259,
       "sha256": "00c48a3dafc5e863706d26f585c2851654714fce69010dde75a8e70905a99167"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/pathology-demo.html",
+      "path": "backend/klinik/_assets/frontend/pathology-demo.html",
       "bytes": 3284,
       "sha256": "c575eb861308f8b8a0000edafc4fe4d7f6dbb5b12c63a13fe515864361a940bf"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/pathology-demo.js",
+      "path": "backend/klinik/_assets/frontend/pathology-demo.js",
       "bytes": 7432,
       "sha256": "c6356ca4fc8cb384543a309964f4540d11812fbb41fdbd7ab204c7e7b11212da"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/pathology-synthetic.json",
+      "path": "backend/klinik/_assets/frontend/pathology-synthetic.json",
       "bytes": 5728,
       "sha256": "66464b9f311eb58d44ed2885dcc52c25f3b666a0da817043d1b6d5cab3266527"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/pathos-workshop.html",
+      "path": "backend/klinik/_assets/frontend/pathos-workshop.html",
       "bytes": 6432,
       "sha256": "bb6bf7a31ced5109a4c0c9a0ef328f36bcd0ecaf2724c568f9b0328b564728da"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/pathos-workshop.js",
+      "path": "backend/klinik/_assets/frontend/pathos-workshop.js",
       "bytes": 17943,
       "sha256": "05bd954c51784183b4475bde1cad12060e7e9ef17882477fdcd574e0172a6e73"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/reported-symptoms.json",
-      "bytes": 3465,
-      "sha256": "75df52ef0a37ee777d1cb32f26448963ddc5e7d5063dac35996f048c22674c27"
+      "path": "backend/klinik/_assets/frontend/reported-symptoms.json",
+      "bytes": 3460,
+      "sha256": "ae9dc4faee9f4e29c6a1415d031aeef3b9c419b2094a89fababe47dcebde8ee7"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/studio.css",
+      "path": "backend/klinik/_assets/frontend/studio.css",
       "bytes": 15230,
       "sha256": "21137c685630025d9cf5c2210ef19aed5fb8a35149a98e7282c40310127486ba"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/studio.html",
+      "path": "backend/klinik/_assets/frontend/studio.html",
       "bytes": 11487,
       "sha256": "8da0bbc0410480f6bcaa0697940cb8cd4af8a2620795d619536f5c0945c0ed08"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/studio.js",
-      "bytes": 32286,
-      "sha256": "e8a6930a776475306ed0e5e3d907f83db6c70554c5a8c2efecfea3501792e3d5"
+      "path": "backend/klinik/_assets/frontend/studio.js",
+      "bytes": 32271,
+      "sha256": "207403553fc7c1e1e0a9e8d3e2fc8e2d39a647c78bda022203e1e62c94e932e8"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/styles.css",
+      "path": "backend/klinik/_assets/frontend/styles.css",
       "bytes": 3511,
       "sha256": "ac09eca3f5a1c15ae2697babfa553be7f4ef6438fb4444ba622f44bdc029aec4"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/symptom-board.css",
+      "path": "backend/klinik/_assets/frontend/symptom-board.css",
       "bytes": 4293,
       "sha256": "f4e5f27cea9d947db1c44a7cbccb5d43e9ba9435a514df61b4dfc64be48b50b8"
     },
     {
-      "path": "backend/medikristal/_assets/frontend/symptom-board.js",
+      "path": "backend/klinik/_assets/frontend/symptom-board.js",
       "bytes": 6676,
       "sha256": "c88bf20634165e86e7fbd4cdbaa25746be53db57563002e893c5ca3b6c9b3bfe"
     },
     {
-      "path": "backend/medikristal/_assets/knowledge/engineering-corpus.json",
-      "bytes": 18421,
-      "sha256": "19342ecfbb9bb5791bc10e66c4ee10b962c0496248a91aa03ed684b04e000cbc"
+      "path": "backend/klinik/_assets/knowledge/engineering-corpus.json",
+      "bytes": 18316,
+      "sha256": "6472117a201588e3fc1c1448c2229ae6d0a2acc2214a1c99aa892f1a8d899120"
     },
     {
-      "path": "backend/medikristal/adapters.py",
+      "path": "backend/klinik/adapters.py",
       "bytes": 4382,
       "sha256": "49777c3f6bf63f4a40c8bc5361f311ded5aa25ace8a1430f176278c69e3b57ea"
     },
     {
-      "path": "backend/medikristal/api.py",
-      "bytes": 110017,
-      "sha256": "7260937bbd461c93c81ad304c140c8054779a4d26f13323b37050040eab62bc5"
+      "path": "backend/klinik/api.py",
+      "bytes": 110002,
+      "sha256": "fe42e8a22486a2c3172ead94c5bf9d51ed689c5844b5203cf024537ff966d72c"
     },
     {
-      "path": "backend/medikristal/app.py",
+      "path": "backend/klinik/app.py",
       "bytes": 7335,
       "sha256": "0296b22d1b68ffafe74a6a431ec46b43a0ffeaa159ab9adc62cc3a1f8921307f"
     },
     {
-      "path": "backend/medikristal/config.py",
-      "bytes": 3298,
-      "sha256": "6ad29dfc8952fe555123f26bfd91f0562cf6bdafaf4ed7adb113288a09b926bb"
+      "path": "backend/klinik/config.py",
+      "bytes": 3198,
+      "sha256": "39ad7dddf50449c0c5c2f146c4acc88bad710096da73ef7c236a003ad032d200"
     },
     {
-      "path": "backend/medikristal/contracts.py",
+      "path": "backend/klinik/contracts.py",
       "bytes": 1756,
       "sha256": "50b34b516a9768508cd9be00ce0e778b75df12f60dcef87f3531fcbc1ba48195"
     },
     {
-      "path": "backend/medikristal/contribution_workflow.py",
-      "bytes": 2487,
-      "sha256": "56c8d7e4aa4e323bfde065068491d6a915bc219bf6bc6cfe5eb07ca310b07f8d"
+      "path": "backend/klinik/contribution_workflow.py",
+      "bytes": 2482,
+      "sha256": "e51262c9593fbde9c6d4e0126df954a1c92454190ebddaea2500e02a2abb9cd8"
     },
     {
-      "path": "backend/medikristal/corpus_bridges.py",
-      "bytes": 3064,
-      "sha256": "e14169a672be5f12a1e1e423c3fada44705bcef86891ff5fda3a6c45568bfd4d"
+      "path": "backend/klinik/corpus_bridges.py",
+      "bytes": 3059,
+      "sha256": "5803111809c7692ca6637dc1ef24b6e94a78e6748e3a21f6ad7002afe9a0be0c"
     },
     {
-      "path": "backend/medikristal/db.py",
+      "path": "backend/klinik/db.py",
       "bytes": 9825,
       "sha256": "862e6b6219aa2d8ee605fdd6c0bd455aba6292ec13e6cad8593d242ee0eda859"
     },
     {
-      "path": "backend/medikristal/episode_casefile.py",
-      "bytes": 2598,
-      "sha256": "3a8ebe0b43f03a31dc4a8b1d7a0e4879a0fe0135b330edd88f64b3f3b626a8f9"
+      "path": "backend/klinik/episode_casefile.py",
+      "bytes": 2593,
+      "sha256": "5b0a2d7a95395efe58d570a4522cadb545e9acb1250329fb253f1837f7f8250d"
     },
     {
-      "path": "backend/medikristal/episode_catalog.py",
+      "path": "backend/klinik/episode_catalog.py",
       "bytes": 1667,
       "sha256": "9540b334ac0ef1253d1f2a67e1fb35163d107d657ce85cdc7ac4c7cc7c886e70"
     },
     {
-      "path": "backend/medikristal/episode_constellation.py",
-      "bytes": 3654,
-      "sha256": "551b8a1adb23b1227a650720c4bda0f79ec813216118b9cb9b54a71869d88fdf"
+      "path": "backend/klinik/episode_constellation.py",
+      "bytes": 3649,
+      "sha256": "d40f8f74aadac3e93ab9213620643742b9b94891ddf9bca49089c008918acdfb"
     },
     {
-      "path": "backend/medikristal/episode_pathway.json",
-      "bytes": 5590,
-      "sha256": "745e0b99d4c8dfdbea574384f2a5ceab9dee05184d8f8715d597fa7a182ad0c0"
+      "path": "backend/klinik/episode_pathway.json",
+      "bytes": 5580,
+      "sha256": "6041a33e8dc4178753204a2645448cff6719b6f456f3c20baf9da82b75e4753f"
     },
     {
-      "path": "backend/medikristal/episode_routing.py",
-      "bytes": 4175,
-      "sha256": "8e79d4e295750272e3189eff5a932a1748de67f9f2a32822408d6db8cefa3798"
+      "path": "backend/klinik/episode_routing.py",
+      "bytes": 4165,
+      "sha256": "0497a7c6ee05571daa413b5ac8a679a57692e0b95a4da1d8a8f38d91153e5c87"
     },
     {
-      "path": "backend/medikristal/episode_rules.py",
-      "bytes": 11092,
-      "sha256": "e3a0dd5af89599c2b4a508cdbe15023b8a7d70da8491e12164fe315dd159896e"
+      "path": "backend/klinik/episode_rules.py",
+      "bytes": 11082,
+      "sha256": "63d6287759af9fa017903678dd71da9a1816f5016338d1672d1e3103ded22cd1"
     },
     {
-      "path": "backend/medikristal/episode_tasks.py",
-      "bytes": 1480,
-      "sha256": "6eeb47314674e076e4fc435a13b1ff4d0014301e4875f15f332e219287bcdacd"
+      "path": "backend/klinik/episode_tasks.py",
+      "bytes": 1475,
+      "sha256": "6c3cf8a883c05159c85ed8fdf86100701f4648dc831885e2a572beee2076a101"
     },
     {
-      "path": "backend/medikristal/episodes.py",
-      "bytes": 28804,
-      "sha256": "5f5a659567492cb5fe97f7c595440960f89096900a15a1521ab11678bfb46f2d"
+      "path": "backend/klinik/episodes.py",
+      "bytes": 28789,
+      "sha256": "fbd671214aa913abb39469ed06e450453b190628c904e1bcd449506be79c45fe"
     },
     {
-      "path": "backend/medikristal/errors.py",
-      "bytes": 1004,
-      "sha256": "1c48cbf916978dc02753dda52065aa5c5f796d0ace226a4121a0018deb9230d3"
+      "path": "backend/klinik/errors.py",
+      "bytes": 994,
+      "sha256": "8db765c555477bda39670f45085ffa76ac1201f229f8fe87291ca2516035cfaa"
     },
     {
-      "path": "backend/medikristal/importers.py",
-      "bytes": 7361,
-      "sha256": "4db818b5276d26dc22a2e53ac9381ecbe94c2cbd59b0c606bd72d6cdfcb9034d"
+      "path": "backend/klinik/importers.py",
+      "bytes": 7331,
+      "sha256": "e22a9c1b6d97db171c481b2f53e4682631e42a7b1bbab6c22ceb2f20ff5eff1a"
     },
     {
-      "path": "backend/medikristal/intake.py",
-      "bytes": 18503,
-      "sha256": "0ebb4366942b9a63960065a78d9a47f7b8f5f4fb5fbe247ffbaf3c745652d80f"
+      "path": "backend/klinik/intake.py",
+      "bytes": 18488,
+      "sha256": "edd0d43d64d47e84d52d05a375de4daa48efbdbcec9675775a12219d3154ad18"
     },
     {
-      "path": "backend/medikristal/knowledge.py",
-      "bytes": 9894,
-      "sha256": "b6cefff2d7aab67799dcd85c295ea8744313fa3b41e4a14e91387366126bb948"
+      "path": "backend/klinik/knowledge.py",
+      "bytes": 9874,
+      "sha256": "375a7ea08ce66757b5cc50a46bca5fdf56b51bcbe77caed70b9ec036f28b385c"
     },
     {
-      "path": "backend/medikristal/knowledge_store.py",
+      "path": "backend/klinik/knowledge_store.py",
       "bytes": 1833,
       "sha256": "098baaa0cfcdb7d8c77d478ec30350c3c73a6551bcdb11ad050ea65c10cb08c4"
     },
     {
-      "path": "backend/medikristal/kristal_reader.py",
-      "bytes": 6459,
-      "sha256": "ec115807c954e9f477eff06aeaa9f7f85833c338a53ce0a7b531bbdb9cc899cb"
+      "path": "backend/klinik/kristal_reader.py",
+      "bytes": 6434,
+      "sha256": "08c5dc90e13ca7b0446ef395673880db878e4757913c6393cba27151e2787976"
     },
     {
-      "path": "backend/medikristal/native_candidate.py",
-      "bytes": 7145,
-      "sha256": "4cc17d2b3916ad2e7d04a97b4d91530df5457c8a8fb64757e96beb18fbe894cd"
+      "path": "backend/klinik/native_candidate.py",
+      "bytes": 7090,
+      "sha256": "cd327e18396eaaa2f4689b4cc9a91ad241595d0e841225a335cedf71ded1f4de"
     },
     {
-      "path": "backend/medikristal/pathology_overlay.py",
+      "path": "backend/klinik/pathology_overlay.py",
       "bytes": 7790,
       "sha256": "c569283c2c7734f624ebf3ef5d14c55c9731a075f7631ff23d31912e1c7979ba"
     },
     {
-      "path": "backend/medikristal/pathology_reference.py",
+      "path": "backend/klinik/pathology_reference.py",
       "bytes": 1139,
       "sha256": "2dc9b1c78b538925dc1736da56adf0875b35fff0dae0cc0f3da550367ad2ccfa"
     },
     {
-      "path": "backend/medikristal/pathos_adapter.py",
+      "path": "backend/klinik/pathos_adapter.py",
       "bytes": 16215,
       "sha256": "362c863f7272ac57ef62df2bd973163c35bbc9590c990f2d70af9e0f5845b4f9"
     },
     {
-      "path": "backend/medikristal/pathos_catalog.py",
+      "path": "backend/klinik/pathos_catalog.py",
       "bytes": 4239,
       "sha256": "42b4df3e9867000e4d7f966c02e4d271fe4cbc5ffa4e28706b25d1ea2949bf6d"
     },
     {
-      "path": "backend/medikristal/pathos_families.py",
+      "path": "backend/klinik/pathos_families.py",
       "bytes": 6304,
       "sha256": "b6fc1b283ac797a22eec95a522c830205c046af49eaf5b7607942a35a0441427"
     },
     {
-      "path": "backend/medikristal/pathos_workshop.py",
-      "bytes": 13797,
-      "sha256": "ec40218b71152a0b4d38fd5ebb7936db59f3a0d1cabf6d8512a202d55ba93152"
+      "path": "backend/klinik/pathos_workshop.py",
+      "bytes": 13792,
+      "sha256": "81f65429b793afb6a07f78144b22d8f41a5ada45f345b8052be1ce7215dad578"
     },
     {
-      "path": "backend/medikristal/pathos_workshop_host.py",
+      "path": "backend/klinik/pathos_workshop_host.py",
       "bytes": 2143,
       "sha256": "68b8697f5f9590e414da23b6f1712a4f6f1093f064a486927133a5f2787a0f6f"
     },
     {
-      "path": "backend/medikristal/planning.py",
+      "path": "backend/klinik/planning.py",
       "bytes": 2100,
       "sha256": "98cc36591dcd004caf892649269033d35e2e6c95386da9998af5adaad9f51388"
     },
     {
-      "path": "backend/medikristal/provider_budget.py",
+      "path": "backend/klinik/provider_budget.py",
       "bytes": 4867,
       "sha256": "97ab57b1620355ebe6846519ad5714ad72ee70b46f585043bbb75eadc3145c7a"
     },
     {
-      "path": "backend/medikristal/reference_projection.py",
-      "bytes": 16782,
-      "sha256": "4a85a12cd0e849732d5fbbad9f986723f324d2f63f4518bf9f11fabba69af350"
+      "path": "backend/klinik/reference_projection.py",
+      "bytes": 16772,
+      "sha256": "0e75b7922d3d331c03371df3bcbe6ffb47e57ec8c220629cf35193446179b1d8"
     },
     {
-      "path": "backend/medikristal/reference_review.py",
-      "bytes": 4977,
-      "sha256": "ca8c6a3b5bbb7558ab98bf0361128a53d36ed41291c75857485ebb51b68e7075"
+      "path": "backend/klinik/reference_review.py",
+      "bytes": 4962,
+      "sha256": "e0478ba165db7bd5819744d9bd386b507549e596e918c00c885711c724d8ef10"
     },
     {
-      "path": "backend/medikristal/reported_symptoms.py",
+      "path": "backend/klinik/reported_symptoms.py",
       "bytes": 2304,
       "sha256": "1e2fa0637367c83d1e33b1a6913a8fbc30af0a305f1fcf0bc3a8c5edcba76693"
     },
     {
-      "path": "backend/medikristal/security.py",
-      "bytes": 2922,
-      "sha256": "576bcf55f6876fb500bf083b6e18fe87022820fed583e68cbd9ccf25a94d1ec1"
+      "path": "backend/klinik/security.py",
+      "bytes": 2917,
+      "sha256": "047a4d741c9da42d503e54403164b37b26282e219e4d153d1540d41769f4f867"
     },
     {
-      "path": "backend/medikristal/store.py",
-      "bytes": 15041,
-      "sha256": "9d6eb4a36d78e1fe9ffcf0763f5b31ab79963c0638497e616e91147efff28743"
+      "path": "backend/klinik/store.py",
+      "bytes": 15031,
+      "sha256": "2d94efd8158c131f13bc3c82cf0731cfa2fb1919904a8751ae9f3f3b0af143d5"
     },
     {
-      "path": "backend/medikristal/studio.py",
-      "bytes": 16296,
-      "sha256": "490436811530a14ee19e05ebbb44c9e884bec7860762c6c032533d42979a0107"
+      "path": "backend/klinik/studio.py",
+      "bytes": 16286,
+      "sha256": "2c70dd3938fd0d19cc127384edc4f1d5534c587ba245066b0ff61ef9ebd1d10d"
     },
     {
-      "path": "backend/medikristal/synthetic.py",
-      "bytes": 8500,
-      "sha256": "ae9f2e7796e9091e60a63931e1ccead66a6d7fea55d5312f5780c35e0ac9f314"
+      "path": "backend/klinik/synthetic.py",
+      "bytes": 8495,
+      "sha256": "ce3971a0b24f8baf02b561f7368201a77b7ac082a0e1dcf171a9dd917b43d373"
     },
     {
-      "path": "backend/medikristal/token_cli.py",
-      "bytes": 1157,
-      "sha256": "4704059f92b6c9de81dac7010d8e885f62c9df93ad102890a7c3efa35c65353f"
+      "path": "backend/klinik/token_cli.py",
+      "bytes": 1152,
+      "sha256": "5fbf5265b9af162545c9a64f2e26dc1ec72cb56aee2cc3286eb6cd108ff46d6a"
     },
     {
-      "path": "backend/medikristal/util.py",
+      "path": "backend/klinik/util.py",
       "bytes": 698,
       "sha256": "9fdbbd0464210244786b6cdf10463c007e50663981af04d5858d14679f7278ff"
     },
     {
-      "path": "backend/medikristal/worker.py",
-      "bytes": 5344,
-      "sha256": "a4a1eced104978f016486510d972ad2183b9f912e14f9a32fd4fe5b300436eb5"
+      "path": "backend/klinik/worker.py",
+      "bytes": 5334,
+      "sha256": "cf9a60d00f8c20f278b5406cee6c510f2daad6003106d4106ae5bd1ae82d19fe"
     },
     {
       "path": "backend/pyproject.toml",
-      "bytes": 670,
-      "sha256": "fb64d60b52f75c6de37099e4b46a1aa865c297fe12c20e1b0ed58fef5a35ae3a"
+      "bytes": 655,
+      "sha256": "5384af614b06f6ec28c1d7a5dff48689d157af3e948fa87b01e72ae3bd0c8ac6"
     },
     {
       "path": "backend/requirements.lock",
@@ -1730,18 +1720,18 @@
     },
     {
       "path": "contracts/domain.schema.json",
-      "bytes": 108097,
-      "sha256": "26e05bac6fce5db6a9413919a25eb56d2c45b51427c0b113d1814da8aa3673d6"
+      "bytes": 108087,
+      "sha256": "ef6dbe0c9d3f08bddd3dae1cd9ba4dc3705e6cc8f6772010776c500a13c625ce"
     },
     {
       "path": "contracts/episode-de-soins-v2.schema.json",
-      "bytes": 4220,
-      "sha256": "a5b0293ad4a84adeb42e4b9272e3d9c92ba25bb36fb0095d028eab0944110b24"
+      "bytes": 4205,
+      "sha256": "a0ce2986bed212bcdebb29362d520d203cb44f7a869e916b9540a8991d372cfc"
     },
     {
       "path": "contracts/episode-de-soins.schema.json",
-      "bytes": 3500,
-      "sha256": "fee3ff19d4243692c299824f5436ff08d3a5b25a798c582ab908d46429fbf2a7"
+      "bytes": 3490,
+      "sha256": "64b3184ddc1cd86cbcd5185e9b1f0575c9fa0f801c984049356c641a61efa074"
     },
     {
       "path": "contracts/openapi.json",
@@ -1750,28 +1740,28 @@
     },
     {
       "path": "contracts/traceability.json",
-      "bytes": 20107,
-      "sha256": "b1fac8403edca878993d19b0897e1a3df74454f6fe14bfc05446c56c9b896431"
+      "bytes": 20102,
+      "sha256": "655096423df5e6b8efb613a9b58bd3915a02e649c38bc80644d528c9a348c422"
     },
     {
       "path": "deploy/.env.example",
-      "bytes": 288,
-      "sha256": "b7df79105900d50a1dd3026de71b3f8e2911b568177aed393eba12e1ba66a9ae"
+      "bytes": 278,
+      "sha256": "3de15369b93fb1792d5b3495e99d1caca208ad931aab96d5e3bee2b9cf634f74"
     },
     {
       "path": "deploy/docker-compose.yml",
-      "bytes": 2067,
-      "sha256": "0a8f8429a6c4986039ec8bc7f93184d6b8816012693ee45409cc463207e038b1"
+      "bytes": 1887,
+      "sha256": "c6dea020c492b6340330cabe5aa3043e1def4157efc58fa6d53a030217ad9c71"
     },
     {
       "path": "docs/01-vision.md",
-      "bytes": 6465,
-      "sha256": "a00bb6675777c1b612d7c1158fceaf1b35188dc7b429e52bd1dcad89ccfa8fc1"
+      "bytes": 6445,
+      "sha256": "d7f7312a2bb2452fa82a854f9b0d5f2e8e64cf1921b6ecd7e077a695db361e09"
     },
     {
       "path": "docs/02-architecture.md",
-      "bytes": 4562,
-      "sha256": "a88e0a7bee55c40a83c98f43a602fd1e2c88c5723d6da35e1d1dbf862a3b595b"
+      "bytes": 4552,
+      "sha256": "95c5f0dc132dfb77790aeb3909c0a8ff1dc4e55f8928097c5b3bc8e3185b3ee3"
     },
     {
       "path": "docs/03-data.md",
@@ -1785,13 +1775,13 @@
     },
     {
       "path": "docs/05-sources.md",
-      "bytes": 4948,
-      "sha256": "eaaa1eecadd77aa7c338b14e43f5cdc1cbd197a35a60b92f85a8d426e6551a79"
+      "bytes": 4943,
+      "sha256": "016af9a04c33bf71d014f446725d14a0927a023f7d5069cab620e861a3b387d8"
     },
     {
       "path": "docs/06-knowledge.md",
-      "bytes": 4830,
-      "sha256": "aa6ebe7f0912ce023f99907a204899f092050b5bd914160b032be6d14545c47a"
+      "bytes": 4815,
+      "sha256": "ecb50f503aca14d198259049937d99b5d8dc0d2d7a99003b1ed6e34d42d33c69"
     },
     {
       "path": "docs/07-inference.md",
@@ -1805,8 +1795,8 @@
     },
     {
       "path": "docs/09-resources.md",
-      "bytes": 5452,
-      "sha256": "2a50afd6c32239889a318f3c5d5bc0a6604ba57fdd343fd889c612867eef0895"
+      "bytes": 5447,
+      "sha256": "5a4873f39db5a2068caaf2b60fe67bb943186da0e0a45683cf5428d5292eafc2"
     },
     {
       "path": "docs/10-treatment.md",
@@ -1815,8 +1805,8 @@
     },
     {
       "path": "docs/11-contributions.md",
-      "bytes": 3690,
-      "sha256": "749c212331ca5a826c6315fce34f2d6cd4560b204ba1b045ba42c89effaa22c2"
+      "bytes": 3685,
+      "sha256": "1ef105b259c0c02b249a3b0cebe4d66514c54e24e2ba536c0dc0a3f16ad85560"
     },
     {
       "path": "docs/12-modes.md",
@@ -1825,13 +1815,13 @@
     },
     {
       "path": "docs/13-api.md",
-      "bytes": 7622,
-      "sha256": "a3024c168525823869da713fd5aaed2ee930b6f47437cfc72b89e1889fc821fd"
+      "bytes": 7612,
+      "sha256": "b7cf681b80b0eaa4b1362625cc155d52dc86371560978f537ce9ed6b71c2ea65"
     },
     {
       "path": "docs/14-integrations.md",
-      "bytes": 6946,
-      "sha256": "6d0d5cc2a1954c3ac6ab3a70da7965f0b6418cccc0d17da5f73e9d7abbd050c5"
+      "bytes": 6921,
+      "sha256": "986ad4f15ef97f05d66aa1cc7e4a558af8cb1d059aec9784d59781bb0817f54b"
     },
     {
       "path": "docs/15-interfaces.md",
@@ -1860,8 +1850,8 @@
     },
     {
       "path": "docs/20-decisions.md",
-      "bytes": 6468,
-      "sha256": "06a470024eee9611e2d2d5daa544165bca47401443fd20453831339302968337"
+      "bytes": 6349,
+      "sha256": "75766287b0a9c7714cc77f47daa05dbea7595e0c8414a5f00f8781f35e28fc66"
     },
     {
       "path": "docs/21-diagnostics.md",
@@ -1875,8 +1865,8 @@
     },
     {
       "path": "docs/23-sources.md",
-      "bytes": 5545,
-      "sha256": "a226fb30ee1f7116799fb3ffb4ba5e52567ff64d1c56f065eb8f046186084b5b"
+      "bytes": 5530,
+      "sha256": "d91a096b710a524e03b3fd6e8feb71d4fd36c3d3e63768d8d3645c95e1d41b3a"
     },
     {
       "path": "docs/24-errors.md",
@@ -1885,8 +1875,8 @@
     },
     {
       "path": "docs/25-implementation-details.md",
-      "bytes": 8904,
-      "sha256": "4185e8b6ae4c324f62354ca366bf4021b936f76a7b14333327c636f749ab5c10"
+      "bytes": 8899,
+      "sha256": "45e609742bb063c1d50077bf82c37c1d6476199daa9c3e4c29c16589e53a9933"
     },
     {
       "path": "docs/26-coverage.md",
@@ -1895,8 +1885,8 @@
     },
     {
       "path": "docs/27-connectors.md",
-      "bytes": 9145,
-      "sha256": "97fc8f73907ea5f70d59141e3aa35096849e17493e0167c7e19628bfad270de1"
+      "bytes": 9131,
+      "sha256": "c4faa24384fb4f15391b8a5548d59b61af844ca897d8339893cfb55c282fc2d4"
     },
     {
       "path": "docs/28-optimization.md",
@@ -1935,63 +1925,63 @@
     },
     {
       "path": "docs/CONSOLIDATION.md",
-      "bytes": 7624,
-      "sha256": "599025a930276c78f6726ec709a4ab4eb8e9159da494523c2820e3f5435bdfea"
+      "bytes": 1108,
+      "sha256": "ae92758df67685f2aa2648335ce9ee8d64c698b3f85e9dfdb28c039ebc53f24c"
     },
     {
       "path": "docs/CONSTELLATION_PARCOURS.md",
-      "bytes": 3136,
-      "sha256": "306e7a6686313d8345019ccc4b35a1c080dbf0a8fe8a7642540a78f58907cd5e"
+      "bytes": 3126,
+      "sha256": "8a41139544ef12291b5d3357720e2e7df3b5e4dbe2ad2e3fd64b7e15a616007a"
     },
     {
       "path": "docs/DEMARRAGE_IA.md",
-      "bytes": 4385,
-      "sha256": "ce7c13fd2ebd8a3bd3b6d067f837f04699593a88fff1d7504c6c717aef2e455d"
+      "bytes": 4365,
+      "sha256": "385bb3ab6c5b5912f694af1e04e1fcc691ebf260611e512c02180b67da8a1d4e"
     },
     {
       "path": "docs/ENTREE_GENERALE.md",
-      "bytes": 1954,
-      "sha256": "c5eae52a116a7532638edd415fb6a2e86f251abd513871744e583845ca216549"
+      "bytes": 1949,
+      "sha256": "337edd3d7c050185d24dee6703d4df30b2d7febec3aba162c1f5a6a8f16aa066"
     },
     {
       "path": "docs/EPISODE_DE_SOINS.md",
-      "bytes": 2842,
-      "sha256": "6bcad202bdb6139c1fed9dd7407aa84d8dda67122248f94102591fad6f953fe8"
+      "bytes": 2827,
+      "sha256": "b24f286b2d5fe40e8a376c6384d5aa29c179ff4f72283af39e795de81e0d4736"
     },
     {
       "path": "docs/ETAT_2026-11-27.md",
-      "bytes": 3689,
-      "sha256": "306f4d177b350a0147b393609b38dbc03e245affbe76256e6ea599d4e3ed6410"
+      "bytes": 3665,
+      "sha256": "8923addc38ef72f426445660b45c988d8c47347fe57a29f5602300bbb0ed6bf1"
     },
     {
       "path": "docs/ETAT_QUALIFICATION.md",
-      "bytes": 9349,
-      "sha256": "60bcbb485461dc4cf1e2c7218e8f56e6321dd276cbae941d0e2f031068bd92a7"
+      "bytes": 9441,
+      "sha256": "b93dfb5b2f7c53bdc297b0cf5da2274440ae4bac3bf3815082a0b57608aaae08"
     },
     {
       "path": "docs/FACET_UI_2_9.md",
-      "bytes": 2555,
-      "sha256": "00bafe44e655f62d611d3097f1afd6982b46b1ee3f836ac884034e28bfb4e43a"
+      "bytes": 2683,
+      "sha256": "b542e42807851c721bf476057279cfe995fc43c734ff70614e26ad959f780299"
     },
     {
       "path": "docs/FINAL_SYSTEM_ENGINEERING_BOUNDARY.md",
-      "bytes": 5384,
-      "sha256": "4395f8122a3587da9cc8c9db851c519e07d1a20dc5404c254a5308a8c5736c85"
+      "bytes": 5314,
+      "sha256": "8223ab9ba901976c12e9bba57228b903a5bfbe0ab80b88d063aee8a957d83d4d"
     },
     {
       "path": "docs/IMPORTER_REFERENTIELS_PUBLICS.md",
-      "bytes": 2124,
-      "sha256": "1cb52a130f47f57928f1064af0d5e90606239b71588203bea3bd94c664eb46b7"
+      "bytes": 2111,
+      "sha256": "80b08cb22426132073d0f328b10a1d4d8ce88c348188018ccc8cd678339e551c"
     },
     {
       "path": "docs/Integration-Verification-2026-10-27.md",
-      "bytes": 1697,
-      "sha256": "780dfb983809fbca7865c91d9c73cdc69ae8c20afe52aa8be7496fb678689b5e"
+      "bytes": 1652,
+      "sha256": "cdfb9754b351f57c71295c516959372d13392491d011afa071870227bfa18744"
     },
     {
       "path": "docs/KLINIK.md",
-      "bytes": 5605,
-      "sha256": "2b3055ab3d0c95bbaae468b676be285108fde28dcdf9ac000f2edd1d8cbd8e19"
+      "bytes": 5475,
+      "sha256": "29745ed9082ccde0fbc59ab9772aba848f39365ffaaa2fa063c064d7f77f595b"
     },
     {
       "path": "docs/KLINIK_OPTIMISATION.md",
@@ -2000,28 +1990,28 @@
     },
     {
       "path": "docs/LIVRAISON_2.0.md",
-      "bytes": 5880,
-      "sha256": "a65c281baf16a9f11b44b98f74a1b333799444b11305271907e9f45f9410b3bb"
+      "bytes": 5848,
+      "sha256": "3a5adc2b7e2a68700f198cfd152a0db191c45597441fd25c27b12630bcb092e9"
     },
     {
       "path": "docs/LIVRAISON_UNIFIEE.md",
-      "bytes": 5886,
-      "sha256": "847b6466259ff83ebb34508f7f9b80004ddef21dec361fd5cf615c0d3ce5eee3"
+      "bytes": 5863,
+      "sha256": "b9770715dd2a5a16a0d109d2f7363cb737c850ce01858411497560bc247a95aa"
     },
     {
       "path": "docs/LOCALIZATION.md",
-      "bytes": 2079,
-      "sha256": "05b0338a0418dd640defdf834d73c8f1f40ca0c45c5e3ea02f8088442d4e6157"
+      "bytes": 2074,
+      "sha256": "6343ff0eb87d2e77b4a575d901751ae4b67d16759c883af7cf6ef8f53144bc81"
     },
     {
       "path": "docs/PARCOURS_EPISODE_2.1.md",
-      "bytes": 1876,
-      "sha256": "ee9d4546098bac5e857027d0bb2756b5bebfa03419274a487d00a8fd2b303c1a"
+      "bytes": 1871,
+      "sha256": "b05694e7aee0159d93e24720149da2293609d7e7198ffcc759aaae2e7cf57e69"
     },
     {
       "path": "docs/PATHOS_INTEGRATION.md",
-      "bytes": 9899,
-      "sha256": "9d759b474f62ee190ffcfc0c5c9dbb824cb2beb2ecdcd196c75926539ba69c99"
+      "bytes": 9792,
+      "sha256": "e3b5c5e0bd20b833b8c083020d253141a082532beb72fcd9cb4c0306a7632d69"
     },
     {
       "path": "docs/PATHOS_KONSTELLATION.md",
@@ -2035,13 +2025,13 @@
     },
     {
       "path": "docs/PATHOS_WORKSHOP.md",
-      "bytes": 9679,
-      "sha256": "59adb70a05b37dae47094dea756c1bde68cfb47be2f58823a3ebde6f09afefa4"
+      "bytes": 9674,
+      "sha256": "af45f682afceff8ec0920cb4546e3ef65e79a170352325d01470291de204a669"
     },
     {
       "path": "docs/PATTERNS_ARCHITECTURE.md",
-      "bytes": 4413,
-      "sha256": "894ab79aae7110ec41d70cfe83e42693cbc6d65086061cebf1038b0246424b5c"
+      "bytes": 4408,
+      "sha256": "5220651457781fb984ef93a1e3058e0b3ea43130263746851366ab1a8d586d94"
     },
     {
       "path": "docs/PROFIL_QUALIFICATION.md",
@@ -2050,43 +2040,38 @@
     },
     {
       "path": "docs/QUALIFICATION_2_9_1.md",
-      "bytes": 3414,
-      "sha256": "bad496fbdf28bc28e1f065359f69edd2c24f8cfd83ecafc5d27f5b4286fa777d"
+      "bytes": 3409,
+      "sha256": "3689733213c6aeb5c396dc895527e760572a3bf94ac830073b319d53e4398050"
     },
     {
       "path": "docs/README.md",
-      "bytes": 5547,
-      "sha256": "25d14bbabecfe2a9283e10d9c4109c55ae1c82d75d055b7548574be6be8afda3"
+      "bytes": 5542,
+      "sha256": "379428515042604864a61660e674d04ecd1043b35d7e3aa88bb17e784cd498e5"
     },
     {
       "path": "docs/SYSTEME_FINAL.md",
-      "bytes": 16896,
-      "sha256": "9c5bbccb339ed33090e21c8e5fc0fe3dcb53c24e5b27c77cbc0968a687704976"
+      "bytes": 16861,
+      "sha256": "f2e2b3bd8ed7290e3345685d688dce8081f375344ac4dd45207aea0716be99d6"
     },
     {
       "path": "docs/TELECHARGER_SOURCES_MEDICALES.md",
-      "bytes": 4250,
-      "sha256": "1f8917f68c28f34bc83830f8e02263161e932f9434dc84e99b95c4242fbd0cfe"
+      "bytes": 4407,
+      "sha256": "0ad163ae0405a8c4852d900cfd2391d07e9afc39135bcd0e492455fc7c344445"
     },
     {
       "path": "docs/ai/AI_CONTEXT.md",
-      "bytes": 3338,
-      "sha256": "dff784c59134d03b9ca99c81dfa256499b52d59b83432665d05cec1ebfb54fcc"
+      "bytes": 3313,
+      "sha256": "43225dc71845228e3c271836374dfdbf03b3b0585611cde9bb41a22d6bd6f3ec"
     },
     {
       "path": "docs/ai/INDEX.md",
-      "bytes": 3327,
-      "sha256": "f1d67ab19f66ec866c867150496de7009b80dc889ca51c1748f91b1837506be9"
+      "bytes": 3302,
+      "sha256": "e9dd015a4a8250c791bc73bc2f6f3891505fbc286e8abfa6a491b3959e2e1937"
     },
     {
       "path": "docs/consolidation-engineering-observation.json",
       "bytes": 1234,
       "sha256": "545bccf1191ddd94bc01f2dd899247c1bd687edc8d0cd6985e87262470eb4d0c"
-    },
-    {
-      "path": "docs/consolidation-lineage.json",
-      "bytes": 176022,
-      "sha256": "a0f0767f781b95a60faa3ab76ba5f6dfc34e9091f667a5315134b20f121a466f"
     },
     {
       "path": "examples/README.md",
@@ -2100,8 +2085,8 @@
     },
     {
       "path": "examples/capability.json",
-      "bytes": 534,
-      "sha256": "08b954af06b2675561a084eb379345d5fb10bfdafdb5bf3bfa7949b3676e1c67"
+      "bytes": 529,
+      "sha256": "2138a0d915b0d03a4f1d8d856edfffd2c9f36b8a25eecd8c59220e6781848d4d"
     },
     {
       "path": "examples/case.json",
@@ -2120,8 +2105,8 @@
     },
     {
       "path": "examples/evaluation.json",
-      "bytes": 2006,
-      "sha256": "cb6749e25d22f01cfa1d5ab02524bf9b19501c5198858af529e5a042285ba9fd"
+      "bytes": 2001,
+      "sha256": "0f97d96225a69a15a2a9c900f0fe423c73db2f0327d0ac9c5b6014760f7bbad9"
     },
     {
       "path": "examples/followup.json",
@@ -2135,8 +2120,8 @@
     },
     {
       "path": "examples/observation.json",
-      "bytes": 778,
-      "sha256": "0f4cfab8958dc518960dbf59cd4a0e4a1d4654036d1d004fd5fad55db46eb574"
+      "bytes": 773,
+      "sha256": "87325dd5db1a967db4642da4b725d9fddc6b97c25027551ac822ebc3784a07ca"
     },
     {
       "path": "examples/pathology-synthetic.json",
@@ -2145,8 +2130,8 @@
     },
     {
       "path": "examples/procedure.json",
-      "bytes": 587,
-      "sha256": "343af056a7fa9752e313964fdfd35eeded1fa840d02781c8e6bbe35728db12bd"
+      "bytes": 582,
+      "sha256": "e0685a0e748a74c326b8814e4f14d64d3bca7654146df4f9ea36194462d13201"
     },
     {
       "path": "examples/provider-policy.json",
@@ -2155,8 +2140,8 @@
     },
     {
       "path": "examples/result-batch.json",
-      "bytes": 909,
-      "sha256": "faf3211b9eb58e9501c368bd3fface2099d51eb369c6e03a1c9cbc994dcc88c8"
+      "bytes": 904,
+      "sha256": "b77a892227e5afb5abf7bed1cf4031d622af1c9205fe6af59eb9a2a69daa95cf"
     },
     {
       "path": "examples/workflow.json",
@@ -2165,13 +2150,13 @@
     },
     {
       "path": "frontend/app.js",
-      "bytes": 17813,
-      "sha256": "33c2abde259650d2ab109987626971942205e3b6237013e23c0860a747f72a1c"
+      "bytes": 17808,
+      "sha256": "05cd13697662374d9f1e69c8eff5db9bba23f6a0fdd173180eb712021fd8821f"
     },
     {
       "path": "frontend/assets/facet-host.css",
-      "bytes": 6100,
-      "sha256": "2c548ce23ba9232a0910ca982fb407b83ced986c386d9a19db0cf3751acb4725"
+      "bytes": 6090,
+      "sha256": "54aa7be4b16aa52288935353ab2ee5a1e0b6e762f4096b87b93469917fca7f13"
     },
     {
       "path": "frontend/assets/facet-shared.css",
@@ -2180,8 +2165,8 @@
     },
     {
       "path": "frontend/assets/facet-theme.js",
-      "bytes": 1156,
-      "sha256": "757c1fcfc108cecbda98d26255d513f7909c28e4cff81afac8bc84872ba024fa"
+      "bytes": 1151,
+      "sha256": "bdceed983e16b0c87615538e0ec7d502f4bac32514de488ae654596aaa044c5f"
     },
     {
       "path": "frontend/assets/facet-tokens.css",
@@ -2205,8 +2190,8 @@
     },
     {
       "path": "frontend/episodes.js",
-      "bytes": 25808,
-      "sha256": "2d1a50acd5ef4cc4e06fb5caa66193281f7373a3f977a71c43070d22d1d90993"
+      "bytes": 25798,
+      "sha256": "a494fb01c62f121e4d29e6ea19c6c35ce2794ea5f1c50bea34f121c59994ef75"
     },
     {
       "path": "frontend/index.html",
@@ -2230,8 +2215,8 @@
     },
     {
       "path": "frontend/intake.js",
-      "bytes": 18077,
-      "sha256": "9f3463b59fe1931b66e8f05c283dace7a9492056690f4128c5ae320f25999067"
+      "bytes": 18072,
+      "sha256": "a348506e10204dd9dc403a84ea91720ce17dcb165d8e6014fbc5f6478af98432"
     },
     {
       "path": "frontend/konstellation-layout.mjs",
@@ -2825,8 +2810,8 @@
     },
     {
       "path": "frontend/reported-symptoms.json",
-      "bytes": 3465,
-      "sha256": "75df52ef0a37ee777d1cb32f26448963ddc5e7d5063dac35996f048c22674c27"
+      "bytes": 3460,
+      "sha256": "ae9dc4faee9f4e29c6a1415d031aeef3b9c419b2094a89fababe47dcebde8ee7"
     },
     {
       "path": "frontend/studio.css",
@@ -2840,8 +2825,8 @@
     },
     {
       "path": "frontend/studio.js",
-      "bytes": 32286,
-      "sha256": "e8a6930a776475306ed0e5e3d907f83db6c70554c5a8c2efecfea3501792e3d5"
+      "bytes": 32271,
+      "sha256": "207403553fc7c1e1e0a9e8d3e2fc8e2d39a647c78bda022203e1e62c94e932e8"
     },
     {
       "path": "frontend/styles.css",
@@ -2859,574 +2844,49 @@
       "sha256": "c88bf20634165e86e7fbd4cdbaa25746be53db57563002e893c5ca3b6c9b3bfe"
     },
     {
-      "path": "preuves-2.5/browser-blocked.txt",
-      "bytes": 5604,
-      "sha256": "11ed1fcc20cafa30f8c1101c440d890b3120580643ffbb2219991761d187c178"
-    },
-    {
-      "path": "preuves-2.5/coverage.json",
-      "bytes": 225175,
-      "sha256": "44563e1bdaa0d8368234b3076ce1fcf3d3fdc8963ac167319ae0c3fb67ba3319"
-    },
-    {
-      "path": "preuves-2.5/http-smoke.json",
-      "bytes": 712,
-      "sha256": "26eb6a8aacbbd4b1b22bbc5e84765d8f2f789479a56fb4092cd829b81b6236b4"
-    },
-    {
-      "path": "preuves-2.5/levelupdiag-adapte.txt",
-      "bytes": 657,
-      "sha256": "fa3169441c33ac83f8ff27fd96381d37f5a93f716e7b4a1abee0aee5c85213ad"
-    },
-    {
-      "path": "preuves-2.5/levelupdiag-adapte/levels/MK10/result.json",
-      "bytes": 2781,
-      "sha256": "7075df1f6d0957d98f8edc7c25fe047efced6795d7d044eec21d19e9fa7a877e"
-    },
-    {
-      "path": "preuves-2.5/levelupdiag-adapte/levels/MK20/result.json",
-      "bytes": 2916,
-      "sha256": "6ddf45cfffb76d9688063b2b4ab33238ab59dd692e9c2936848094f228ec75cc"
-    },
-    {
-      "path": "preuves-2.5/levelupdiag-adapte/levels/MK30/result.json",
-      "bytes": 5547,
-      "sha256": "bbf0c8ea59508de723086e717e8f596f284247f80d4734f9b78002a1b9e7dec9"
-    },
-    {
-      "path": "preuves-2.5/levelupdiag-adapte/levels/MK35/result.json",
-      "bytes": 1322,
-      "sha256": "990440d5f95b4e2ca29e037c20af8e40461887956e26fc8165a2186762e32907"
-    },
-    {
-      "path": "preuves-2.5/levelupdiag-adapte/levels/MK40/result.json",
-      "bytes": 4096,
-      "sha256": "4cadfeff7d852c6b53ea0e41fdbdb437e5ab4f62626b34340ee9219dec6f0c5c"
-    },
-    {
-      "path": "preuves-2.5/levelupdiag-adapte/levels/N00/result.json",
-      "bytes": 1174,
-      "sha256": "e2993ba8dab82b0955e1b5566d6d46e7ef859055c2be57d75c913f90344775c1"
-    },
-    {
-      "path": "preuves-2.5/levelupdiag-adapte/levels/N01/result.json",
-      "bytes": 1942,
-      "sha256": "0960d6b7115e34482c7825883e90095923c53463165b5674b8c5a08f6d3fe870"
-    },
-    {
-      "path": "preuves-2.5/levelupdiag-adapte/levels/N02/result.json",
-      "bytes": 2412,
-      "sha256": "d50a33850fe02bc3624fa8efca6060335ffe37c115857d1689103e3fa08d18ee"
-    },
-    {
-      "path": "preuves-2.5/levelupdiag-adapte/levels/N03/result.json",
-      "bytes": 1193,
-      "sha256": "a33002a04d1119af2ca4d2e0bd391f635166833f5e5aea39e2f7893e82b34752"
-    },
-    {
-      "path": "preuves-2.5/levelupdiag-adapte/levels/N04/result.json",
-      "bytes": 1785,
-      "sha256": "029a300ec91a00955504374a134a809fe299859e6f9f6b96d42e94e7bc6ce6ec"
-    },
-    {
-      "path": "preuves-2.5/levelupdiag-adapte/levels/N05/result.json",
-      "bytes": 2974,
-      "sha256": "b24adbf493251cfe376abea0f83bde64d55bca875611c00fc9e3cad8b69592ca"
-    },
-    {
-      "path": "preuves-2.5/levelupdiag-adapte/levels/N06/result.json",
-      "bytes": 1067,
-      "sha256": "3b62ea1b644ca03b574c8612f783628e42b26d71759ebedd1daced4e2c865448"
-    },
-    {
-      "path": "preuves-2.5/levelupdiag-adapte/summary.json",
-      "bytes": 2573,
-      "sha256": "19e97f5e2f7a8b6b0958282a4b3ff6b597462ab0f46e6a01b47c5318c98b21d8"
-    },
-    {
-      "path": "preuves-2.5/levelupdiag-original.txt",
-      "bytes": 657,
-      "sha256": "8b1988cf336e6709702b5b9f1711c0e089b005b0ab152b7a45939fa087e1f489"
-    },
-    {
-      "path": "preuves-2.5/levelupdiag-original/levels/MK10/result.json",
-      "bytes": 2779,
-      "sha256": "34d14bb7d51857be678adfd35a5aff043a08de66f62eee5eb6fb5af7c39fe368"
-    },
-    {
-      "path": "preuves-2.5/levelupdiag-original/levels/MK20/result.json",
-      "bytes": 2917,
-      "sha256": "0525c49c2b576f0fe747f786c9a610ce06dfcb59f99a837cb3d6aa3a4f27c65d"
-    },
-    {
-      "path": "preuves-2.5/levelupdiag-original/levels/MK30/result.json",
-      "bytes": 5548,
-      "sha256": "8e5e3e855977cadb75bfdb6f642690c92077c85045b93a8fcd38089fc94fe26d"
-    },
-    {
-      "path": "preuves-2.5/levelupdiag-original/levels/MK35/result.json",
-      "bytes": 2152,
-      "sha256": "aaeed0e54d4d76dbbee5aa19f4dd05797b41c0898deabeddef2e6355b2e35a6d"
-    },
-    {
-      "path": "preuves-2.5/levelupdiag-original/levels/MK40/result.json",
-      "bytes": 4096,
-      "sha256": "05e1dc1bf59df9108ba30a99343c4a704af445a0aa7527871fa281474b069371"
-    },
-    {
-      "path": "preuves-2.5/levelupdiag-original/levels/N00/result.json",
-      "bytes": 1174,
-      "sha256": "7d4ed667661e486e4f307edbce1c6a01e6f5b396a7e5d634e4503a465d3f361c"
-    },
-    {
-      "path": "preuves-2.5/levelupdiag-original/levels/N01/result.json",
-      "bytes": 1938,
-      "sha256": "da5a0abc199f4c6f952054f58c44a77788d332857ae28b9c0a97365b5cc32efb"
-    },
-    {
-      "path": "preuves-2.5/levelupdiag-original/levels/N02/result.json",
-      "bytes": 2412,
-      "sha256": "e1a0530302177d6f8cf3ea0b7114f1fd112dbf87e507c83802d0ace9894b9bae"
-    },
-    {
-      "path": "preuves-2.5/levelupdiag-original/levels/N03/result.json",
-      "bytes": 1193,
-      "sha256": "0e581f405d00a37ac01cae8818bd8710b2d997668076d468231733d0acdbe075"
-    },
-    {
-      "path": "preuves-2.5/levelupdiag-original/levels/N04/result.json",
-      "bytes": 1785,
-      "sha256": "4e240caa44a03a66431bb14acf4166d07e16ddc9ce9ed51eb7e83119e7492a05"
-    },
-    {
-      "path": "preuves-2.5/levelupdiag-original/levels/N05/result.json",
-      "bytes": 2974,
-      "sha256": "722e743099d5bc9741d77c218b60a3bf810526c7ec26505eb671e11747375bf6"
-    },
-    {
-      "path": "preuves-2.5/levelupdiag-original/levels/N06/result.json",
-      "bytes": 1067,
-      "sha256": "694f968e2e7ad29a495d93a35def2cceacd3754a15003ce3a7548657c0d7cb83"
-    },
-    {
-      "path": "preuves-2.5/levelupdiag-original/summary.json",
-      "bytes": 2572,
-      "sha256": "288ebbbd522934e4e6195c5083c367b6fe572749d2740587530cec23f6c7f709"
-    },
-    {
-      "path": "preuves-2.5/levelupdiag-profile-25.patch",
-      "bytes": 1971,
-      "sha256": "e0cf8ceebaa8600110fe8a4f2beb75255faa9942ebbb8cd05142561536e19fa3"
-    },
-    {
-      "path": "preuves-2.5/migrations-sqlite.txt",
-      "bytes": 1548,
-      "sha256": "1b356f45b52ccadcb97394e740b331842914f98e8cc1099a81e9da9d644ab1ee"
-    },
-    {
-      "path": "preuves-2.5/plan-directeur-initial.md",
-      "bytes": 54855,
-      "sha256": "e0c174a1a3f591ebbbe2af4723ba4a0f0591c9ca183577c30803dd9f259a2d8a"
-    },
-    {
-      "path": "preuves-2.5/pytest-deuxieme-campagne.txt",
-      "bytes": 4427,
-      "sha256": "b9fe7c8e6c7281843bd9820109d1269ae1826b451da6a6062cc695ee13f1b1a9"
-    },
-    {
-      "path": "preuves-2.5/pytest-premiere-campagne.txt",
-      "bytes": 921,
-      "sha256": "de0a760e96918718e41f26e877225f4ffe10af1e65727bb4752bb8d0a69f1b76"
-    },
-    {
-      "path": "preuves-2.5/pytest.txt",
-      "bytes": 3118,
-      "sha256": "e7011c4b65e6be76b0307ca421a4eee4710a5ebab9fd4671892b43bd288b6dff"
-    },
-    {
-      "path": "preuves-2.5/reference-probe.json",
-      "bytes": 683,
-      "sha256": "5bfb85017432352a422236426d0ad9e6a6b1845a3dc0e492a49b0018f00a6595"
-    },
-    {
-      "path": "preuves-2.5/sbom-pins.txt",
-      "bytes": 45,
-      "sha256": "769a74f325876e036f891483deb2b32631e7b5bfba1072f639ba081c6d5bf5e0"
-    },
-    {
-      "path": "preuves-2.5/validation-contrats.txt",
-      "bytes": 549,
-      "sha256": "2fa27d2237ea12b6cf11f0587a6a1c89c9ee2e6bf55cbb1d401cf3e81a48ad34"
-    },
-    {
-      "path": "preuves-2.5/wheel-build.txt",
-      "bytes": 691,
-      "sha256": "3122573d78ce3e6f3ee2dd2a46e50966d94e2d227ccdd129ed293a152b06cb3d"
-    },
-    {
-      "path": "preuves-2.5/wheel-smoke.txt",
-      "bytes": 335,
-      "sha256": "fc58affbf27ae849ff6b690731d230f06bdf7212c79c49b160bb455ba6d3effc"
-    },
-    {
-      "path": "preuves-2.6/README.md",
-      "bytes": 1046,
-      "sha256": "e4b65d178b94be373feab18aac0399ade0959f1db64b178cfc1a5a3504e56e94"
-    },
-    {
-      "path": "preuves-2.6/http-smoke.json",
-      "bytes": 1439,
-      "sha256": "181f86a7bf4dd565d2814f1d827edbf66f07c5eed1da6a8d9e4476537a7cab05"
-    },
-    {
-      "path": "preuves-2.6/interop-snapshots.sha256",
-      "bytes": 329,
-      "sha256": "03e3236cbdd45a8c52057c179c92496dbae9a7d7bcb1e3f94c794c57c61fbc58"
-    },
-    {
-      "path": "preuves-2.6/kristal-v11-check.json",
-      "bytes": 603,
-      "sha256": "50d97521371a145abb1086d82c6157ebf8105b071ddffa25567ea23d1b7f6ed6"
-    },
-    {
-      "path": "preuves-2.6/kristal-v11-view.json",
-      "bytes": 2277,
-      "sha256": "db80674a288d387a38ada65b2883a84b4e4377e13795839ac167a7239feb1891"
-    },
-    {
-      "path": "preuves-2.6/projection-occurrences.json",
-      "bytes": 769,
-      "sha256": "a164e8e1a100d808d6d794304d7ca2d532ce9b9012bb003c3ef0b08c31249f89"
-    },
-    {
-      "path": "preuves-2.6/pytest.txt",
-      "bytes": 889,
-      "sha256": "24e4195f295f193cb0125c59ee7a283eb37ef8ac55fb2f63f5421ea4ca4db2fe"
-    },
-    {
-      "path": "preuves-2.6/validation-contrats.txt",
-      "bytes": 549,
-      "sha256": "937aaa869860a20070e4355991e1f26117d63d70efd959080cb167374c5781df"
-    },
-    {
-      "path": "preuves-2.7/README.md",
-      "bytes": 1306,
-      "sha256": "8dbbd8103d471d776636c7eec668e44f2415688dc58571a835aff0e5a11fb894"
-    },
-    {
-      "path": "preuves-2.7/browser-blocked.txt",
-      "bytes": 5443,
-      "sha256": "3e6e6e9e83495ce8301b4f9d4fc2d9645a379aba5cb90f41128ab655d4ad1dd4"
-    },
-    {
-      "path": "preuves-2.7/http-smoke.json",
-      "bytes": 1965,
-      "sha256": "ac1102439b5446f4099128caade8d56b71bcf0bfb7019228232315a43a0b5c95"
-    },
-    {
-      "path": "preuves-2.7/interop-snapshots.sha256",
-      "bytes": 526,
-      "sha256": "fcd730f00550b0b5678d2ab71c5d46317f3184855229613262e0efe62c241f3b"
-    },
-    {
-      "path": "preuves-2.7/kristaldiag-v9-summary.json",
-      "bytes": 2471,
-      "sha256": "6e1df907e5d9f52de62bc9f1b8b5b4159490a20c45f744d146899f054e312f2a"
-    },
-    {
-      "path": "preuves-2.7/kristaldiag-v9-verdict.json",
-      "bytes": 721,
-      "sha256": "41eb915094c5dfe5dc26c31125ae3c0649a0669631d81aab5a874f2ce5a74ed5"
-    },
-    {
-      "path": "preuves-2.7/native-workspace-observation/.kristal/v11/authoring.json",
-      "bytes": 364,
-      "sha256": "6864a3977337b90a9a03289696cc7633e5d640f3f78d18a99bd0e38595de50d8"
-    },
-    {
-      "path": "preuves-2.7/native-workspace-observation/build/v9/build-receipt.json",
-      "bytes": 770,
-      "sha256": "b27b70a194a2777b11a129c2700e26a46566900ab8c07365ebc4302165bbb535"
-    },
-    {
-      "path": "preuves-2.7/native-workspace-observation/build/v9/state-snapshot.json",
-      "bytes": 2241,
-      "sha256": "c2a5b65bed175b70f61539808b54e100ab85e4988a4503318305729baae76689"
-    },
-    {
-      "path": "preuves-2.7/native-workspace-observation/canon/domain/medikristal/dictionary-catalog.json",
-      "bytes": 369,
-      "sha256": "438f8114a8e6f725fe7de12609c8b3c4e455e18ed6a7b9175f921b39634630d2"
-    },
-    {
-      "path": "preuves-2.7/native-workspace-observation/canon/domain/medikristal/engineering-knowledge.json",
-      "bytes": 8152,
-      "sha256": "92bf0481432d9cb100a9bee306724c3f66fc6dadbba7344ca922e68075a4c32f"
-    },
-    {
-      "path": "preuves-2.7/native-workspace-observation/canon/domain/medikristal/external-crosswalk.json",
-      "bytes": 195,
-      "sha256": "eee7320ad06f2e832ebf2d5b9bbd57834d0607c8fbeadb9399e21e00d1426ab0"
-    },
-    {
-      "path": "preuves-2.7/native-workspace-observation/canon/domain/medikristal/identity-registry.json",
-      "bytes": 1260,
-      "sha256": "fbaecd38b130380f2d55bb83cf73753cbd817b3ad4a4cd1fc73f8e20cc3233e3"
-    },
-    {
-      "path": "preuves-2.7/native-workspace-observation/canon/domain/medikristal/semantic-graph.json",
-      "bytes": 773,
-      "sha256": "5ddfa65c0ccd1a7608eeaa3ebf05a264822e35528e742376d1b67996820a0895"
-    },
-    {
-      "path": "preuves-2.7/native-workspace-observation/canon/state.index.json",
-      "bytes": 2156,
-      "sha256": "e6c4d50c6f2be64a0bfb947cf277861957c371bf377d027c80e8b40c4b942a36"
-    },
-    {
-      "path": "preuves-2.7/native-workspace-observation/derived/medikristal/candidate-manifest.json",
-      "bytes": 871,
-      "sha256": "13a841e18b1e1e78b27503475fac2126326e0a6796d675d1c7f17219e6ff6db0"
-    },
-    {
-      "path": "preuves-2.7/native-workspace-observation/derived/medikristal/commands.json",
-      "bytes": 6631,
-      "sha256": "e55e9461aabf7f61d4b285c7b97ddcf609b4058271d6357969db7d165eea9fed"
-    },
-    {
-      "path": "preuves-2.7/native-workspace-observation/derived/medikristal/kit-qualification.json",
-      "bytes": 581,
-      "sha256": "1f87f9c7b7909a634206afe917b81379aaccb16b21fbc2566d8d02a5966647ba"
-    },
-    {
-      "path": "preuves-2.7/native-workspace-observation/derived/medikristal/medical-profile-sidecar.json",
-      "bytes": 5494,
-      "sha256": "bbad934da621253331065e402e444e2462aa1230263caaf9cdf3d36a3f36611a"
-    },
-    {
-      "path": "preuves-2.7/native-workspace-observation/derived/medikristal/pack-check.json",
-      "bytes": 603,
-      "sha256": "50d97521371a145abb1086d82c6157ebf8105b071ddffa25567ea23d1b7f6ed6"
-    },
-    {
-      "path": "preuves-2.7/native-workspace-observation/derived/medikristal/receipt.json",
-      "bytes": 4561,
-      "sha256": "58e91635bcc3a87048374ac6d02506b280b4425b081681705ad74946811bcf81"
-    },
-    {
-      "path": "preuves-2.7/native-workspace-observation/derived/medikristal/view-en-CA.json",
-      "bytes": 2277,
-      "sha256": "945da5d8444810e1bd8b9147f4c5423e4942ac833c9501c1fc43280d7003d844"
-    },
-    {
-      "path": "preuves-2.7/native-workspace-observation/derived/medikristal/view-fr-CA.json",
-      "bytes": 2277,
-      "sha256": "db80674a288d387a38ada65b2883a84b4e4377e13795839ac167a7239feb1891"
-    },
-    {
-      "path": "preuves-2.7/pytest.txt",
-      "bytes": 889,
-      "sha256": "bb24f505f9e0efc311974c9d08505cb6d98e55778e9d97c551b627cf86bb4114"
-    },
-    {
-      "path": "preuves-2.7/validation-contrats.txt",
-      "bytes": 549,
-      "sha256": "ac9bafd6980fe6d5207d4b9f8cd2757ce6fbadfd587502b8caff11bf5186a3e9"
-    },
-    {
-      "path": "preuves-2.8/README.md",
-      "bytes": 716,
-      "sha256": "7bc3045a74d69d1fc1c39b920b5a1dbc264757132e163dc2534cfef3c6e5ba9c"
-    },
-    {
-      "path": "preuves-2.8/browser-blocked.txt",
-      "bytes": 405,
-      "sha256": "41d80c792d4fac6c1d090243e81bde5bbf877a7336a164c3ab256b35f7461b95"
-    },
-    {
-      "path": "preuves-2.8/http-smoke.json",
-      "bytes": 6767,
-      "sha256": "5ba56189686c92901d18f39a8fa899bfb8e80cf2a3c49b99e3d547d0537faaa7"
-    },
-    {
-      "path": "preuves-2.8/kristaldiag-v9-summary.json",
-      "bytes": 2465,
-      "sha256": "d86ee7a63b7d706f49d1076fc207fd2c94af1733bd68b3636b11bf30b1519c73"
-    },
-    {
-      "path": "preuves-2.8/kristaldiag-v9-verdict.json",
-      "bytes": 150,
-      "sha256": "d9d9d7adc727d2b56a091a9a229b30d08fd76dbeacad4a585b221441b8bf4edc"
-    },
-    {
-      "path": "preuves-2.8/native-workspace-observation/.kristal/v11/authoring.json",
-      "bytes": 364,
-      "sha256": "6864a3977337b90a9a03289696cc7633e5d640f3f78d18a99bd0e38595de50d8"
-    },
-    {
-      "path": "preuves-2.8/native-workspace-observation/build/v9/build-receipt.json",
-      "bytes": 770,
-      "sha256": "9d1104eb39e4a5562b9badf6b8b32c76cd7ad4b4c6f3c77310db22d616421026"
-    },
-    {
-      "path": "preuves-2.8/native-workspace-observation/build/v9/state-snapshot.json",
-      "bytes": 2981,
-      "sha256": "1727b4609981f37a88859ac5250e252510f12c4b6e5542d1bf6b08d85589a9aa"
-    },
-    {
-      "path": "preuves-2.8/native-workspace-observation/canon/domain/medikristal/dictionary-catalog.json",
-      "bytes": 895,
-      "sha256": "cc3dd050c45dcd9cbc947d882038226c0c60bc94bb32f82168daa4065daa2145"
-    },
-    {
-      "path": "preuves-2.8/native-workspace-observation/canon/domain/medikristal/engineering-knowledge.json",
-      "bytes": 8152,
-      "sha256": "92bf0481432d9cb100a9bee306724c3f66fc6dadbba7344ca922e68075a4c32f"
-    },
-    {
-      "path": "preuves-2.8/native-workspace-observation/canon/domain/medikristal/external-crosswalk.json",
-      "bytes": 195,
-      "sha256": "eee7320ad06f2e832ebf2d5b9bbd57834d0607c8fbeadb9399e21e00d1426ab0"
-    },
-    {
-      "path": "preuves-2.8/native-workspace-observation/canon/domain/medikristal/fixture-en-CA.json",
-      "bytes": 3586,
-      "sha256": "3e2223d0e7d261b6b455c80a79d16a195d682e7906c98366529053d29fd0331e"
-    },
-    {
-      "path": "preuves-2.8/native-workspace-observation/canon/domain/medikristal/fixture-fr-CA.json",
-      "bytes": 3588,
-      "sha256": "6ed0faa2d2ed6023cf4950c9026d8f520466c048e8e74697a7b7267f56bd5a79"
-    },
-    {
-      "path": "preuves-2.8/native-workspace-observation/canon/domain/medikristal/identity-registry.json",
-      "bytes": 1260,
-      "sha256": "fbaecd38b130380f2d55bb83cf73753cbd817b3ad4a4cd1fc73f8e20cc3233e3"
-    },
-    {
-      "path": "preuves-2.8/native-workspace-observation/canon/domain/medikristal/semantic-graph.json",
-      "bytes": 773,
-      "sha256": "5ddfa65c0ccd1a7608eeaa3ebf05a264822e35528e742376d1b67996820a0895"
-    },
-    {
-      "path": "preuves-2.8/native-workspace-observation/canon/state.index.json",
-      "bytes": 2888,
-      "sha256": "8e5095cc40f3376b33baee01205c91fc6dc25bd20c84af2e175de616607b899f"
-    },
-    {
-      "path": "preuves-2.8/native-workspace-observation/derived/medikristal/candidate-manifest.json",
-      "bytes": 1059,
-      "sha256": "54932efbd42268203a48ce59021e333e4ffbcf131ec4d3fff193a2b57f75b793"
-    },
-    {
-      "path": "preuves-2.8/native-workspace-observation/derived/medikristal/commands.json",
-      "bytes": 7031,
-      "sha256": "e5eb0bc3b4a4ab0bafae94cb9b3723176a1f00ceedcb07e534c133a97b1021e0"
-    },
-    {
-      "path": "preuves-2.8/native-workspace-observation/derived/medikristal/kit-qualification.json",
-      "bytes": 581,
-      "sha256": "b3c8771e85e7e0b6606db53989d20412087a2ceb147843cfedb166689b6412e2"
-    },
-    {
-      "path": "preuves-2.8/native-workspace-observation/derived/medikristal/medical-profile-sidecar.json",
-      "bytes": 5508,
-      "sha256": "28d7367a753e732f0f3386154dd5f8feeebdbc817ecd9ca6e00e333714f909b8"
-    },
-    {
-      "path": "preuves-2.8/native-workspace-observation/derived/medikristal/pack-check.json",
-      "bytes": 603,
-      "sha256": "b1b100f8dffbb3872ffed89f07b053f3735973e4d03a55e4d1e8f8c5d47d7c17"
-    },
-    {
-      "path": "preuves-2.8/native-workspace-observation/derived/medikristal/receipt.json",
-      "bytes": 5583,
-      "sha256": "213ebf79f6a2bc518de68db8aeee55d9a513eb8378ce20d4678537e2b0b8a4a8"
-    },
-    {
-      "path": "preuves-2.8/native-workspace-observation/derived/medikristal/view-en-CA.json",
-      "bytes": 3278,
-      "sha256": "77f4dbbc2cf0e0b485bbfd5cfa6e440c4040a4a7b5689163e78c9b635b2ecc3a"
-    },
-    {
-      "path": "preuves-2.8/native-workspace-observation/derived/medikristal/view-fr-CA.json",
-      "bytes": 3280,
-      "sha256": "741dabb1c7fa50bb008be7820a6650861f54bccc13ac2ce9e7a0741a9ebf0c3b"
-    },
-    {
-      "path": "preuves-2.8/pytest.txt",
-      "bytes": 889,
-      "sha256": "29b2dd8a3aa8642ce87a35b97f963f2bc58df5a4711c0c8810837085116fc556"
-    },
-    {
-      "path": "preuves-2.8/reproducibility.json",
-      "bytes": 347,
-      "sha256": "4cd1a2d4ec82e535931504363f0ef49d8e97d9832175d7267c8f2f47391b5a23"
-    },
-    {
-      "path": "preuves-2.8/validation-contrats.txt",
-      "bytes": 164,
-      "sha256": "0c3bff6557a1179c99fa183bd156753e0678c3015074eb46013e3a5bfbd28ab9"
-    },
-    {
-      "path": "preuves-2.9/campaign-observation.json",
-      "bytes": 12275,
-      "sha256": "0b4cc013cf3a70a11fa5adfd631696a5f8b1e56f83c7c947311f7e78f9bef85b"
-    },
-    {
-      "path": "preuves-2.9/facet-adoption.json",
-      "bytes": 4246,
-      "sha256": "d8126f200fa5bee3ca7e5aa66ca1e071a97ff7a11ea10bb0ecb21184858baa9b"
-    },
-    {
-      "path": "preuves-2.9/windows-campaign-status.json",
-      "bytes": 6422,
-      "sha256": "a792bd4663baef2760f90ce93b6e3d9a1ad2223e0f7d8952d9901a2d7442045c"
-    },
-    {
       "path": "sbom.cdx.json",
-      "bytes": 3774,
-      "sha256": "cc7bfd4de76c5c596bd860e8280b58cfe8ec8f9f3cfda50d426444217443fb09"
+      "bytes": 3699,
+      "sha256": "19170e12aa438cff82585daca6e12d44d06451063ac71c35ae5af5587e1b3036"
     },
     {
       "path": "scripts/bridge_medical_corpora.py",
-      "bytes": 33198,
-      "sha256": "4cb09e804612f76cac87b5b88ac48d3014917ef66a232a2e5cc5db2321e196da"
+      "bytes": 33118,
+      "sha256": "f89e8f16b5933b592ef526d452570970616b3c1fe9bc9c0919245f3c61a6db7a"
     },
     {
       "path": "scripts/demo/Lancer-Demo-Recueil.ps1",
-      "bytes": 1292,
-      "sha256": "5bbe0fd71dfb3867a34dae0735915216acc4d4ab57b571bc997f58d79907ed13"
+      "bytes": 1277,
+      "sha256": "ef5c3d4bcf9ab75c8dcca4088377ee82d3a8d2482352780b1916f0ec14815ca9"
     },
     {
       "path": "scripts/demo/benchmark_pathology.py",
-      "bytes": 1475,
-      "sha256": "8d860546ee53688d52fb74e2a417eaf2b78947400b47373260a7a124d100d968"
+      "bytes": 1470,
+      "sha256": "03fce0699dd3d7fd2870424a4b99333d49e6f0cbacf3183d2f36497c7367bf78"
     },
     {
       "path": "scripts/demo/build_kristal_workspace.py",
-      "bytes": 7291,
-      "sha256": "a619e92b27446f03dbbd64d0aac6ed0c227180cfcd4752cc003bf129cd3144ce"
+      "bytes": 7246,
+      "sha256": "c12a277fc3a54ceee008f1f644172bdadced59f401ed3ed494e1305478bbe7e6"
     },
     {
       "path": "scripts/demo/build_reference_projection.py",
-      "bytes": 1241,
-      "sha256": "3959018da768c4e1fcb1c21997af0130bd995165c49e7039972b2dc25d1d3b90"
+      "bytes": 1236,
+      "sha256": "45e4108bf0468a2a528d94c76b87e2f2638742c3f28128692bd0d848cb06da25"
     },
     {
       "path": "scripts/demo/export_native_candidate.py",
-      "bytes": 689,
-      "sha256": "5f56d47a5a1db0146d71a0ee897da2aac20c61c025d79f13363a5783de306939"
+      "bytes": 679,
+      "sha256": "bd9d6fde2ea4ed1891fb2ed7576b5a63f33deb32fd53fa90a84ccef8e0fd996b"
     },
     {
       "path": "scripts/demo/pathology_overlay.py",
-      "bytes": 715,
-      "sha256": "a77cc5af13554a20edc7d5b0c819e65e6d5a45095e66480e60acbd7035b00bb8"
+      "bytes": 710,
+      "sha256": "1b9b05c27aa0860a24200a7c8f64612dc8c719ea5b06e7bb57b31209f55b930b"
     },
     {
       "path": "scripts/demo/recueil.py",
-      "bytes": 7098,
-      "sha256": "f0834695af10b3d2d7e3ca1ba45d3f0c9a24265876f6fbfc8d5e846f3dc925cd"
+      "bytes": 7083,
+      "sha256": "5d1145504a084247a87e9444df7eeed5ddb6754a55f0f080437b189b10f47dd1"
     },
     {
       "path": "scripts/demo/requirements.txt",
@@ -3435,8 +2895,8 @@
     },
     {
       "path": "scripts/demo/run_local.py",
-      "bytes": 5010,
-      "sha256": "2281cbf95873d7f4ddb31a3fc8caa8d5bf10da1d9761d205111e5e0dfce23be6"
+      "bytes": 4910,
+      "sha256": "50f16587f51247047529b5ee05159f60707a66f29cfdb7abbe43cc3ef57cd46c"
     },
     {
       "path": "scripts/demo/smoke_http.py",
@@ -3450,33 +2910,33 @@
     },
     {
       "path": "scripts/demo/studio.py",
-      "bytes": 3031,
-      "sha256": "dfc91951946aacc95bbc489ceb76a592f5f61b0d877b9432574444b4019e84c7"
+      "bytes": 3026,
+      "sha256": "fd125a75a250d35ce084f8bef98efcec061c96c149656f0005e551c4ab767b7d"
     },
     {
       "path": "scripts/download_medical_sources.py",
-      "bytes": 16684,
-      "sha256": "3b7bf4c18822d5bc4ce56f92215fdc154c6cbeedca052dfe2a6625e960b9c4af"
+      "bytes": 16741,
+      "sha256": "e11313a9d47904217c5fe2c90e5faf77eb117d278b569aabd0975ab3a7035cd4"
     },
     {
       "path": "scripts/import_local_catalog.py",
-      "bytes": 3134,
-      "sha256": "8cf6f65355d871be71bf676ad8a6238aa6c517c54efa542b2d3fb8b0228f75ce"
+      "bytes": 3124,
+      "sha256": "f6930131f5ad4202d015a624400f0176c19e71665c0e04ca6a33e27fe5994022"
     },
     {
       "path": "scripts/import_medical_sources.py",
-      "bytes": 14860,
-      "sha256": "ea96dcd92d294b958888f3aacdbab902708480d66295bdc7f15c98ed44035dc6"
+      "bytes": 14942,
+      "sha256": "57ec8c80b6351e27b0e2628eff4c30aa8d5a993e731924e30ef1ebc909e07330"
     },
     {
       "path": "scripts/stage_blob.py",
-      "bytes": 1232,
-      "sha256": "c425855c005ced10e3697415501d5b3f6ad3d18ae0c14f6b73b898d149670cda"
+      "bytes": 1212,
+      "sha256": "828c791af87b75e41992608ffe3726fc3d7f89b252a15c80adc93b9c62a5625a"
     },
     {
       "path": "source-snapshots.json",
-      "bytes": 1510,
-      "sha256": "cec846bd4ad45f1179bf793e51ad13205a981d0faf30e3ea8df421486326fae0"
+      "bytes": 1182,
+      "sha256": "3137bd5e765602298be1cd54c2cf0e287a62bbb347e6c473f5ecfacc40eadf90"
     },
     {
       "path": "tests/__init__.py",
@@ -3485,13 +2945,13 @@
     },
     {
       "path": "tests/conftest.py",
-      "bytes": 2717,
-      "sha256": "5b2a0587d12bd1de673fffd2dba5af907e4d4770248b63f0b52341327c92f33b"
+      "bytes": 2627,
+      "sha256": "3e368c8d034f15103c8ea2c1cb508aaae35b38c92e465ad45c603ec44546e608"
     },
     {
       "path": "tests/helpers.py",
-      "bytes": 2602,
-      "sha256": "f376f15b93d39025298e8c3ba97211f3bd99ac6e6ee4b46c3e7e4a8c76a1bee0"
+      "bytes": 2587,
+      "sha256": "fdc71ace0598b58eb147d44e2af1a29124b64d26814f94a5be5f0debb3a4da00"
     },
     {
       "path": "tests/test_acceptance_matrix_explicit.py",
@@ -3500,93 +2960,93 @@
     },
     {
       "path": "tests/test_completion_depth.py",
-      "bytes": 8303,
-      "sha256": "4758d85ab8a5387bd568d47037e7880d5342f387415d4483519638974a00d650"
+      "bytes": 8268,
+      "sha256": "3b9ad842d16698810afc4b76ea34898b6f1659c8f4ef46d05b3200ed334d682c"
     },
     {
       "path": "tests/test_consolidated_regressions.py",
-      "bytes": 14923,
-      "sha256": "84aabfbbfe166ddfbe5afb00de9a636a9c63a7af43d0c204b3ac71830f373b7f"
+      "bytes": 14838,
+      "sha256": "5543eea7332eb106610d46723c994ec47a50d575a52b893858dfe0f859ad456d"
     },
     {
       "path": "tests/test_consolidation_routes.py",
-      "bytes": 1512,
-      "sha256": "7f7cbec9f3a716f8766d6dc70ad55095891d69829238f091980e1b279400981e"
+      "bytes": 1502,
+      "sha256": "aacdf4aeea63f79a890bd2e7bdb95e17ea469d059c61eabe60775823f0056268"
     },
     {
       "path": "tests/test_contract_runtime_parity.py",
-      "bytes": 2245,
-      "sha256": "21f034a56e9c9428ca31e7440edb1cd41b249f47f4a735129a0a1ea51b23d4b7"
+      "bytes": 2230,
+      "sha256": "006b29dd6985fa7718465d409f17a42e5ddffa88d3193d582fc6bfee663b2190"
     },
     {
       "path": "tests/test_core_acceptance.py",
-      "bytes": 4647,
-      "sha256": "536920dda696b92d1217a2472a0fd887cf52b3fc77ead4d31af8dbd97b392d3a"
+      "bytes": 4642,
+      "sha256": "3c537fb1a6a4488d2b6fde775617abfd5023f15824520f01a1c1200581e1485c"
     },
     {
       "path": "tests/test_corpus_bridges_29.py",
-      "bytes": 6800,
-      "sha256": "6d80d8721ee2970c6dacf873ca4276e0e77aca0bec7bc729204e003e6a18c169"
+      "bytes": 6780,
+      "sha256": "969d00395f17c49567ae60045e903929d11dafbfb81f4526896fa8e675ad39cc"
     },
     {
       "path": "tests/test_download_medical_sources.py",
-      "bytes": 4423,
-      "sha256": "7d23e7dbf0deb8a600beaf5fd30f04b13117480d3fc33e6c3e699804090b7d3b"
+      "bytes": 4553,
+      "sha256": "4dd34fc9db19b3c519ec8c90c49f02047b61d79c994eb188fbb53fb41ecbeddd"
     },
     {
       "path": "tests/test_episode_constellation.py",
-      "bytes": 2967,
-      "sha256": "79b12ebe14630794a4d26190bdd9509ca5209ece35d609f71186cde794499076"
+      "bytes": 2957,
+      "sha256": "6120f9164f6ad14796367e563f9c77864a864e782c06e5c24b8cbaffd3b46ada"
     },
     {
       "path": "tests/test_episode_workflow.py",
-      "bytes": 9638,
-      "sha256": "85701b0b43da315c07ffb14f48655d9c9e69ed328ad48f1a50c9841d58648ce4"
+      "bytes": 9628,
+      "sha256": "fe435d754886be1d00729bc9f5b8f3983c85669197a3ec783a7743c25f6ed260"
     },
     {
       "path": "tests/test_intake.py",
-      "bytes": 6417,
-      "sha256": "3f01ec68a27dbbc83e596730f7feca0ccb483015f31216fce0962f23150fe709"
+      "bytes": 6412,
+      "sha256": "3138ec0b932deeda84954d74714245da168635b25bc09b0400d5d80b2f49a979"
     },
     {
       "path": "tests/test_integrity_expanded.py",
-      "bytes": 19625,
-      "sha256": "fbef7383fb00765d03ed7773424d79e6089b139930e4253e301db23f2b067acf"
+      "bytes": 19540,
+      "sha256": "b66fc6c530bbc004f87d7a83f1868d14ca45db82edee855adac957863db064de"
     },
     {
       "path": "tests/test_kristal_handoff_27.py",
-      "bytes": 7039,
-      "sha256": "ee98244046addc757689a94dc0af1289211f2c6c8c8af045733491ceca2e3a81"
+      "bytes": 7232,
+      "sha256": "68c785349441e7d665598fbfc4b8eea27d278e6b87dbe71cd7b6be2017b39a9a"
     },
     {
       "path": "tests/test_operational_depth.py",
-      "bytes": 10896,
-      "sha256": "db6862d795bbfaa9c7e45b41d54efe7deea69e4f4cd85000b512a975e891b7ed"
+      "bytes": 10886,
+      "sha256": "4cf4b7a0af022dce009c133b990b368e8d7dd81ed66aa23020fd0a3a0ef7350f"
     },
     {
       "path": "tests/test_pathology_overlay.py",
-      "bytes": 6525,
-      "sha256": "7aade6c1f5b1640f5ab5924afc11e61f7221b8d4ed4b628b2cf6d02ba052851a"
+      "bytes": 6490,
+      "sha256": "e20d5a3606a607c7271bfba781aba49129af59572b7447d401c5e624c68d5dda"
     },
     {
       "path": "tests/test_pathos_adapter_overlay.py",
-      "bytes": 3798,
-      "sha256": "3938ee5db00aac1698374488a2363c055e14ceda8552620fc42dcbf775f0a1e3"
+      "bytes": 3788,
+      "sha256": "6853081ceb7a2dd26f69518f0ff8cbda45549dbbb2137e3da71aa023190f1b0d"
     },
     {
       "path": "tests/test_pathos_explore.py",
-      "bytes": 3085,
-      "sha256": "c92d2ce3d8e8d47de3d79379f3e841219db6ea974f7ef095232866c0b5d0259f"
+      "bytes": 3070,
+      "sha256": "90e2265cf1ac8f44d9e2474f1b4dad61c4e965fe0de58d2f2dfaee669191b19d"
     },
     {
       "path": "tests/test_pathos_families.py",
-      "bytes": 3931,
-      "sha256": "8695f9187b0ad2010bcb0e963a816fa4531a6b6070f058113b3498246f99ef47"
+      "bytes": 3911,
+      "sha256": "5b0aeb6afd6927f38981828844a6a9b4a5bee8b323a478254f8d46f93866195d"
     },
     {
       "path": "tests/test_pathos_visual_assets.py",
-      "bytes": 1743,
-      "sha256": "dc36149efaf8083e79dc9dab8bae79dfc05e706a36eb7aa1ffce01cb3fdcf981"
+      "bytes": 1703,
+      "sha256": "dc400611f29b86ec22d406afb5593db261a38d7a0e4d08defca9f0cd2b9a722d"
     },
     {
       "path": "tests/test_pathos_visual_projection.mjs",
@@ -3595,103 +3055,103 @@
     },
     {
       "path": "tests/test_pathos_workshop.py",
-      "bytes": 6531,
-      "sha256": "84cc99db1c6dce1eda08ebeef063af556beab362f8ea368ff53ac35eac83ac1a"
+      "bytes": 6491,
+      "sha256": "fe1b104abdfc01a998419d067f8986b36f4707ebd93e20df9dc61a762189f17e"
     },
     {
       "path": "tests/test_product_demo_28.py",
-      "bytes": 6934,
-      "sha256": "db9ae5f278b811cf52af914d20082a5779805df62c8f48cc2ea831de062e16e5"
+      "bytes": 7160,
+      "sha256": "2b7018c53576ebac11e03ff96868874ccacd4c0f33222359c19b2a28676e27bc"
     },
     {
       "path": "tests/test_projection_26.py",
-      "bytes": 5432,
-      "sha256": "ea3dce312e6eb1d8f947a9459fea1e5e7ad54fbc8220cfaeafff5738dd115007"
+      "bytes": 5402,
+      "sha256": "f3ea49387b3f5c4f2b0bd38ccbc25f32262975bfbe6cffdf2c23965f46e94b55"
     },
     {
       "path": "tests/test_provider_budget.py",
-      "bytes": 1761,
-      "sha256": "768992d09460a88e0fafc53e17e66f3af0826a2d3e9e97a30027336fa72520c3"
+      "bytes": 1731,
+      "sha256": "72d613e88845237740caa4bb5c72c6ac46b118da000ce11cd24782d6398f4d3c"
     },
     {
       "path": "tests/test_qualification_291.py",
-      "bytes": 18657,
-      "sha256": "b8c65f8efbe34d3b99c148a58b273b8174d07c4b6750827ac07925e9a6f207aa"
+      "bytes": 18532,
+      "sha256": "078f4fc8d2cc36be4153df6c787bdddb2905c560aefc95e7793450ca5e20130d"
     },
     {
       "path": "tests/test_qualification_291_runtime.py",
-      "bytes": 6560,
-      "sha256": "0a5839e5ea974e5c0b7ff6c2e473f7f09bd9f611c1706664cbaa1b7221af17ad"
+      "bytes": 6520,
+      "sha256": "55b7088232cf5ab7245adc65fd2510988c7655c0b9a3b6b45479a434ccf3fb43"
     },
     {
       "path": "tests/test_resources_and_followup.py",
-      "bytes": 5426,
-      "sha256": "6f8230888aaa71e24b2c64447544fb08732edd535141c8bed3a3c66c6c9f0af4"
+      "bytes": 5391,
+      "sha256": "de26af3053015b1249cee7a627b652a8b64a815e873193d74360a866716a33b8"
     },
     {
       "path": "tests/test_security_and_modes.py",
-      "bytes": 3926,
-      "sha256": "a3f3812a90229137de551c938d096d48d03d2d59b9b2ae9fbe687fd7e22e4906"
+      "bytes": 3906,
+      "sha256": "84b3e7707490aa5456392a82999a10ba22add7e4ce7512d733f513b5369d1332"
     },
     {
       "path": "tests/test_studio_25.py",
-      "bytes": 11196,
-      "sha256": "b4af473e4097d8c18779fb643310c9e0d8ca86f55f67301bd9bc92066e48037e"
+      "bytes": 11141,
+      "sha256": "4fd9f1dc4b3800f1bc86370bc0458923756f212bd07d5e92e56263c5ba858c6a"
     },
     {
       "path": "tests/test_treatment_contributions_workflow.py",
-      "bytes": 3459,
-      "sha256": "9d87774194324cb15c98ad1f161715379e78e3c3ea559a8364ced817bb4000b1"
+      "bytes": 3449,
+      "sha256": "6fe2d3a8224caf3735f812a3774dd9e0d627cf73c91eb0d421553260731bf285"
     },
     {
       "path": "tests/test_ui_and_runtime_hardening.py",
-      "bytes": 12141,
-      "sha256": "38f4dbe388db12eed8494c49fadf18d9a4e01838968db125a0003f1bd9d9eb30"
+      "bytes": 12071,
+      "sha256": "d8134eb0835667315b21d80782797d9cb8a0035d0cd78b1807211185bc9bbac7"
     },
     {
       "path": "tests/test_unified_episode.py",
-      "bytes": 10431,
-      "sha256": "51e73982c54f3d079906e466b013c58c4bd0ee60db9d12176712edb3d12f620b"
+      "bytes": 10411,
+      "sha256": "5f58a52327c021d805e54ab61b44fe4abdcc71fcba3d52756f4099c29c880563"
     },
     {
       "path": "tools/audit_reconciliation.py",
-      "bytes": 7453,
-      "sha256": "2352fdacac24a78dbd0be31e6f120e0f20d91656487064b4446b760c302c83e4"
+      "bytes": 7430,
+      "sha256": "2ff75898036d8ff12a446663a471c1947eff868f6f62d2954521fbf194f0c9c8"
     },
     {
       "path": "tools/build_contracts.py",
-      "bytes": 31982,
-      "sha256": "9408dba8e71fdc7309ecd8dc2b4b3da078833f0738a488ed91bcf3769098816e"
+      "bytes": 31967,
+      "sha256": "6ccea564a576fe815a6b014c9fb6e44c5133acf1519e2a826ba2e6cebe4dd3ae"
     },
     {
       "path": "tools/build_manifest.py",
-      "bytes": 2220,
-      "sha256": "deec0f16b9876969fb73dece9ca7c6ba5b9539a4e64ca8c27d1f9fa7689b6d84"
+      "bytes": 1986,
+      "sha256": "f15fdce556d9ee08120c0405950fa8be1e1bca273fd3a56ac5eb7388d2412af0"
     },
     {
       "path": "tools/build_sbom.py",
-      "bytes": 4799,
-      "sha256": "4acd7b166cc072fe080db8e9b30cf9953a62461f65b0a6290ea14d0d8aa397c6"
+      "bytes": 4764,
+      "sha256": "f877ee16a5c3dce9c7d977c60f41e0f244ea060be69a345024ffb335197b9293"
     },
     {
       "path": "tools/check_consolidation_core.py",
-      "bytes": 3808,
-      "sha256": "a77c9212b4b0be4f78e92c55d4a4465bd354da6252a9d96baf06e496aa255ea5"
+      "bytes": 4043,
+      "sha256": "85a2fdafa3b5f51c3e84a875a628e2e0a07dfd49cc87cd1de09eac20d51ffbf1"
     },
     {
       "path": "tools/check_delivery_integrity.py",
-      "bytes": 3857,
-      "sha256": "d65a0cd54e989ceaf2e629974beb6250756bffbe0921f5c6379ca924691290a1"
+      "bytes": 3847,
+      "sha256": "9bfe99894ad250efe627a212dc9fe35a7a81889fb195274ba001c746c42eb7ef"
     },
     {
       "path": "tools/check_klinik_baseline.py",
-      "bytes": 1293,
-      "sha256": "49d738d7b24674304ad6c6edd5fada9f47b156e4292d8558b7d0ed0ba6e110ff"
+      "bytes": 1266,
+      "sha256": "a08b5a2e57c07a8d86d4ce1396c4c83a520069676459f430b8fdc1b8bd3cb481"
     },
     {
       "path": "tools/check_native_bridge_receipts.py",
-      "bytes": 4345,
-      "sha256": "a8a05c4bb81b23cf56238686c608fc338f4d15cb388695e1b6737a4230408fb2"
+      "bytes": 4346,
+      "sha256": "709f9ca4b837ddacc9d76160e19957f3460f55f00d81798765a17dd8f839da76"
     },
     {
       "path": "tools/contract_extensions.py",
@@ -3705,28 +3165,28 @@
     },
     {
       "path": "tools/qualify_consolidation.py",
-      "bytes": 5769,
-      "sha256": "14c1d11a0cb8d9c4eedf85d335bac4b9e87838df00a383437bc4aaa173362151"
+      "bytes": 6132,
+      "sha256": "0f96b1d1a9889922ffed733ca3a0458b85a878981341328e6f8824aaa5880d8d"
     },
     {
       "path": "tools/reconciliation.json",
-      "bytes": 25965,
-      "sha256": "5354843cf809869147df02d426c63f66eaf5b19f7778215827954eeb343f2878"
+      "bytes": 25816,
+      "sha256": "68ec510ad9b3479c70516d90bd48af2552018fcfe961503b25e3d51bdbf9d7f4"
     },
     {
       "path": "tools/sync_runtime_assets.py",
-      "bytes": 973,
-      "sha256": "291dd316cf645e6e2d3f8c352563f30e3fc9b0d5f5e70431db9b5b2a86ccac5d"
+      "bytes": 968,
+      "sha256": "cee00555200ee301e42ad9bc9c4cad1d6b4e6a809b3782dd3245fa72944e0af1"
     },
     {
       "path": "tools/validate_reference.py",
-      "bytes": 12880,
-      "sha256": "ed2da0fd00b574793b6ea2d8aee2854dd1cd70d0c326d9c2ea2e55320e8e3fa9"
+      "bytes": 12875,
+      "sha256": "3fc4487017cd7ebe6d4ebed46678f86354aa277081bb72c45956cf184e2873d7"
     },
     {
       "path": "validation-report.json",
-      "bytes": 34143,
-      "sha256": "e60595c0825521f63490009934d211cb0e24de0b20110a81a16e934bfb7609f2"
+      "bytes": 23529,
+      "sha256": "0ae78f3240f44b02067dcb4c99706d6aab1526eeeceb8f0036a0342f58417971"
     }
   ]
 }

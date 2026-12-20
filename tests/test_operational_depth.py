@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from medikristal import synthetic as syn
-from medikristal.db import ReservationClaim, SessionLocal
+from klinik import synthetic as syn
+from klinik.db import ReservationClaim, SessionLocal
 from sqlalchemy import func, select
 
 from .helpers import assert_schema, evaluate_binary, new_case, observation_body, post

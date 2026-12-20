@@ -5,7 +5,7 @@ const selection = document.querySelector("#selection");
 const shortcut = document.querySelector("#recueil-raccourci");
 const feedback = document.querySelector("#feedback");
 const legacyId = /^#[0-9a-f-]{36}$/i.test(location.hash) ? location.hash : null;
-const tokenKey = "medikristalEpisodeToken";
+const tokenKey = "klinikEpisodeToken";
 const statuses = {draft: "Summary ready", submitted: "Awaiting receipt", received: "Received",
                   claimed: "Accepted for review", open: "Simulation in progress", closed: "Episode closed"};
 let catalogue;

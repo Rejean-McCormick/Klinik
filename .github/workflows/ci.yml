@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: medikristal-ci-${{ github.ref }}
+  group: klinik-ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -24,13 +24,13 @@ jobs:
       postgres:
         image: postgres:16.15
         env:
-          POSTGRES_DB: medikristal
-          POSTGRES_USER: medikristal
-          POSTGRES_PASSWORD: medikristal
+          POSTGRES_DB: klinik
+          POSTGRES_USER: klinik
+          POSTGRES_PASSWORD: klinik
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U medikristal -d medikristal"
+          --health-cmd "pg_isready -U klinik -d klinik"
           --health-interval 2s
           --health-timeout 3s
           --health-retries 30
@@ -79,7 +79,7 @@ jobs:
       - name: Exercise Alembic on PostgreSQL
         working-directory: backend
         env:
-          MEDIKRISTAL_DATABASE_URL: postgresql+psycopg://medikristal:medikristal@127.0.0.1:5432/medikristal
+          KLINIK_DATABASE_URL: postgresql+psycopg://klinik:klinik@127.0.0.1:5432/klinik
           PYTHONPATH: ${{ github.workspace }}/backend
         run: |
           alembic upgrade head
@@ -88,6 +88,6 @@ jobs:
 
       - name: Exercise the episode workflow on PostgreSQL
         env:
-          MEDIKRISTAL_DATABASE_URL: postgresql+psycopg://medikristal:medikristal@127.0.0.1:5432/medikristal
+          KLINIK_DATABASE_URL: postgresql+psycopg://klinik:klinik@127.0.0.1:5432/klinik
           PYTHONPATH: ${{ github.workspace }}/backend:${{ github.workspace }}
         run: python -m pytest -q tests/test_episode_workflow.py

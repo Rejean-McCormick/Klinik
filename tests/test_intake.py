@@ -6,7 +6,7 @@ from uuid import uuid4
 
 from jsonschema import Draft202012Validator, FormatChecker
 
-from medikristal.util import digest
+from klinik.util import digest
 from tests.conftest import signed_token
 
 BASE = "/api/v2/intake"

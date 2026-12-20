@@ -6,10 +6,10 @@ import pytest
 
 from jsonschema import Draft202012Validator, FormatChecker
 
-from medikristal.db import Entity, OutboxEvent, SessionLocal
-from medikristal.episode_tasks import REQUESTED
-from medikristal import worker
-from medikristal.worker import drain_once
+from klinik.db import Entity, OutboxEvent, SessionLocal
+from klinik.episode_tasks import REQUESTED
+from klinik import worker
+from klinik.worker import drain_once
 from sqlalchemy import select
 
 from tests.conftest import signed_token

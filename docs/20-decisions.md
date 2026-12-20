@@ -67,4 +67,4 @@ La documentation 1.1 corrige l’ambiguïté d’« exhaustive » : périmètre 
 
 ## Consolidation — 2026-12-17
 
-Klinik (the documented rename of MediKristal 2.4) is the application owner. MediKristal 2.5–2.9 is a divergent historical delivery, not another domain owner. Pathos and Hospital Ops remain separately governed reference workspaces. See [the consolidation and retirement gates](CONSOLIDATION.md).
+Klinik owns clinical reasoning and private application state. Pathos and Hospital Ops remain separately governed reference workspaces. See [current ownership](CONSOLIDATION.md).

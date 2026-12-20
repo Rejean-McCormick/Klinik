@@ -15,7 +15,7 @@ if url.scheme!="http" or url.hostname not in {"127.0.0.1","localhost","::1"} or 
 args.output.mkdir(parents=True,exist_ok=False)
 results=[]
 with sync_playwright() as runner:
-    executable=os.getenv("MEDIKRISTAL_CHROMIUM_EXECUTABLE")
+    executable=os.getenv("KLINIK_CHROMIUM_EXECUTABLE")
     browser=runner.chromium.launch(**({"executable_path":executable} if executable else {}))
     for width in (1360,390):
         page=browser.new_page(viewport={"width":width,"height":920},accept_downloads=True)

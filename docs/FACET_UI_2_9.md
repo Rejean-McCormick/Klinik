@@ -1,6 +1,8 @@
-# MediKristal 2.9 — Interface Facet
+> Engineering design description; previous observations are not validation of the current checkout.
 
-La définition visuelle de référence est kOA Facet 0.8.0, avec les tokens générés 0.9.4. L'instantané de définition fourni et les trois fichiers d'origine (tokens, primitives partagées, logo) sont épinglés dans `preuves-2.9/facet-adoption.json`. Les tokens et primitives sont repris sans modification ; les adaptations de présentation sont isolées dans le CSS hôte et les CSS existants. Le logo fourni est conservé à l'octet près. Aucune palette parallèle, police distante ou bibliothèque JavaScript distante.
+# Klinik 2.9 — Interface Facet
+
+La définition visuelle de référence est kOA Facet 0.8.0, avec les tokens générés 0.9.4. L'instantané de définition fourni et les trois fichiers d'origine (tokens, primitives partagées, logo) sont épinglés dans the retired engineering observations (new qualification required). Les tokens et primitives sont repris sans modification ; les adaptations de présentation sont isolées dans le CSS hôte et les CSS existants. Le logo fourni est conservé à l'octet près. Aucune palette parallèle, police distante ou bibliothèque JavaScript distante.
 
 ## Surfaces
 

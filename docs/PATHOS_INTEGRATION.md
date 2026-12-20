@@ -20,15 +20,15 @@ The installed Pathos Staging 01 contains 44,749 candidate entities and 88,728 ca
 
 ## Two independent read ports
 
-`backend/medikristal/pathos_adapter.py` provides a Python `MedicalKnowledgePort` implementation and an explicit `PackReadAdapter`. The adapter itself is not an HTTP endpoint, a substitute for the legacy catalog or a database migration. The separate development-only workshop mounts an authenticated consumer in Klinik and in an isolated local host. Klinik's host must explicitly construct it and enforce authorization and tenant separation before exposing any data. Do not give the adapter free-text clinical notes or patient IDs; it accepts structured reference keys and ephemeral observation states. No data is uploaded or persisted by the adapter. No patient observations belong in a Pathos cache, graph, dictionary, log, or public projection.
+`backend/klinik/pathos_adapter.py` provides a Python `MedicalKnowledgePort` implementation and an explicit `PackReadAdapter`. The adapter itself is not an HTTP endpoint, a substitute for the legacy catalog or a database migration. The separate development-only workshop mounts an authenticated consumer in Klinik and in an isolated local host. Klinik's host must explicitly construct it and enforce authorization and tenant separation before exposing any data. Do not give the adapter free-text clinical notes or patient IDs; it accepts structured reference keys and ephemeral observation states. No data is uploaded or persisted by the adapter. No patient observations belong in a Pathos cache, graph, dictionary, log, or public projection.
 
 Use trusted owner-controlled immutable local release directories. Verify release hashes at adapter initialization; do not replace a live release in place. Instantiate once per process to avoid repeatedly hashing the large databases. SQLite uses `mode=ro` and `query_only`; mutable sidecars are refused. Digest pinning detects release drift, not malicious replacement between verification and use. Host access controls and immutable storage are still required.
 
 ```python
 from pathlib import Path
-from medikristal.pathos_adapter import PathosMedicalAdapter, Observation
+from klinik.pathos_adapter import PathosMedicalAdapter, Observation
 
-# Run with backend on PYTHONPATH or the existing medikristal package installed.
+# Run with backend on PYTHONPATH or the existing klinik package installed.
 root = Path(r'C:\mycode\Klinik')
 port = PathosMedicalAdapter(root/'Pathos-Medical-02', root/'Pathos-Staging-01')
 profile = port.profile('ORPHA:586', original=True)
@@ -62,11 +62,11 @@ $Root = 'C:\mycode\Klinik'
 $env:PATHOS_MEDICAL_ROOT = "$Root\Pathos-Medical-02"
 $env:PATHOS_STAGING_ROOT = "$Root\Pathos-Staging-01"
 python -B tests/test_pathos_adapter_overlay.py -v
-python -B backend/medikristal/pathos_adapter.py --medical-root $env:PATHOS_MEDICAL_ROOT --staging-root $env:PATHOS_STAGING_ROOT profile ORPHA:586
+python -B backend/klinik/pathos_adapter.py --medical-root $env:PATHOS_MEDICAL_ROOT --staging-root $env:PATHOS_STAGING_ROOT profile ORPHA:586
 ```
 
 For optional Pack tests, set `PATHOS_PACK_ROOT` and `PATHOS_FRAMEWORK_ROOT` to the exact approved local checkout roots and rerun the tests. The Pack view is large; use it only for explicit development inspection. Tests are skipped when their explicitly required roots are absent. Do not interpret a skip as success. Use only synthetic observations; never run the CLI with a real patient record.
 
 ## Remaining work
 
-The overlay targets the actual 2026-12-03 Klinik snapshot: the application is named Klinik but the existing Python distribution and package remain `medikristal`. The workshop overlay adds separately gated engineering routes and bounded evidence/label reads to this adapter, preserving existing clinical routes, configuration defaults, migrations, historical validation evidence and release manifests. The delivery manifest is historical until the owner regenerates and independently validates the full release (the supplied snapshot omits `backend/requirements.lock`). This is a development overlay, not a new qualified release. The development workshop has HTTP boundary tests; full clinical host-level integration, clinical API/contract and authorization review, Windows/browser and Docker/PostgreSQL qualification, clinical qualification, rights clearance, and canon activation remain outstanding. Review the local repository's own manifest/delivery policy before a new release. No new publication or clinical readiness claim is made.
+The current application, Python distribution and package are named Klinik. The workshop overlay adds separately gated engineering routes and bounded evidence/label reads to this adapter, preserving existing clinical routes, configuration defaults, migrations, historical validation evidence and release manifests. The delivery manifest is historical until the owner regenerates and independently validates the full release (the supplied snapshot omits `backend/requirements.lock`). This is a development overlay, not a new qualified release. The development workshop has HTTP boundary tests; full clinical host-level integration, clinical API/contract and authorization review, Windows/browser and Docker/PostgreSQL qualification, clinical qualification, rights clearance, and canon activation remain outstanding. Review the local repository's own manifest/delivery policy before a new release. No new publication or clinical readiness claim is made.

@@ -1,10 +1,10 @@
 from __future__ import annotations
 
-from medikristal.db import Blob, SessionLocal, utcnow
-from medikristal.importers import raw_digest
-from medikristal.security import AuthContext
-from medikristal.store import create_entity
-from medikristal.util import uuid4
+from klinik.db import Blob, SessionLocal, utcnow
+from klinik.importers import raw_digest
+from klinik.security import AuthContext
+from klinik.store import create_entity
+from klinik.util import uuid4
 
 from .helpers import new_case, observation_body, post
 from .test_resources_and_followup import _capability, _future
@@ -59,7 +59,7 @@ def test_booking_rejects_capacity_for_different_ordered_procedure(client, all_he
             "case_id": case["id"], "case_revision": case["revision"], "evaluation_id": uuid4(),
             "protocol_ref": {"id": "synthetic-protocol", "version": "0.1.0", "digest": "sha256:" + "b" * 64},
             "preconditions": [], "evidence_refs": [], "status": "accepted", "kind": "test",
-            "target": {"system": "urn:medikristal:synthetic", "code": "SYN-OTHER", "version": "1"},
+            "target": {"system": "urn:klinik:synthetic", "code": "SYN-OTHER", "version": "1"},
             "reason_codes": ["fixture"], "expires_at": _future(60),
         }, parent_id=case["id"], status="accepted")
         order = create_entity(db, ctx, "ServiceOrder", {
@@ -82,7 +82,7 @@ def test_booking_rejects_capacity_for_different_ordered_procedure(client, all_he
 
 def test_price_import_rejects_invalid_interval_before_creating_snapshot(client, all_headers):
     source = post(client, "/sources", all_headers, {
-        "name": "Bad price fixture", "publisher": "MediKristal test", "uri": "urn:medikristal:local:bad-price",
+        "name": "Bad price fixture", "publisher": "Klinik test", "uri": "urn:klinik:local:bad-price",
         "source_type": "local_catalog", "access": "free", "rights": "local_import_only", "rights_evidence_ref": "fixture",
     }, "bad-price-source").json()
     content = (
@@ -105,8 +105,8 @@ def test_price_import_rejects_invalid_interval_before_creating_snapshot(client, 
 
 def test_worker_claim_rolls_back_if_local_effect_fails(client, all_headers, monkeypatch):
     from sqlalchemy import func, select
-    from medikristal import worker
-    from medikristal.db import InboxEvent, OutboxEvent, SessionLocal
+    from klinik import worker
+    from klinik.db import InboxEvent, OutboxEvent, SessionLocal
 
     new_case(client, all_headers, "worker-effect-failure")
     with SessionLocal() as db:
@@ -137,9 +137,9 @@ def test_worker_claim_rolls_back_if_local_effect_fails(client, all_headers, monk
 
 def test_concurrent_booking_requests_cannot_overbook_last_capacity(client, all_headers):
     import threading
-    from medikristal.db import SessionLocal
-    from medikristal.security import AuthContext
-    from medikristal.store import create_entity
+    from klinik.db import SessionLocal
+    from klinik.security import AuthContext
+    from klinik.store import create_entity
     from .test_resources_and_followup import _capability, _future
 
     case = new_case(client, all_headers, "concurrent-last-slot")
@@ -242,7 +242,7 @@ def test_framework_validation_errors_use_problem_json_contract(client, all_heade
 
 def test_mutating_catalog_command_emits_one_durable_event_on_idempotent_replay(client, all_headers):
     from sqlalchemy import func, select
-    from medikristal.db import OutboxEvent, SessionLocal
+    from klinik.db import OutboxEvent, SessionLocal
 
     body = {
         "owner": "synthetic-facility", "external_id": "durable-site",
@@ -255,7 +255,7 @@ def test_mutating_catalog_command_emits_one_durable_event_on_idempotent_replay(c
 
     with SessionLocal() as db:
         count = db.scalar(select(func.count()).select_from(OutboxEvent).where(
-            OutboxEvent.event_type == "medikristal.catalog.changed.v1",
+            OutboxEvent.event_type == "klinik.catalog.changed.v1",
             OutboxEvent.aggregate_type == "Site",
             OutboxEvent.aggregate_id == first.json()["id"],
         ))
@@ -263,14 +263,14 @@ def test_mutating_catalog_command_emits_one_durable_event_on_idempotent_replay(c
 
 
 def test_result_report_exact_replay_returns_original_receipt_after_case_advances(client, all_headers):
-    from medikristal.util import digest
+    from klinik.util import digest
     from .test_resources_and_followup import _future
 
     case = new_case(client, all_headers, "result-replay-case")
     item = {
         "external_item_id": "replay-result-1", "replaces_id": None,
         "observation": {
-            "concept": {"system": "urn:medikristal:synthetic", "code": "SYN-T1", "version": "1"},
+            "concept": {"system": "urn:klinik:synthetic", "code": "SYN-T1", "version": "1"},
             "kind": "test_result", "presence": "present", "value": {"kind": "boolean", "value": True},
             "effective_at": _future(-5), "status": "final",
             "source": {"source_id": "synthetic-lab", "source_version": "1", "record_id": "replay-result-1"},

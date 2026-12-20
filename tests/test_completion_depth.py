@@ -4,13 +4,13 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from medikristal import synthetic as syn
-from medikristal.adapters import UnavailableAdapter
-from medikristal.config import load_settings
-from medikristal.db import SessionLocal
-from medikristal.errors import DomainError
-from medikristal.provider_budget import reserve_provider_budget
-from medikristal.security import AuthContext
+from klinik import synthetic as syn
+from klinik.adapters import UnavailableAdapter
+from klinik.config import load_settings
+from klinik.db import SessionLocal
+from klinik.errors import DomainError
+from klinik.provider_budget import reserve_provider_budget
+from klinik.security import AuthContext
 
 from .helpers import assert_schema, new_case, observation_body, post
 from .test_integrity_expanded import TENANT, _seed_order

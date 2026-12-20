@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Two-phase validator for the MediKristal-owned local catalog CSV profile.
+"""Two-phase validator for the Klinik-owned local catalog CSV profile.
 
 This script intentionally does not mutate the database. `preview` emits a canonical diff
 and digest. `confirm` checks that the same file still yields the supplied digest. A future
@@ -40,7 +40,7 @@ def read_csv(path: Path, required: list[str]) -> dict:
 def main():
     p=argparse.ArgumentParser(); p.add_argument("kind",choices=["capabilities","prices"]); p.add_argument("file",type=Path); p.add_argument("--confirm-digest"); args=p.parse_args()
     required=CAPABILITY_COLUMNS if args.kind=="capabilities" else PRICE_COLUMNS
-    result=read_csv(args.file,required); result["profile"]="medikristal-local-catalog/1"; result["kind"]=args.kind
+    result=read_csv(args.file,required); result["profile"]="klinik-local-catalog/1"; result["kind"]=args.kind
     result["diff_digest"]=digest({"profile":result["profile"],"kind":args.kind,"rows":result["rows"],"issues":result["issues"]})
     if args.confirm_digest:
         result["confirmed"] = result["status"]=="preview" and result["diff_digest"]==args.confirm_digest and not result["issues"]

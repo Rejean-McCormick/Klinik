@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from statistics import median
 from time import perf_counter
-from medikristal.pathology_overlay import compile_reference, project_compiled
+from klinik.pathology_overlay import compile_reference, project_compiled
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

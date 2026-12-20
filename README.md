@@ -1,10 +1,10 @@
 > **QUALIFICATION CANDIDATE (2.9.1rc1)** — [release qualification and limitations](docs/QUALIFICATION_2_9_1.md).
 
-> **CONSOLIDATION CANDIDATE (2.9.0rc1, historical)** — [decision, integration scope, validation and retirement gates](docs/CONSOLIDATION.md). Historical reports do not qualify this merged candidate.
+> **Current scope** — [Klinik and Pathos ownership](docs/CONSOLIDATION.md). Engineering qualification must be renewed for the current namespace.
 
 # Klinik
 
-A clinical reasoning application based on cumulative hypothesis pruning. Technical baseline: MediKristal 2.4 — Constellation, renamed Klinik. **Engineering prototype, not clinically validated and not authorized for patient care.**
+A clinical reasoning application based on cumulative hypothesis pruning. **Engineering prototype, not clinically validated and not authorized for patient care.**
 
 ## Quick start
 
@@ -25,15 +25,11 @@ Pathos (formerly Kristal Pathologie) is the external medical knowledge reference
 PYTHONPATH=backend python scripts/demo/pathology_overlay.py --observe a=present --observe b=present --threshold 0.01
 ```
 
-The technical names `medikristal`, `MEDIKRISTAL_*`, URNs, routes and legacy API version remain stable during this transition. The documentation below describes the historical baseline and its limitations; it does not constitute validation of Klinik.
+The application namespace is `klinik`, with `KLINIK_*` runtime settings and Klinik synthetic contract identifiers. Use the explicitly configured private Pathos reference.
 
-## Legacy reference
+## Workflows
 
-### MediKristal 2.0
-
-The [Episodes workspace](docs/LIVRAISON_2.0.md) starts on Windows with `pwsh -NoProfile -ExecutionPolicy Bypass -File .\Start-MediKristal.ps1`. It opens the synthetic workflow at `http://127.0.0.1:8001/episodes`. The scenario includes intake, investigation comparison, simulated laboratory results and a decision awaiting signature.
-
-### Cumulative intake and unified workflow 2.4
+### Cumulative intake and unified workflow
 
 See the [technical delivery and Windows startup guide](docs/LIVRAISON_UNIFIEE.md).
 

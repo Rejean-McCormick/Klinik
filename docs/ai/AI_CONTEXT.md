@@ -1,13 +1,13 @@
-<!-- kOA Doc Server · Docs IA · lot 03 · projet : MediKristal · proposition dérivée à valider -->
-# Contexte IA — MediKristal
+<!-- kOA Doc Server · Docs IA · lot 03 · projet : Klinik · proposition dérivée à valider -->
+# Contexte IA — Klinik
 
 ## Identité et périmètre observés
 
-Logiciel de modélisation de connaissances médicales MediKristal, distinct de son LevelUpDiag et de son wiki.
+Logiciel de modélisation de connaissances médicales Klinik, distinct de son LevelUpDiag et de son wiki.
 
-**Limite d'autorité :** Le propriétaire MediKristal contrôle le modèle et les données; le diagnostic frère vérifie des aspects logiciels seulement, sans validation clinique.
+**Limite d'autorité :** Le propriétaire Klinik contrôle le modèle et les données; le diagnostic frère vérifie des aspects logiciels seulement, sans validation clinique.
 
-**Provenance :** `SmartDump_20261120_221507.zip` → `MediKristal_Code_snapshot.zip` (20 novembre 2026). Les sources citées sont celles de cette capture; le propriétaire du dépôt conserve l'autorité sur les révisions présentes et futures.
+**Provenance :** `SmartDump_20261120_221507.zip` → `Klinik_Code_snapshot.zip` (20 novembre 2026). Les sources citées sont celles de cette capture; le propriétaire du dépôt conserve l'autorité sur les révisions présentes et futures.
 
 ## Avant toute proposition de modification
 

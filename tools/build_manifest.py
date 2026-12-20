@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED_DIRS = {'.local', '.git', '.levelupdiag', '.pytest_cache', '__pycache__', '.venv', 'venv', 'dist', 'build', 'levelupdiag_zip_runs'}
-EXCLUDED_FILES = {'manifest.json', '.coverage', 'SMARTDUMP_INDEX.txt', 'Launch_MULTiSmartDump.lnk'}
+EXCLUDED_FILES = {'manifest.json', '.coverage', 'SMARTDUMP_INDEX.txt', 'SNAPSHOT_INDEX.txt', 'Launch_MULTiSmartDump.lnk'}
 EXCLUDED_SUFFIXES = {'.pyc', '.pyo', '.zip', '.whl'}
 
 
@@ -22,10 +22,6 @@ def included(path: Path) -> bool:
     # Local maintenance utilities already excluded from Git; not shipped.
     if rel.as_posix() in {"GitSink.bat", "ZmartZnap.pyw"}:
         return False
-    if (len(rel.parts)==5 and rel.parts[0] in {"preuves-2.7","preuves-2.8"}
-        and rel.parts[1:4]==("native-workspace-observation","build","v9")
-        and rel.name in {"state-snapshot.json","build-receipt.json"}):
-        return path.is_file()
     if any(part in EXCLUDED_DIRS or part.endswith('.egg-info') for part in rel.parts[:-1]):
         return False
     if rel.name in EXCLUDED_FILES or rel.suffix in EXCLUDED_SUFFIXES:
@@ -45,7 +41,7 @@ def main() -> None:
             'sha256': hashlib.sha256(data).hexdigest(),
         })
     payload = {
-        'format': 'medikristal.delivery-manifest/2',
+        'format': 'klinik.delivery-manifest/2',
         'document_version': '2.9.1-qualification-candidate',
         'api_version': '2.9.1rc1',
         'files': files,

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only verification of shipped MediKristal source hashes and pinned SBOM.
+"""Read-only verification of shipped Klinik source hashes and pinned SBOM.
 
 No application imports, database, network access, generated output writes, or
 medical-domain validation. This verifies source-package integrity only.
@@ -29,7 +29,7 @@ def inspect_delivery(root: Path = ROOT) -> list[str]:
         sbom = json.loads(sbom_path.read_text(encoding='utf-8'))
     except (OSError, ValueError) as exc:
         return [f'invalid delivery JSON: {exc}']
-    if manifest.get('format') != 'medikristal.delivery-manifest/2':
+    if manifest.get('format') != 'klinik.delivery-manifest/2':
         issues.append('unsupported delivery-manifest format')
     if manifest.get('api_version') != sbom.get('metadata', {}).get('component', {}).get('version'):
         issues.append('API version and SBOM application version disagree')

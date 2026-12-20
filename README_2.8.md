@@ -1,6 +1,8 @@
-# MediKristal 2.8 — Démonstration gouvernée
+> Engineering design description; previous observations are not validation of the current checkout.
 
-Ce lot réutilise MediKristal 2.7 et la référence documentaire 3.0, les
+# Klinik 2.8 — Démonstration gouvernée
+
+Ce lot réutilise Klinik 2.7 et la référence documentaire 3.0, les
 assemblages Arketype existants, le référentiel et la projection 2.6.
 Le logiciel reste **non admis cliniquement**. Ni registre parallèle, ni
 inférence clinique tirée de données de référence, ni redistribution de sources.
@@ -100,7 +102,7 @@ Aucune commande publish-v9 ou activate-v9 n'est utilisée.
 
 L'OpenAPI Studio v2 généré décrit les paramètres de requête. Les 80 opérations
 et 107 schémas v1 restent inchangés. Aucune nouvelle dépendance, migration SQL
-ni compte fournisseur ajouté. Les preuves de ce lot sont dans `preuves-2.8/`.
+ni compte fournisseur ajouté. Les preuves de ce lot sont dans the retired engineering observations (new qualification required).
 La qualification indépendante KristalDiag porte sur le State Snapshot v9 ;
 le profil v11 est vérifié par le véritable Kit/Framework/Integration Pack.
 

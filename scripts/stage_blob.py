@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage an import file in MediKristal quarantine storage and print its opaque reference."""
+"""Stage an import file in Klinik quarantine storage and print its opaque reference."""
 from __future__ import annotations
 
 import argparse
@@ -7,9 +7,9 @@ from pathlib import Path
 
 from sqlalchemy import select
 
-from medikristal.db import Blob, SessionLocal, utcnow
-from medikristal.importers import raw_digest
-from medikristal.util import uuid4
+from klinik.db import Blob, SessionLocal, utcnow
+from klinik.importers import raw_digest
+from klinik.util import uuid4
 
 
 def main() -> None:

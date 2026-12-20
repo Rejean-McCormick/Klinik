@@ -20,9 +20,9 @@ Le manifeste contient : identifiant, version, schema_version, liste des fichiers
 
 ## Construction et identité
 
-La release MediKristal est `medikristal.knowledge-release/1`, distincte d'un Runtime Pack Kristal. Son identité est SHA-256 sur un manifeste canonique JCS dont sont exclus `release_id`, `signatures` et `built_at`; les fichiers sont référencés par leurs hashes, pas chargés dans la cible de hash. Chemins relatifs normalisés POSIX, sans traversée, tri lexicographique ; identifiants, tableau des fichiers et métadonnées déterministes. Pas de normalisation Unicode implicite pour une canonicalisation Kristal. Les versions originales et transformations sont conservées.
+La release Klinik est `klinik.knowledge-release/1`, distincte d'un Runtime Pack Kristal. Son identité est SHA-256 sur un manifeste canonique JCS dont sont exclus `release_id`, `signatures` et `built_at`; les fichiers sont référencés par leurs hashes, pas chargés dans la cible de hash. Chemins relatifs normalisés POSIX, sans traversée, tri lexicographique ; identifiants, tableau des fichiers et métadonnées déterministes. Pas de normalisation Unicode implicite pour une canonicalisation Kristal. Les versions originales et transformations sont conservées.
 
-Adopter une implémentation JCS éprouvée ; le script documentaire joint ne prétend pas implémenter JCS. Tout export Kristal utilise le profil natif et les vectors du framework, jamais ce profil MediKristal substitué silencieusement.
+Adopter une implémentation JCS éprouvée ; le script documentaire joint ne prétend pas implémenter JCS. Tout export Kristal utilise le profil natif et les vectors du framework, jamais ce profil Klinik substitué silencieusement.
 
 ## Admission et activation
 

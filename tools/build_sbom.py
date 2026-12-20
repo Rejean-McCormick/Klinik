@@ -64,7 +64,7 @@ def _verify_installed(requirements: list[tuple[str, str, list[str]]]) -> None:
 
 def build_payload(requirements: list[tuple[str, str, list[str]]]) -> dict:
     lock_digest = hashlib.sha256(LOCK.read_bytes()).hexdigest()
-    serial = uuid.uuid5(uuid.NAMESPACE_URL, f"medikristal:{PROJECT_VERSION}:{lock_digest}")
+    serial = uuid.uuid5(uuid.NAMESPACE_URL, f"klinik:{PROJECT_VERSION}:{lock_digest}")
     components = []
     refs = []
     for name, version, extras in requirements:
@@ -77,14 +77,14 @@ def build_payload(requirements: list[tuple[str, str, list[str]]]) -> dict:
             "version": version,
             "purl": ref,
             "properties": [
-                {"name": "medikristal:source", "value": "backend/requirements.lock"},
+                {"name": "klinik:source", "value": "backend/requirements.lock"},
             ],
         }
         if extras:
-            component["properties"].append({"name": "medikristal:extras", "value": ",".join(extras)})
+            component["properties"].append({"name": "klinik:extras", "value": ",".join(extras)})
         components.append(component)
         refs.append(ref)
-    app_ref = f"pkg:pypi/medikristal@{PROJECT_VERSION}"
+    app_ref = f"pkg:pypi/klinik@{PROJECT_VERSION}"
     return {
         "bomFormat": "CycloneDX",
         "specVersion": "1.5",
@@ -94,14 +94,14 @@ def build_payload(requirements: list[tuple[str, str, list[str]]]) -> dict:
             "component": {
                 "type": "application",
                 "bom-ref": app_ref,
-                "name": "medikristal",
+                "name": "klinik",
                 "version": PROJECT_VERSION,
                 "purl": app_ref,
             },
             "properties": [
-                {"name": "medikristal:requirements-lock-sha256", "value": lock_digest},
+                {"name": "klinik:requirements-lock-sha256", "value": lock_digest},
                 {
-                    "name": "medikristal:scope-note",
+                    "name": "klinik:scope-note",
                     "value": "Declared direct dependencies only; artifact hashes and licenses must come from the deployment wheelhouse/image attestation.",
                 },
             ],

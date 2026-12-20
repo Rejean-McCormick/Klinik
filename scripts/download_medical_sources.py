@@ -24,7 +24,7 @@ from xml.etree import ElementTree as ET
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_DESTINATION = ROOT.parent / "MediKristal-Donnees"
+DEFAULT_DESTINATION = Path(os.environ["KLINIK_MEDICAL_DATA_ROOT"]) if os.environ.get("KLINIK_MEDICAL_DATA_ROOT") else ROOT.parent / "medical-sources"
 CHUNK_SIZE = 1024 * 1024
 MAX_METADATA = 4 * CHUNK_SIZE
 INFOWAY = "https://terminologystandardsservice.ca"
@@ -132,7 +132,7 @@ OPENER = build_opener(HTTPSRedirects())
 
 def request(url: str, *, authorization: str | None = None, data: bytes | None = None):
     https_host(url)
-    req = Request(url, data=data, headers={"User-Agent": "MediKristal-MedicalSources/1.0"})
+    req = Request(url, data=data, headers={"User-Agent": "Klinik-MedicalSources/1.0"})
     if authorization:
         req.add_header("Authorization", authorization)
     return OPENER.open(req, timeout=60)
@@ -190,7 +190,7 @@ def resolve_source(source: str) -> tuple[tuple[Artifact, ...], str | None, str |
     if source in PUBLIC:
         return PUBLIC[source], None, None
     if source == "loinc":
-        user, password = credentials("MEDIKRISTAL_LOINC_USER", "MEDIKRISTAL_LOINC_PASSWORD")
+        user, password = credentials("KLINIK_LOINC_USER", "KLINIK_LOINC_PASSWORD")
         authorization = "Basic " + base64.b64encode(f"{user}:{password}".encode()).decode("ascii")
         artifact = Artifact(
             f"Loinc_{LOINC_VERSION}.zip",
@@ -201,7 +201,7 @@ def resolve_source(source: str) -> tuple[tuple[Artifact, ...], str | None, str |
         )
         return (artifact,), authorization, None
     if source in INFOWAY_FEEDS:
-        client, secret = credentials("MEDIKRISTAL_INFOWAY_CLIENT_ID", "MEDIKRISTAL_INFOWAY_CLIENT_SECRET")
+        client, secret = credentials("KLINIK_INFOWAY_CLIENT_ID", "KLINIK_INFOWAY_CLIENT_SECRET")
         feed = f"{INFOWAY}/syndication/alias/{INFOWAY_FEEDS[source]}/syndication.xml"
         artifact = infoway_artifact(source, read_metadata(feed))
         data = urlencode({"grant_type": "client_credentials", "client_id": client, "client_secret": secret}).encode()
@@ -212,7 +212,7 @@ def resolve_source(source: str) -> tuple[tuple[Artifact, ...], str | None, str |
         if not isinstance(token, str) or not re.fullmatch(r"[A-Za-z0-9._~+/=-]+", token):
             raise DownloadError("Jeton Inforoute absent ou non valide.")
         return (artifact,), f"Bearer {token}", None
-    (key,) = credentials("MEDIKRISTAL_UMLS_API_KEY")
+    (key,) = credentials("KLINIK_UMLS_API_KEY")
     artifact = Artifact(
         "RxNorm_full_11022026.zip", RXNORM_FULL, RXNORM_DOC, "2026-11-02",
         ("md5", "5c57b5f1ff41b268acdec38c412b8a9f"),
@@ -321,7 +321,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     root = args.dest.resolve()
     if root == ROOT or ROOT in root.parents:
-        parser.error("La destination doit être hors du dépôt MediKristal.")
+        parser.error("La destination doit être hors du dépôt Klinik.")
     if args.list:
         print(f"Destination : {root}")
         print(f"Lot public : {', '.join(PUBLIC)}")

@@ -1,10 +1,10 @@
-# MediKristal reference implementation
+# Klinik reference implementation
 
 ## Status
 
-This repository contains an **engineering reference software implementation** of the MediKristal 0.2.0 contract. It is designed to execute the repository's synthetic scenarios and serve as a foundation for real integrations.
+This repository contains an **engineering reference software implementation** of the Klinik 0.2.0 contract. It is designed to execute the repository's synthetic scenarios and serve as a foundation for real integrations.
 
-It is **not a clinically validated database**, is not an authorized medical device and must not be used to generate real clinical recommendations. The calculations provided use only the `urn:medikristal:synthetic` namespace and `engineering` intended_use.
+It is **not a clinically validated database**, is not an authorized medical device and must not be used to generate real clinical recommendations. The calculations provided use only the `urn:klinik:synthetic` namespace and `engineering` intended_use.
 
 ## Implemented scope
 
@@ -40,7 +40,7 @@ From the root:
 
 ```sh
 cp deploy/.env.example deploy/.env
-# Change MEDIKRISTAL_AUTH_SECRET and MEDIKRISTAL_DB_PASSWORD in deploy/.env.
+# Change KLINIK_AUTH_SECRET and KLINIK_DB_PASSWORD in deploy/.env.
 cd deploy
 docker compose up --build
 ```
@@ -55,25 +55,25 @@ With PostgreSQL available:
 python -m venv .venv
 . .venv/bin/activate
 pip install -r backend/requirements.lock
-export MEDIKRISTAL_DATABASE_URL='postgresql+psycopg://medikristal:motdepasse@localhost:5432/medikristal'
-export MEDIKRISTAL_AUTH_SECRET='une-cle-secrete-de-developpement-longue-de-plus-de-32-caracteres'
+export KLINIK_DATABASE_URL='postgresql+psycopg://klinik:motdepasse@localhost:5432/klinik'
+export KLINIK_AUTH_SECRET='une-cle-secrete-de-developpement-longue-de-plus-de-32-caracteres'
 cd backend
 alembic upgrade head
 cd ..
-PYTHONPATH=backend uvicorn medikristal.app:app --host 127.0.0.1 --port 8000
+PYTHONPATH=backend uvicorn klinik.app:app --host 127.0.0.1 --port 8000
 ```
 
 Create an explicit development token:
 
 ```sh
-MEDIKRISTAL_AUTH_SECRET="$MEDIKRISTAL_AUTH_SECRET" \
-PYTHONPATH=backend python -m medikristal.token_cli \
+KLINIK_AUTH_SECRET="$KLINIK_AUTH_SECRET" \
+PYTHONPATH=backend python -m klinik.token_cli \
   --tenant 00000000-0000-4000-8000-000000000001 \
   --principal dev \
   --permission '*'
 ```
 
-The special test token `test-all` is accepted only if `MEDIKRISTAL_ALLOW_TEST_TOKEN=1`; it is never enabled by the Docker production configuration.
+The special test token `test-all` is accepted only if `KLINIK_ALLOW_TEST_TOKEN=1`; it is never enabled by the Docker production configuration.
 
 ## Tests and validation
 
@@ -94,7 +94,7 @@ Tests use SQLite solely as an isolated and fast harness. Reference deployment st
 
 | Path | Role |
 | --- | --- |
-| `backend/medikristal/` | API, domain, persistence, auth, synthetic engine, worker |
+| `backend/klinik/` | API, domain, persistence, auth, synthetic engine, worker |
 | `backend/alembic/` | PostgreSQL migrations |
 | `frontend/` | Web interface without a build chain |
 | `deploy/` | Docker Compose |

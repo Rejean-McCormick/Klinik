@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import hashlib
 import pytest
 
-from medikristal import reference_projection as rp, corpus_bridges
+from klinik import reference_projection as rp, corpus_bridges
 from tests.conftest import signed_token
 
 SCRIPT=Path(__file__).resolve().parents[1]/"scripts/bridge_medical_corpora.py"
@@ -89,8 +89,8 @@ def test_inventory_only_does_not_create_native_artifacts(corp):
 
 def test_bridge_ui_api_is_read_only_and_denies_other_roles(corp,client,all_headers,tenant_two,monkeypatch):
     bridge.run(corp)
-    monkeypatch.setenv("MEDIKRISTAL_PUBLIC_INDEX",str(corp.index));monkeypatch.setenv("MEDIKRISTAL_REFERENCE_PROJECTION",str(corp.projection))
-    monkeypatch.setenv("MEDIKRISTAL_CORPUS_BRIDGE_ROOT",str(corp.output))
+    monkeypatch.setenv("KLINIK_PUBLIC_INDEX",str(corp.index));monkeypatch.setenv("KLINIK_REFERENCE_PROJECTION",str(corp.projection))
+    monkeypatch.setenv("KLINIK_CORPUS_BRIDGE_ROOT",str(corp.output))
     base="/api/v2/studio/corpus-bridges"
     r=client.get(base,headers=all_headers);assert r.status_code==200,r.text
     assert r.json()["scanned_rows"]==9 and not r.json()["clinical_admission"]

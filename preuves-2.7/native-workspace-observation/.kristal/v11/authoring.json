@@ -1,8 +1,0 @@
-{
-  "format": "kristal.authoring-v11-profile/1.0",
-  "semantic_profile": "kristal.semantic-identity/11.0",
-  "registry": "canon/domain/medikristal/identity-registry.json",
-  "graph": "canon/domain/medikristal/semantic-graph.json",
-  "crosswalk": "canon/domain/medikristal/external-crosswalk.json",
-  "catalog": "canon/domain/medikristal/dictionary-catalog.json"
-}

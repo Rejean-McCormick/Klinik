@@ -1,7 +1,7 @@
-# MediKristal — Architecture du système final
+# Klinik — Architecture du système final
 
 **Version du document** 2.0 · **Date** 27 novembre 2026 · **Statut** architecture cible proposée  
-**Point de départ** MediKristal 0.2.0, spécification 1.1. L’état observé et les vérifications sur la capture sont consignés dans [l’audit du 27 novembre](ETAT_2026-11-27.md).
+**Point de départ** Klinik 0.2.0, spécification 1.1. L’état observé et les vérifications sur la capture sont consignés dans [l’audit du 27 novembre](ETAT_2026-11-27.md).
 
 ## Parcours et rôles de la cible 2.0
 
@@ -11,7 +11,7 @@ Le Kristal **Hospital Ops** porte les procédures versionnées, leurs rôles, le
 
 ## Résultat attendu
 
-MediKristal réunit un référentiel médical gouverné et une application autonome d’orchestration des parcours. Une équipe peut installer un corpus admis, retrouver la source d’une assertion, évaluer un cas avec une version précise des connaissances, comparer des stratégies et suivre les actions approuvées jusqu’à leur résultat. Chercheurs et réviseurs disposent d’un circuit de contribution distinct. Une édition de savoir partageable peut alimenter un lecteur local ou une publication externe.
+Klinik réunit un référentiel médical gouverné et une application autonome d’orchestration des parcours. Une équipe peut installer un corpus admis, retrouver la source d’une assertion, évaluer un cas avec une version précise des connaissances, comparer des stratégies et suivre les actions approuvées jusqu’à leur résultat. Chercheurs et réviseurs disposent d’un circuit de contribution distinct. Une édition de savoir partageable peut alimenter un lecteur local ou une publication externe.
 
 L’installation de référence conserve un monolithe modulaire FastAPI, PostgreSQL, les migrations Alembic, un worker issu du même code et une interface Web. Une installation autonome utilise le même noyau. Les moteurs spécialisés, fournisseurs et systèmes partenaires se branchent par adaptateur lorsqu’un besoin et une preuve d’intégration le justifient.
 
@@ -32,9 +32,9 @@ flowchart TD
 
 | Domaine | Autorité d’écriture | Échange |
 | --- | --- | --- |
-| Savoir médical et modèles | MediKristal conserve sources, assertions, preuves, versions, décisions de revue et releases locales | Références immuables et exports bornés par les droits |
-| Dossier et évaluations | Le tenant MediKristal conserve les révisions du cas, les permissions et les traces calculées | Observations, résultats et commandes explicitement autorisés |
-| Ressources et opérations | MediKristal conserve les propositions, claims locaux et opérations. L’établissement confirme ses actes et ses réservations | Demande corrélée, état durable, reçu et réconciliation |
+| Savoir médical et modèles | Klinik conserve sources, assertions, preuves, versions, décisions de revue et releases locales | Références immuables et exports bornés par les droits |
+| Dossier et évaluations | Le tenant Klinik conserve les révisions du cas, les permissions et les traces calculées | Observations, résultats et commandes explicitement autorisés |
+| Ressources et opérations | Klinik conserve les propositions, claims locaux et opérations. L’établissement confirme ses actes et ses réservations | Demande corrélée, état durable, reçu et réconciliation |
 | Artefact Kristal | Le profil Framework adopté définit la forme et les identités. L’Authoring Kit gouverne le workspace qu’il possède | Artefact de savoir déclaratif avec profil, versions, empreintes et provenance |
 | Activation et diffusion | Le runtime propriétaire décide de l’activation de son paquet. UCKK possède ses représentations de diffusion | Soumission explicite et reçus par destination |
 | Qualification | LevelUpDiag examine une livraison précise. Les responsables désignés évaluent l’usage clinique et autorisent son déploiement | Preuves datées, liées à l’artefact et à l’environnement |
@@ -120,4 +120,4 @@ Restent à décider avec les propriétaires concernés : périmètre du premier 
 
 ## Documents sources
 
-La capture MediKristal du 27 novembre fournit les contrats 0.2.0, le code, les exemples et la matrice. Les choix de ce document s’appuient sur les [ADR existantes](20-decisions.md), les [lots de développement](19-delivery.md) et la frontière [FC-20 / FC-18](FINAL_SYSTEM_ENGINEERING_BOUNDARY.md). Les versions des satellites proviennent de leurs snapshots joints. Les références sont résumées dans le [chapitre d’intégration](14-integrations.md).
+La capture Klinik du 27 novembre fournit les contrats 0.2.0, le code, les exemples et la matrice. Les choix de ce document s’appuient sur les [ADR existantes](20-decisions.md), les [lots de développement](19-delivery.md) et la frontière [FC-20 / FC-18](FINAL_SYSTEM_ENGINEERING_BOUNDARY.md). Les versions des satellites proviennent de leurs snapshots joints. Les références sont résumées dans le [chapitre d’intégration](14-integrations.md).

@@ -1,14 +1,14 @@
 """Persistence and API boundary cases, to run with the locked Windows runtime."""
 from datetime import datetime, timezone, timedelta
 import pytest
-from medikristal import api, importers, synthetic
-from medikristal.config import load_settings
-from medikristal.db import ConfigurationState, Entity, SessionLocal
-from medikristal.errors import DomainError
-from medikristal.provider_budget import reserve_provider_budget, reconcile_provider_budget
-from medikristal.security import AuthContext
-from medikristal.store import create_entity, get_configuration
-from medikristal.worker import expire_holds_once
+from klinik import api, importers, synthetic
+from klinik.config import load_settings
+from klinik.db import ConfigurationState, Entity, SessionLocal
+from klinik.errors import DomainError
+from klinik.provider_budget import reserve_provider_budget, reconcile_provider_budget
+from klinik.security import AuthContext
+from klinik.store import create_entity, get_configuration
+from klinik.worker import expire_holds_once
 
 
 def test_invalid_csv_encoding_schema_and_required_fields():

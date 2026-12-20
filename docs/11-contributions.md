@@ -32,4 +32,4 @@ Le logiciel peut être développé sans experts déjà recrutés : définir rôl
 
 ## Intégration Orgo
 
-Le workflow local suffit hors écosystème. Si une installation délègue le suivi à Orgo, celui-ci possède ses tâches et cas de travail ; MediKristal conserve propositions et décisions de connaissance. Lier identifiants et reçus. Un `task_completed` externe n'est pas une reconnaissance clinique sans décision de révision structurée et politique satisfaite.
+Le workflow local suffit hors écosystème. Si une installation délègue le suivi à Orgo, celui-ci possède ses tâches et cas de travail ; Klinik conserve propositions et décisions de connaissance. Lier identifiants et reçus. Un `task_completed` externe n'est pas une reconnaissance clinique sans décision de révision structurée et politique satisfaite.

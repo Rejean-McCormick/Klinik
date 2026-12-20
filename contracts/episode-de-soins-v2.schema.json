@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:medikristal:schema:episode-de-soins:2.0",
+  "$id": "urn:klinik:schema:episode-de-soins:2.0",
   "title": "Projection privée d’un recueil et de son parcours unifié",
   "type": "object",
   "additionalProperties": false,
   "required": ["format", "visibility", "recipe", "primary_arketype", "supporting_arketypes", "episode", "observations", "timeline", "handoff", "workflow", "digest"],
   "properties": {
-    "format": {"const": "medikristal.episode-de-soins/2.0"},
+    "format": {"const": "klinik.episode-de-soins/2.0"},
     "visibility": {"const": "restricted"},
     "recipe": {"const": "dossier-medical"},
     "primary_arketype": {"const": "ARK-19"},
@@ -40,7 +40,7 @@
           "intensity": {"type": ["integer", "null"], "minimum": 1, "maximum": 4},
           "label": {"type": "string"}, "region_label": {"type": ["string", "null"]},
           "qualifier_label": {"type": ["string", "null"]}, "origin": {"const": "reported"},
-          "scale": {"const": "medikristal.reported-intensity/1.0"}, "catalog_version": {"type": "string"},
+          "scale": {"const": "klinik.reported-intensity/1.0"}, "catalog_version": {"type": "string"},
           "intensity_label": {"type": ["string", "null"]}
         }
       }

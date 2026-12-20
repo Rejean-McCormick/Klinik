@@ -2,7 +2,7 @@
 
 ## Klinik orientation
 
-Read [docs/KLINIK.md](docs/KLINIK.md) and [docs/PATHOS_INTEGRATION.md](docs/PATHOS_INTEGRATION.md) before any change. Pathos (formerly Kristal Pathologie) is external and read-only; the available candidate releases are private pending admission and publication. Never publish patient data to this reference. Historical identifiers remain stable until a documented migration. The cumulative prototype accepts fictional packages only.
+Read [docs/KLINIK.md](docs/KLINIK.md) and [docs/PATHOS_INTEGRATION.md](docs/PATHOS_INTEGRATION.md) before any change. Pathos (formerly Kristal Pathologie) is external and read-only; the available candidate releases are private pending admission and publication. Never publish patient data to this reference. Klinik owns its current technical namespace; use explicit source and workspace paths. The cumulative prototype accepts fictional packages only.
 
 ## Mission
 
@@ -14,7 +14,7 @@ Progressively implement the platform specified in this repository. The user writ
 2. Declare the actual implementation scope, migrations and associated tests.
 3. Keep one owner per state; no direct writes to another product's tables.
 4. No subscription, network, LLM, provider account or kOA required for the offline profile.
-5. Never invent prevalence, sensitivity, specificity, dosage, emergency thresholds, recognition authorities or official clinical codes. Fixtures use `urn:medikristal:synthetic`.
+5. Never invent prevalence, sensitivity, specificity, dosage, emergency thresholds, recognition authorities or official clinical codes. Fixtures use `urn:klinik:synthetic`.
 6. Do not convert similarity, extraction confidence or LLM confidence into clinical probability.
 7. Implement insufficient, unknown, contradictory and uncovered states. Do not replace them with simulated positive results.
 8. Prohibit automatic clinical promotion of contributions or generated content.
@@ -51,4 +51,4 @@ Before changing release/diagnostic claims, review `docs/FINAL_SYSTEM_ENGINEERING
 
 ## Consolidation decision
 
-Klinik is the only active application. Read docs/CONSOLIDATION.md before changes. The legacy MediKristal technical namespace stays compatible. Do not establish a second canon or admit medical data. Keep all legacy data and histories until local qualification and dependency migration are verified.
+Klinik is the only active application. Read docs/CONSOLIDATION.md before changes. Use the current Klinik technical namespace. Do not establish a second canon or admit medical data. Do not delete or alter private data, external immutable receipts or source archives.

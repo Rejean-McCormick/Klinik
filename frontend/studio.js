@@ -2,7 +2,7 @@
 const $ = id => document.getElementById(id);
 const PREFIX = "/api/v2/studio";
 let overview, selected, requestSeq = 0, refOffset = null, refCriteria = null, refSeq = 0;
-const tokenKey = "medikristalEpisodeToken";
+const tokenKey = "klinikEpisodeToken";
 const text = (tag, value, cls) => {const e=document.createElement(tag);e.textContent=String(value ?? "—");if(cls)e.className=cls;return e;};
 const empty = (id, message) => $(id).replaceChildren(text("p",message,"subtle"));
 function notice(message,error=false){$("notice").textContent=message;$("notice").className=error?"notice-error":"";}
@@ -59,7 +59,7 @@ $("search").addEventListener("submit",e=>{e.preventDefault();loadKnowledge();});
 $("release").addEventListener("change",loadKnowledge);$("locale").addEventListener("change",loadKnowledge);
 $("login").addEventListener("submit",e=>{e.preventDefault();clearReviewContext();sessionStorage.setItem(tokenKey,$("token").value.trim());$("token").value="";init();});
 $("logout").addEventListener("click",()=>{clearReviewContext();requestSeq++;refSeq++;projectionSeq++;$("projection-more").hidden=true;sessionStorage.removeItem(tokenKey);for(const id of ["metrics","concepts","relations","evidence","models","fixtures","ref-results","projection-results","projection-metrics"])$(id).replaceChildren();init();});
-$("export").addEventListener("click",async()=>{try{const data=await api("/exchange",{release:selected});const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="medikristal-engineering-exchange.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notice("Échange local préparé · aucune conformité externe revendiquée.");}catch(err){notice(err.message,true);}});
+$("export").addEventListener("click",async()=>{try{const data=await api("/exchange",{release:selected});const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="klinik-engineering-exchange.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notice("Échange local préparé · aucune conformité externe revendiquée.");}catch(err){notice(err.message,true);}});
 async function searchReference(next=false){
   const seq=++refSeq;$("ref-more").hidden=true;
   if(!next){refCriteria={q:$("ref-query").value.trim(),source:$("ref-source").value};if(!refCriteria.source)delete refCriteria.source;refOffset=0;}
@@ -132,7 +132,7 @@ $("native-export").addEventListener("click",async()=>{
     const token=sessionStorage.getItem(tokenKey);
     const res=await fetch(PREFIX+"/native-candidate?"+new URLSearchParams({release:selected,lexical:"true"}),{headers:token?{Authorization:"Bearer "+token}:{},cache:"no-store"});
     if(!res.ok){const d=await res.json();throw Error(d.message||d.code||"Export impossible");}
-    const url=URL.createObjectURL(await res.blob());const a=document.createElement("a");a.href=url;a.download="medikristal-v11-candidate.zip";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    const url=URL.createObjectURL(await res.blob());const a=document.createElement("a");a.href=url;a.download="klinik-v11-candidate.zip";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
     notice("Candidat v11 préparé · non enregistré · non admis cliniquement.");
   }catch(err){notice(err.message,true);}
 });

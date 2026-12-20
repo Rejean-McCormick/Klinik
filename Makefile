@@ -16,13 +16,13 @@ test:
 	PYTHONPATH="$(CURDIR)/backend:$(CURDIR)" pytest -q
 
 run:
-	PYTHONPATH="$(CURDIR)/backend" uvicorn medikristal.app:app --host 0.0.0.0 --port 8000 --reload
+	PYTHONPATH="$(CURDIR)/backend" uvicorn klinik.app:app --host 0.0.0.0 --port 8000 --reload
 
 worker:
-	PYTHONPATH="$(CURDIR)/backend" $(PYTHON) -m medikristal.worker
+	PYTHONPATH="$(CURDIR)/backend" $(PYTHON) -m klinik.worker
 
 migrate:
 	cd backend && alembic upgrade head
 
 token:
-	@echo 'Example: MEDIKRISTAL_AUTH_SECRET=... PYTHONPATH=backend python -m medikristal.token_cli --tenant <uuid> --principal dev --permission "*"'
+	@echo 'Example: KLINIK_AUTH_SECRET=... PYTHONPATH=backend python -m klinik.token_cli --tenant <uuid> --principal dev --permission "*"'

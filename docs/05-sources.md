@@ -43,4 +43,4 @@ Le paquet gratuit initial peut contenir schémas, moteur et fixtures synthétiqu
 
 ## Qualité d'import
 
-Rapport : enregistrements lus/importés/quarantinés/rejetés, mappings absents, unités ambiguës, duplications, dépréciations, assertions contradictoires, comparaison de version et éléments impactés. La validation d'une source officielle ne valide pas automatiquement une interprétation créée par MediKristal.
+Rapport : enregistrements lus/importés/quarantinés/rejetés, mappings absents, unités ambiguës, duplications, dépréciations, assertions contradictoires, comparaison de version et éléments impactés. La validation d'une source officielle ne valide pas automatiquement une interprétation créée par Klinik.

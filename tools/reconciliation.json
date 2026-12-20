@@ -1,8 +1,8 @@
 {
-  "format": "medikristal.source-reconciliation/1",
+  "format": "klinik.source-reconciliation/1",
   "scope": "local engineering inventory, no equivalence, admission, deletion or publication",
   "index_sha256": "09bebea04d8da9e192a1f03ec64da17e3a93900a557ac7ba9795330d3d9b90e0",
-  "projection_sha256": "50b189b17be7aca2c751b6520f80a66f9778f0b455f87e9719cb080d6991f953",
+  "projection_sha256": "b2000cfefbf4fa55393f2ab4a452b40c7783968b6414d857bda1d8152518dcb5",
   "pathos_databases": {
     "pathos_medical": {
       "sha256": "adae4f223ed709742163f680dda521ef41695c26f02e030aceefff8c15ff608d",
@@ -28,7 +28,7 @@
       "HPOA": 286651,
       "Orphanet": 116664
     },
-    "medikristal_projection_occurrences": 1526958,
+    "klinik_projection_occurrences": 1526958,
     "orphanet_projection_fr_en": {
       "legacy-index/en_product4.xml": 116664,
       "legacy-index/fr_product4.xml": 116664
@@ -40,60 +40,60 @@
     {
       "sha256": "e89dc3e303c5372b101059b273cb96230d957a37ca760440b85db6a2e3575737",
       "bytes": 1508674,
-      "origin": "MediKristal-Donnees",
+      "origin": "medical-sources",
       "source": "dpd",
       "filename": "allfiles.zip",
       "relative_path": "dpd/allfiles.zip/e89dc3e303c5372b101059b273cb96230d957a37ca760440b85db6a2e3575737/allfiles.zip",
       "consumers": [
-        "medikristal-reference"
+        "klinik-reference"
       ],
-      "disposition": "medikristal_only"
+      "disposition": "klinik_only"
     },
     {
       "sha256": "8b95c9313e6bc61828c865c7b4cf2a4dc4aa655f019401e013795893c9cc3a43",
       "bytes": 369402,
-      "origin": "MediKristal-Donnees",
+      "origin": "medical-sources",
       "source": "dpd",
       "filename": "allfiles_ap.zip",
       "relative_path": "dpd/allfiles_ap.zip/8b95c9313e6bc61828c865c7b4cf2a4dc4aa655f019401e013795893c9cc3a43/allfiles_ap.zip",
       "consumers": [
-        "medikristal-reference"
+        "klinik-reference"
       ],
-      "disposition": "medikristal_only"
+      "disposition": "klinik_only"
     },
     {
       "sha256": "080b267ac7cc0c3e2e5c9d6dd1ef3c6edea406eb6be0b09d4d92fdbfa35ac0bf",
       "bytes": 5603318,
-      "origin": "MediKristal-Donnees",
+      "origin": "medical-sources",
       "source": "dpd",
       "filename": "allfiles_ia.zip",
       "relative_path": "dpd/allfiles_ia.zip/080b267ac7cc0c3e2e5c9d6dd1ef3c6edea406eb6be0b09d4d92fdbfa35ac0bf/allfiles_ia.zip",
       "consumers": [
-        "medikristal-reference"
+        "klinik-reference"
       ],
-      "disposition": "medikristal_only"
+      "disposition": "klinik_only"
     },
     {
       "sha256": "1cd881bc3e9ccec598d75b619feed3834d63c372e8b8ad71b869e454d9483d95",
       "bytes": 315297,
-      "origin": "MediKristal-Donnees",
+      "origin": "medical-sources",
       "source": "dpd",
       "filename": "allfiles_dr.zip",
       "relative_path": "dpd/allfiles_dr.zip/1cd881bc3e9ccec598d75b619feed3834d63c372e8b8ad71b869e454d9483d95/allfiles_dr.zip",
       "consumers": [
-        "medikristal-reference"
+        "klinik-reference"
       ],
-      "disposition": "medikristal_only"
+      "disposition": "klinik_only"
     },
     {
       "sha256": "93dace952fcb3ec4728818857f6ba76bc2d5312f4d83266519b8694b8e798f22",
       "bytes": 10863613,
-      "origin": "MediKristal-Donnees",
+      "origin": "medical-sources",
       "source": "hpo",
       "filename": "hp.obo",
       "relative_path": "hpo/hp.obo/93dace952fcb3ec4728818857f6ba76bc2d5312f4d83266519b8694b8e798f22/hp.obo",
       "consumers": [
-        "medikristal-reference",
+        "klinik-reference",
         "pathos-disease-intake"
       ],
       "disposition": "shared_exact_source"
@@ -101,12 +101,12 @@
     {
       "sha256": "e89aa39c8f97bf5a52c5d160f9250a603681d630ade8ec2679d84ac5aece1f72",
       "bytes": 35816037,
-      "origin": "MediKristal-Donnees",
+      "origin": "medical-sources",
       "source": "hpo",
       "filename": "phenotype.hpoa",
       "relative_path": "hpo/phenotype.hpoa/e89aa39c8f97bf5a52c5d160f9250a603681d630ade8ec2679d84ac5aece1f72/phenotype.hpoa",
       "consumers": [
-        "medikristal-reference",
+        "klinik-reference",
         "pathos-disease-intake"
       ],
       "disposition": "shared_exact_source"
@@ -114,12 +114,12 @@
     {
       "sha256": "c5c7c4a07ad007892a642afd1599314f303eac5dcee89c1d1e315fcf64fa2f0f",
       "bytes": 4979802,
-      "origin": "MediKristal-Donnees",
+      "origin": "medical-sources",
       "source": "cim-11",
       "filename": "SimpleTabulation-ICD-11-MMS-fr.zip",
       "relative_path": "cim-11/SimpleTabulation-ICD-11-MMS-fr.zip/c5c7c4a07ad007892a642afd1599314f303eac5dcee89c1d1e315fcf64fa2f0f/SimpleTabulation-ICD-11-MMS-fr.zip",
       "consumers": [
-        "medikristal-reference",
+        "klinik-reference",
         "pathos-disease-intake"
       ],
       "disposition": "shared_exact_source"
@@ -127,12 +127,12 @@
     {
       "sha256": "f1356588f40953a83e3af2b662deab47c5e269f944d1ea4ed0cfeb2007c7cd39",
       "bytes": 4214980,
-      "origin": "MediKristal-Donnees",
+      "origin": "medical-sources",
       "source": "cim-11",
       "filename": "SimpleTabulation-ICD-11-MMS-en.zip",
       "relative_path": "cim-11/SimpleTabulation-ICD-11-MMS-en.zip/f1356588f40953a83e3af2b662deab47c5e269f944d1ea4ed0cfeb2007c7cd39/SimpleTabulation-ICD-11-MMS-en.zip",
       "consumers": [
-        "medikristal-reference",
+        "klinik-reference",
         "pathos-disease-intake"
       ],
       "disposition": "shared_exact_source"
@@ -140,12 +140,12 @@
     {
       "sha256": "526123718342e00b1905b79ed9de265a9fc51fc8bbe57a7e3852100f65fb4bd8",
       "bytes": 47999029,
-      "origin": "MediKristal-Donnees",
+      "origin": "medical-sources",
       "source": "orphadata",
       "filename": "fr_product4.xml",
       "relative_path": "orphadata/fr_product4.xml/526123718342e00b1905b79ed9de265a9fc51fc8bbe57a7e3852100f65fb4bd8/fr_product4.xml",
       "consumers": [
-        "medikristal-reference",
+        "klinik-reference",
         "pathos-disease-intake"
       ],
       "disposition": "shared_exact_source"
@@ -153,12 +153,12 @@
     {
       "sha256": "4f44e8a61201399911aa1ba44a293c0ccaa5ce11272c47d40862255cb72f6b32",
       "bytes": 47893357,
-      "origin": "MediKristal-Donnees",
+      "origin": "medical-sources",
       "source": "orphadata",
       "filename": "en_product4.xml",
       "relative_path": "orphadata/en_product4.xml/4f44e8a61201399911aa1ba44a293c0ccaa5ce11272c47d40862255cb72f6b32/en_product4.xml",
       "consumers": [
-        "medikristal-reference",
+        "klinik-reference",
         "pathos-disease-intake"
       ],
       "disposition": "shared_exact_source"
@@ -166,14 +166,14 @@
     {
       "sha256": "c742a6c4b2995194aa3479400e08a7c1ad707178bfc80fe9c8cd7afa693ae987",
       "bytes": 75032750,
-      "origin": "MediKristal-Donnees",
+      "origin": "medical-sources",
       "source": "rxnorm",
       "filename": "RxNorm_full_prescribe_11022026.zip",
       "relative_path": "rxnorm/RxNorm_full_prescribe_11022026.zip/c742a6c4b2995194aa3479400e08a7c1ad707178bfc80fe9c8cd7afa693ae987/RxNorm_full_prescribe_11022026.zip",
       "consumers": [
-        "medikristal-reference"
+        "klinik-reference"
       ],
-      "disposition": "medikristal_only"
+      "disposition": "klinik_only"
     },
     {
       "sha256": "dbd44dd0fa449bb854f155ad61f52e6d289ad086d47a806c915979813d671030",
@@ -714,14 +714,14 @@
   ],
   "owners": {
     "original_sources": "existing data directories, content addressed",
-    "native_reference": "MediKristal 2.9 five native source bridges; candidate only",
+    "native_reference": "Klinik 2.9 five native source bridges; candidate only",
     "medical_evidence": "Pathos Medical 02 read model and source locators in Staging 01",
     "procedures": "Kristal Hospital Ops, documentary only",
     "reasoning": "Klinik pure cumulative engine, synthetic only",
-    "case_and_execution": "MediKristal episode with existing revision and authorization contracts"
+    "case_and_execution": "Klinik episode with existing revision and authorization contracts"
   },
   "limitations": [
-    "Original MediKristal index and 56 raw source paths not accessible here; compare exact local file bytes with verifier.",
+    "Original Klinik index and 56 raw source paths not accessible here; compare exact local file bytes with verifier.",
     "Source hashes prove byte identity, not clinical equivalence or independence.",
     "Shared source representations must not be summed as independent evidence."
   ]

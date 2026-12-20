@@ -6,7 +6,7 @@
       "name": "fastapi",
       "properties": [
         {
-          "name": "medikristal:source",
+          "name": "klinik:source",
           "value": "backend/requirements.lock"
         }
       ],
@@ -19,7 +19,7 @@
       "name": "pydantic",
       "properties": [
         {
-          "name": "medikristal:source",
+          "name": "klinik:source",
           "value": "backend/requirements.lock"
         }
       ],
@@ -32,7 +32,7 @@
       "name": "sqlalchemy",
       "properties": [
         {
-          "name": "medikristal:source",
+          "name": "klinik:source",
           "value": "backend/requirements.lock"
         }
       ],
@@ -45,7 +45,7 @@
       "name": "alembic",
       "properties": [
         {
-          "name": "medikristal:source",
+          "name": "klinik:source",
           "value": "backend/requirements.lock"
         }
       ],
@@ -58,7 +58,7 @@
       "name": "uvicorn",
       "properties": [
         {
-          "name": "medikristal:source",
+          "name": "klinik:source",
           "value": "backend/requirements.lock"
         }
       ],
@@ -71,7 +71,7 @@
       "name": "orjson",
       "properties": [
         {
-          "name": "medikristal:source",
+          "name": "klinik:source",
           "value": "backend/requirements.lock"
         }
       ],
@@ -84,7 +84,7 @@
       "name": "jsonschema",
       "properties": [
         {
-          "name": "medikristal:source",
+          "name": "klinik:source",
           "value": "backend/requirements.lock"
         }
       ],
@@ -97,11 +97,11 @@
       "name": "psycopg",
       "properties": [
         {
-          "name": "medikristal:source",
+          "name": "klinik:source",
           "value": "backend/requirements.lock"
         },
         {
-          "name": "medikristal:extras",
+          "name": "klinik:extras",
           "value": "binary"
         }
       ],
@@ -122,29 +122,29 @@
         "pkg:pypi/jsonschema@4.26.0",
         "pkg:pypi/psycopg@3.3.6"
       ],
-      "ref": "pkg:pypi/medikristal@2.9.1rc1"
+      "ref": "pkg:pypi/klinik@2.9.1rc1"
     }
   ],
   "metadata": {
     "component": {
-      "bom-ref": "pkg:pypi/medikristal@2.9.1rc1",
-      "name": "medikristal",
-      "purl": "pkg:pypi/medikristal@2.9.1rc1",
+      "bom-ref": "pkg:pypi/klinik@2.9.1rc1",
+      "name": "klinik",
+      "purl": "pkg:pypi/klinik@2.9.1rc1",
       "type": "application",
       "version": "2.9.1rc1"
     },
     "properties": [
       {
-        "name": "medikristal:requirements-lock-sha256",
+        "name": "klinik:requirements-lock-sha256",
         "value": "7ea1e963a4241142506d9fd23b36f60129d20fa2a811d641d23c04746f74bc18"
       },
       {
-        "name": "medikristal:scope-note",
+        "name": "klinik:scope-note",
         "value": "Declared direct dependencies only; artifact hashes and licenses must come from the deployment wheelhouse/image attestation."
       }
     ]
   },
-  "serialNumber": "urn:uuid:1c31d73d-b32c-569a-9afc-2240374a644e",
+  "serialNumber": "urn:uuid:5d89ade8-52d2-5dff-8970-6f34a608d433",
   "specVersion": "1.5",
   "version": 1
 }

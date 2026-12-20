@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from medikristal.pathology_overlay import project
+from klinik.pathology_overlay import project
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

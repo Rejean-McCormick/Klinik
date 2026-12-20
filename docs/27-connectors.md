@@ -2,7 +2,7 @@
 
 ## Socle disponible sur le poste Windows
 
-Les outils [d’acquisition](TELECHARGER_SOURCES_MEDICALES.md) et [d’indexation](IMPORTER_REFERENTIELS_PUBLICS.md) travaillent dans le dossier frère `MediKristal-Donnees`. L’index de lecture vérifie les reçus et SHA-256. Il conserve les champs des tables retenues et les provenances. Les classeurs officiels de la CIM-11 servent à lire correctement les notes multilignes. Le résultat a été [vérifié sur les 11 fichiers publics](ETAT_2026-11-27.md#vérification-des-référentiels-sur-le-poste-windows).
+Les outils [d’acquisition](TELECHARGER_SOURCES_MEDICALES.md) et [d’indexation](IMPORTER_REFERENTIELS_PUBLICS.md) travaillent dans le dossier frère `medical-sources`. L’index de lecture vérifie les reçus et SHA-256. Il conserve les champs des tables retenues et les provenances. Les classeurs officiels de la CIM-11 servent à lire correctement les notes multilignes. Le résultat a été [vérifié sur les 11 fichiers publics](ETAT_2026-11-27.md#vérification-des-référentiels-sur-le-poste-windows).
 
 Le pipeline ci-dessous décrit l’import applicatif gouverné. Il comprend des décisions d’admission et des droits propres à chaque source. L’index local fournit une entrée à la consultation et aux futurs mappings.
 
@@ -58,7 +58,7 @@ Le destinataire d’un ordre confirme la réception puis son état d’exécutio
 
 ### Catalogue local : capacités et prix
 
-Premier profil détenu par MediKristal : CSV UTF-8 avec en-têtes `site_external_id,procedure_system,procedure_code,procedure_version,resource_external_id,duration_minutes,capacity`. Prix et calendriers utilisent des fichiers séparés pour éviter de les confondre avec l’acte. Le fichier de prix contient `capability_external_id,amount_minor,currency,kind,perspective,valid_from,valid_until`. Le profil exige une table de correspondance des identifiants externes vers les UUID locaux.
+Premier profil détenu par Klinik : CSV UTF-8 avec en-têtes `site_external_id,procedure_system,procedure_code,procedure_version,resource_external_id,duration_minutes,capacity`. Prix et calendriers utilisent des fichiers séparés pour éviter de les confondre avec l’acte. Le fichier de prix contient `capability_external_id,amount_minor,currency,kind,perspective,valid_from,valid_until`. Le profil exige une table de correspondance des identifiants externes vers les UUID locaux.
 
 Import en deux phases : prévisualiser les créations/modifications/rejets, puis confirmer avec le digest de ce diff. Une ligne ambiguë ne modifie rien. Une ressource absente d’un fichier n’est pas supprimée. Une fermeture de capacité est une opération explicite ; les réservations existantes sont analysées avant application. Les prix sont de nouvelles versions, jamais une réécriture des coûts historiques.
 
@@ -73,4 +73,4 @@ SNOMED CT/CA, pCLOCD, CCDD, DPD, Orphadata, classifications, recommandations et 
 - [Fichiers RxNorm](https://www.nlm.nih.gov/research/umls/rxnorm/docs/rxnormfiles.html) et [contenu prescriptible](https://www.nlm.nih.gov/research/umls/rxnorm/docs/prescribe.html).
 - [FHIR R4 ServiceRequest](https://hl7.org/fhir/R4/servicerequest.html).
 
-Ces références justifient les formats externes ; les états, profils CSV locaux et choix d’orchestration ci-dessus sont des décisions MediKristal. Les conditions d’accès doivent être vérifiées pour la version réellement installée.
+Ces références justifient les formats externes ; les états, profils CSV locaux et choix d’orchestration ci-dessus sont des décisions Klinik. Les conditions d’accès doivent être vérifiées pour la version réellement installée.

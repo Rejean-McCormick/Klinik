@@ -6,12 +6,12 @@ Les exigences produit viennent de la conversation fournie : tous publics, cas co
 
 ## Snapshots consultés
 
-- `Code_snapshot_MediKristal.zip` : README, document fondateur, sources d'information.
+- `Code_snapshot_Klinik.zip` : README, document fondateur, sources d'information.
 - `Code_snapshot_kOA_Digital_Ecosystem(5).zip` : composants, autorité et contrats de septembre 2026.
 - `Code_snapshot_kristal-framework(7).zip` et `Code_snapshot_Kristal.zip` : schemas v5, release rc.2, référence et documentation.
 - `Code_snapshot_Konnaxion(20260922-111642).zip` : README, AGENTS, autorité documentaire et frontières.
 
-Les fichiers originaux ne sont pas modifiés. `source-snapshots.json` fournit leurs empreintes calculées. Les anciens textes contiennent exemples conceptuels et divergences ; voir chapitre 14. Aucun code Orgo/Koali/kOA-Linux complet n'a été fourni, aucune qualification MediKristal n'est inférée.
+Les fichiers originaux ne sont pas modifiés. `source-snapshots.json` fournit leurs empreintes calculées. Les anciens textes contiennent exemples conceptuels et divergences ; voir chapitre 14. Aucun code Orgo/Koali/kOA-Linux complet n'a été fourni, aucune qualification Klinik n'est inférée.
 
 ## Sources externes primaires consultées
 
@@ -53,4 +53,4 @@ Les licences citées sont celles déclarées dans les dépôts consultés. Épin
 
 ## Limite des recherches
 
-La recherche n'établit pas l'absence mondiale d'un produit similaire, ni la conformance des composants à tous les besoins MediKristal. Aucun pourcentage de code « déjà fait » n'est affirmé. L'intégration et la maintenance doivent être mesurées par prototype.
+La recherche n'établit pas l'absence mondiale d'un produit similaire, ni la conformance des composants à tous les besoins Klinik. Aucun pourcentage de code « déjà fait » n'est affirmé. L'intégration et la maintenance doivent être mesurées par prototype.

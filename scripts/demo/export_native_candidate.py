@@ -4,8 +4,8 @@ import argparse
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"backend"))
-from medikristal import knowledge, synthetic as syn
-from medikristal.native_candidate import candidate
+from klinik import knowledge, synthetic as syn
+from klinik.native_candidate import candidate
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out",required=True,type=Path)

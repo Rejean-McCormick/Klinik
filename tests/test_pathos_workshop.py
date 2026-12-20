@@ -1,8 +1,8 @@
 """Development-only Pathos workshop; real source evidence with fictional inputs."""
 import os
 import pytest
-from medikristal import pathos_workshop as w
-from medikristal.pathos_adapter import PathosUnavailable
+from klinik import pathos_workshop as w
+from klinik.pathos_adapter import PathosUnavailable
 from tests.conftest import signed_token
 
 URL='/api/v2/pathos-workshop/project'
@@ -17,8 +17,8 @@ def real_port():
 @pytest.fixture
 def enabled(monkeypatch):
     monkeypatch.setenv('KLINIK_PATHOS_WORKSHOP','1')
-    monkeypatch.setenv('MEDIKRISTAL_LOCAL_EPISODE_DEMO','1')
-    monkeypatch.setenv('MEDIKRISTAL_ENV','test')
+    monkeypatch.setenv('KLINIK_LOCAL_EPISODE_DEMO','1')
+    monkeypatch.setenv('KLINIK_ENV','test')
     return {'Authorization':'Bearer '+signed_token('t','reviewer',['pathos:review'])}
 
 
@@ -34,8 +34,8 @@ def test_access_controls(client, enabled, monkeypatch):
     assert client.post(URL,json={'states':STATES}).status_code==401
     token=signed_token('t','other',['case:read'])
     assert client.post(URL,json={'states':STATES},headers={'Authorization':'Bearer '+token}).status_code==403
-    monkeypatch.setenv('MEDIKRISTAL_ENV','production')
-    monkeypatch.setenv('MEDIKRISTAL_LOCAL_EPISODE_DEMO','0')
+    monkeypatch.setenv('KLINIK_ENV','production')
+    monkeypatch.setenv('KLINIK_LOCAL_EPISODE_DEMO','0')
     assert client.get('/pathos-workshop').status_code==404
 
 
@@ -78,7 +78,7 @@ def test_replay_and_unknown(real_port):
 
 
 def test_full_annotated_universe(real_port):
-    from medikristal.pathos_adapter import Observation
+    from klinik.pathos_adapter import Observation
     x=real_port.evaluate([Observation('HP:0000246','present'),Observation('HP:0000365','absent')])
     assert x['retained']==12880 and x['excluded']==0
     assert x['universe_kind']=='annotated_source_keys_not_exhaustive'
@@ -105,7 +105,7 @@ def test_full_corpus_pagination_and_focus(client, enabled, real_port):
 
 def test_isolated_host_exposes_no_patient_api(enabled, real_port):
     from fastapi.testclient import TestClient
-    from medikristal.pathos_workshop_host import app
+    from klinik.pathos_workshop_host import app
     with TestClient(app) as c:
         assert c.get('/pathos-workshop').status_code==200
         assert c.get('/konstellation-layout.mjs').status_code==200

@@ -6,7 +6,7 @@ Lorsque des examens sont proposés, choisir une option disponible. L’écran se
 
 ## Contrat et périmètre
 
-Le graphe de simulation figure dans `backend/medikristal/episode_pathway.json`. Le serveur valide sa structure au chargement et épingle le paquet exact à l’épisode. Aucun changement de schéma SQL n’est requis. Les épisodes existants conservent leur version. L’API d’ouverture sous `/api/v2` prend un `reason_code` facultatif et des `initial_observations` lorsque le motif est renseigné.
+Le graphe de simulation figure dans `backend/klinik/episode_pathway.json`. Le serveur valide sa structure au chargement et épingle le paquet exact à l’épisode. Aucun changement de schéma SQL n’est requis. Les épisodes existants conservent leur version. L’API d’ouverture sous `/api/v2` prend un `reason_code` facultatif et des `initial_observations` lorsque le motif est renseigné.
 
 ```json
 {"title":"Épisode de simulation","reason_code":"general","initial_observations":{"alarm":"absent"}}

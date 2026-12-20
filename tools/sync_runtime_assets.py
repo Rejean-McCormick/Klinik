@@ -6,7 +6,7 @@ import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEST = ROOT / "backend" / "medikristal" / "_assets"
+DEST = ROOT / "backend" / "klinik" / "_assets"
 
 
 def sync_file(source: Path, destination: Path) -> None:

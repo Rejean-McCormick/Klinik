@@ -6,10 +6,10 @@ import sys,argparse,json,hashlib
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--root",type=Path,required=True);p.add_argument("--output",type=Path,required=True);a=p.parse_args()
-    data=json.loads((Path(__file__).resolve().parents[1]/"docs/consolidation-lineage.json").read_text(encoding="utf-8"))
+    data=json.loads((Path(__file__).resolve().parents[1]/"manifest.json").read_text(encoding="utf-8"))
     states=[]
-    for r in data["entries"]:
-        h=r["klinik_sha256"]
+    for r in data["files"]:
+        h=r["sha256"]
         if h is None:continue
         path=a.root/r["path"]
         # Check specifically known source files; never enumerate or read patient content.

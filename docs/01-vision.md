@@ -2,7 +2,7 @@
 
 ## Définition
 
-MediKristal transforme des sources médicales hétérogènes en connaissances reliées et traçables, utilisables pour évaluer un cas, choisir les informations supplémentaires utiles, proposer des options de prise en charge et coordonner leur réalisation. Il expose chaque niveau utile à des applications externes. Il est indépendant de kOA tout en étant compatible avec ses frontières d'autorité.
+Klinik transforme des sources médicales hétérogènes en connaissances reliées et traçables, utilisables pour évaluer un cas, choisir les informations supplémentaires utiles, proposer des options de prise en charge et coordonner leur réalisation. Il expose chaque niveau utile à des applications externes. Il est indépendant de kOA tout en étant compatible avec ses frontières d'autorité.
 
 Le produit cible la pratique concrète : accueil d'urgence, clinique, établissement, contexte à ressources limitées et accès patient. Recherche et simulation sont des outils de contribution et de qualification, non une limitation de la vocation du produit. L'absence actuelle de partenaire ou données autorisées est un état du projet ; elle empêche d'affirmer une validation clinique, pas d'implémenter les contrats.
 
@@ -24,7 +24,7 @@ Les mots DOIT, NE DOIT PAS et DEVRAIT expriment une obligation, une interdiction
 | MK-010 | Ressources réelles | Une réservation exige confirmation du propriétaire |
 | MK-011 | Traitements couverts architecturalement | Options et contrôles séparés de la prescription et administration |
 | MK-012 | Contributions scientifiques | Révision, comparaison, publication et retrait sont traçables |
-| MK-013 | Interopérabilité | API MediKristal et adaptateurs standards documentés |
+| MK-013 | Interopérabilité | API Klinik et adaptateurs standards documentés |
 | MK-014 | Compatibilité Kristal | Export de connaissance conforme au schéma externe épinglé |
 | MK-015 | Confidentialité | Cloisonnement tenant/cas, permissions et minimisation |
 | MK-016 | Reproductibilité | Entrées, versions, contexte de temps et moteur permettent le rejeu |
@@ -41,11 +41,11 @@ Les mots DOIT, NE DOIT PAS et DEVRAIT expriment une obligation, une interdiction
 
 Le parcours comprend identité/pseudonyme, consentements et droits, collecte des symptômes, contexte, observations, hypothèses, urgences reconnues par protocoles admis, probabilités lorsque justifiables, actions possibles, comparaison de stratégies, disponibilité, demandes, réservations, prélèvements, résultats, réévaluation, options thérapeutiques, suivi et clôture. L'explication et la provenance traversent toute la chaîne.
 
-Il ne faut pas coder un dossier hospitalier universel, un PACS, un laboratoire complet, une facturation nationale ou une ontologie médicale nouvelle avant ce parcours. Ces systèmes sont des propriétaires externes auxquels MediKristal peut se connecter.
+Il ne faut pas coder un dossier hospitalier universel, un PACS, un laboratoire complet, une facturation nationale ou une ontologie médicale nouvelle avant ce parcours. Ces systèmes sont des propriétaires externes auxquels Klinik peut se connecter.
 
 ## Niveaux d'usage
 
-`engineering` autorise fixtures et validation du logiciel ; `research` permet modèles candidats avec accès approprié ; `clinical_advisory` exige modèles/protocoles admis pour un contexte et fournit des propositions ; `clinical_execution` exige en plus des règles d'exécution et intégrations qualifiées. Ces niveaux sont indépendants du mode réseau. Les labels sont définis par MediKristal ; ils ne constituent pas une qualification réglementaire.
+`engineering` autorise fixtures et validation du logiciel ; `research` permet modèles candidats avec accès approprié ; `clinical_advisory` exige modèles/protocoles admis pour un contexte et fournit des propositions ; `clinical_execution` exige en plus des règles d'exécution et intégrations qualifiées. Ces niveaux sont indépendants du mode réseau. Les labels sont définis par Klinik ; ils ne constituent pas une qualification réglementaire.
 
 Un établissement à faibles ressources n'est pas un environnement de validation allégé. Le système décrit des capacités et limites réelles et ne transforme pas l'indisponibilité en indication d'un acte inadapté.
 

@@ -20,18 +20,18 @@ import uuid
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"backend"))
-from medikristal import reference_projection as rp
-from medikristal.native_candidate import json_bytes
+from klinik import reference_projection as rp
+from klinik.native_candidate import json_bytes
 from download_medical_sources import PUBLIC,SOURCES,INFOWAY_FILENAMES,LOINC_VERSION
 
-FORMAT="medikristal.corpus-bridge/1"
+FORMAT="klinik.corpus-bridge/1"
 ROLE_CONTRACTS={
     "identity-registry.json":"kristal.v11.identity-registry",
     "semantic-graph.json":"kristal.v11.semantic-graph",
     "external-crosswalk.json":"kristal.v11.external-crosswalk",
     "dictionary-catalog.json":"kristal.v11.dictionary-catalog",
-    "source-identities.json":"medikristal.source-identity-attributions",
-    "source-record-sets.json":"medikristal.source-record-sets",
+    "source-identities.json":"klinik.source-identity-attributions",
+    "source-record-sets.json":"klinik.source-record-sets",
 }
 NATIVE_ROLES={"registry":"identity-registry.json","graph":"semantic-graph.json",
               "crosswalk":"external-crosswalk.json","catalog":"dictionary-catalog.json"}
@@ -262,7 +262,7 @@ def scan(index,projection,files,index_sha,progress=None):
 
 def make_source(out,source,files,records,codes,preds,index_sha,projection_sha,projection,counts,detail_digest):
     out.mkdir(parents=True,exist_ok=False)
-    ns="urn:medikristal:reference:"+source+":"+index_sha
+    ns="urn:klinik:reference:"+source+":"+index_sha
     prefix={"schema_version":"11.0","namespace_id":ns}
     source_files=[x for x in files if x["source"]==source]
     ids={code:f"KQ{i}" for i,code in enumerate(sorted(codes),1)}
@@ -286,27 +286,27 @@ def make_source(out,source,files,records,codes,preds,index_sha,projection_sha,pr
                     qs.append(qualifier("source_"+field,v if isinstance(v,str) else compact(v)))
             yield {"id":f"KA{eid}","subject":ids[sub],"predicate":properties[pred],
                    "object":{"kind":"entity","id":ids[obj]},"sources":[ks[fid]],"qualifiers":qs}
-    json_document(out/"semantic-graph.json",{**prefix,"artifact_type":"kristal_semantic_graph","graph_id":"medikristal-reference-"+source},
+    json_document(out/"semantic-graph.json",{**prefix,"artifact_type":"kristal_semantic_graph","graph_id":"klinik-reference-"+source},
                   {"entities":ids.values(),"properties":properties.values(),"sources":ks.values(),"assertions":assertions()})
     def registry():
         for kind,vals in (("entity",ids.values()),("property",properties.values()),("source",ks.values())):
             for v in vals:yield {"id":v,"kind":kind,"status":"provisional"}
         for eid,*_ in edges():yield {"id":f"KA{eid}","kind":"assertion","status":"provisional"}
-    json_document(out/"identity-registry.json",{**prefix,"artifact_type":"kristal_identity_registry","registry_id":"medikristal-provisional-"+source},{"identities":registry()})
+    json_document(out/"identity-registry.json",{**prefix,"artifact_type":"kristal_identity_registry","registry_id":"klinik-provisional-"+source},{"identities":registry()})
     write_json(out/"external-crosswalk.json",{"schema_version":"11.0","artifact_type":"kristal_external_crosswalk",
         "crosswalk_id":"no-cross-source-equivalence","source_snapshot":"sha256:"+index_sha,"mappings":[]})
     # External lexical layers require rights and reviewed alignments. Do not
     # fabricate reviews. The exact lexical candidates remain in source rows.
     write_json(out/"dictionary-catalog.json",{**prefix,"artifact_type":"kristal_dictionary_catalog",
        "catalog_id":"source-lexical-candidates-not-admitted","languages":[{"tag":l,"fallbacks":[],"layers":[]} for l in ("fr-CA","en-CA")]})
-    json_document(out/"source-identities.json",{"format":"medikristal.source-identity-attributions/1","namespace_id":ns,
+    json_document(out/"source-identities.json",{"format":"klinik.source-identity-attributions/1","namespace_id":ns,
         "source":source,"index_sha256":index_sha,"projection_sha256":projection_sha,
         "identity_policy":"source-context exact tokens in an isolated snapshot namespace; no cross-source equivalence",
         "properties":properties,"clinical_admission":False,"mapping_status":"provisional_attribution_only"},
         {"identities":({"source_code":code,"native_id":ident} for code,ident in ids.items()),
          "sources":({**f,"native_id":ks[f["id"]]} for f in source_files)})
     sets=[r for r in records if r["source"]==source]
-    write_json(out/"source-record-sets.json",{"format":"medikristal.source-record-sets/1","namespace_id":ns,"source":source,
+    write_json(out/"source-record-sets.json",{"format":"klinik.source-record-sets/1","namespace_id":ns,"source":source,
        "index_sha256":index_sha,"projection_sha256":projection_sha,"row_hash_profile":RECORD_HASH_PROFILE,
        "row_locator":"immutable index record WHERE file_id and kind and id BETWEEN first_record_id AND last_record_id",
        "lexical_policy":"source labels and attributes referenced not accepted as curated dictionary layers",
@@ -390,9 +390,9 @@ def author_one(root,entry,tools,timeout):
     if receipt.exists():
         prior=json.loads(receipt.read_bytes())
         ws=root/prior["workspace"]
-        if (prior["source"]!=source or prior["status"]!="native_build_verified" or prior["clinical_admission"] is not False or prior["files"]!=entry["files"] or not safe_child(root,ws) or any(sha(ws/"canon/domain/medikristal"/n)!=h for n,h in entry["files"].items())
+        if (prior["source"]!=source or prior["status"]!="native_build_verified" or prior["clinical_admission"] is not False or prior["files"]!=entry["files"] or not safe_child(root,ws) or any(sha(ws/"canon/domain/klinik"/n)!=h for n,h in entry["files"].items())
             or sha(ws/"build/v9/state-snapshot.json")!=prior["snapshot_sha256"]
-            or sha(ws/"derived/medikristal/qualification.json")!=prior["qualification_sha256"]
+            or sha(ws/"derived/klinik/qualification.json")!=prior["qualification_sha256"]
             or sha(ws/"build/v9/build-receipt.json")!=prior["build_receipt_sha256"]):
             raise ValueError(f"Workspace terminé modifié : {source}")
         return prior
@@ -410,8 +410,8 @@ def author_one(root,entry,tools,timeout):
         with log.open("a",encoding="utf-8") as out:out.write(f"\n{args[0]} exit={q.returncode}\n"+q.stdout+"\n")
         if q.returncode:raise RuntimeError(f"{source}: {args[0]} échoué; voir {log}")
         return q.stdout
-    slug="medikristal-reference-"+source+"-"+entry["namespace_id"].split(":")[-1][:12]
-    call("init",ws,"--slug",slug,"--title","MediKristal reference bridge "+source,"--profile","research")
+    slug="klinik-reference-"+source+"-"+entry["namespace_id"].split(":")[-1][:12]
+    call("init",ws,"--slug",slug,"--title","Klinik reference bridge "+source,"--profile","research")
     call("classify",ws,"--archetype","ARK-15","--arketype-version","1.6.0","--organization","hybrid","--structure-mode","hybrid",
          "--domain","medical-reference-engineering","--variant-description","Existing medi-connaissances assembly; local attributed source records, no clinical admission")
     for f in json.loads((root/"prepared"/source/"source-record-sets.json").read_bytes())["source_files"]:
@@ -419,7 +419,7 @@ def author_one(root,entry,tools,timeout):
              "--locator","urn:sha256:"+f["sha256"],"--version-or-date",f["version"],"--sha256",f["sha256"],
              "--authority-scope","source record attribution only","--trust-class","unreviewed",
              "--notes","Local reference only; no medical validation or redistribution authorization")
-    dest=ws/"canon/domain/medikristal";dest.mkdir(parents=True,exist_ok=False)
+    dest=ws/"canon/domain/klinik";dest.mkdir(parents=True,exist_ok=False)
     for name,contract in ROLE_CONTRACTS.items():
         target=dest/name;shutil.copyfile(root/"prepared"/source/name,target)
         if sha(target)!=entry["files"][name]:raise ValueError("Copie modifiée.")
@@ -430,7 +430,7 @@ def author_one(root,entry,tools,timeout):
     call("enable-v11",ws,*roles);call("check-v11",ws);call("check",ws);call("build-v9",ws)
     qual=json.loads(call("qualify-v11",ws,"--framework",tools["framework"],"--integration-pack",tools["pack"],"--locales","fr-CA,en-CA"))
     if qual.get("valid") is not True or qual.get("reference_coverage_match") is not True:raise ValueError("Qualification native non concordante.")
-    qpath=ws/"derived/medikristal/qualification.json";write_json(qpath,qual)
+    qpath=ws/"derived/klinik/qualification.json";write_json(qpath,qual)
     sp=ws/"build/v9/state-snapshot.json";state=json.loads(sp.read_bytes())
     if len(state["members"])!=len(ROLE_CONTRACTS):raise ValueError("Nombre de membres natifs inattendu.")
     result={"source":source,"status":"native_build_verified","workspace":ws.relative_to(root).as_posix(),

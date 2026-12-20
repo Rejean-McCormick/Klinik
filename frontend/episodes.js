@@ -33,7 +33,7 @@ function notify(text = "", error = false) {
 
 async function api(path, method = "GET", body, revision) {
   const headers = {};
-  const token = sessionStorage.getItem("medikristalEpisodeToken");
+  const token = sessionStorage.getItem("klinikEpisodeToken");
   if (token) headers.Authorization = `Bearer ${token}`;
   if (method !== "GET") {
     headers["Content-Type"] = "application/json";
@@ -372,7 +372,7 @@ document.addEventListener("submit", async (event) => {
   button.disabled = true;
   try {
     if (form.id === "sign-in") {
-      sessionStorage.setItem("medikristalEpisodeToken", fields.token);
+      sessionStorage.setItem("klinikEpisodeToken", fields.token);
       await init();
       return;
     }

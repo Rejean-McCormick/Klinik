@@ -52,4 +52,4 @@ six tests JS, campagne complète, vérification des ZIP sources, build de roue
 avec les outils verrouillés et mesure de couverture. Les preuves précédentes
 restent datées. Voir aussi [frontière de qualification](FINAL_SYSTEM_ENGINEERING_BOUNDARY.md)
 et [consolidation](CONSOLIDATION.md). Aucun système patient n'est autorisé,
-ni aucune suppression de MediKristal.
+ni aucune suppression de Klinik.

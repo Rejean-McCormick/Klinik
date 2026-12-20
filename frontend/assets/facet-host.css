@@ -1,5 +1,5 @@
-/* MediKristal host bindings for Facet 0.8.0 / generated tokens 0.9.4.
-   No independent palette. All domain views remain owned by MediKristal. */
+/* Klinik host bindings for Facet 0.8.0 / generated tokens 0.9.4.
+   No independent palette. All domain views remain owned by Klinik. */
 :root { --mk-ink:var(--koa-text); --mk-paper:var(--koa-surface); --mk-muted:var(--koa-muted); --mk-line:var(--koa-line); }
 * { box-sizing:border-box; }
 [hidden] { display:none!important; }

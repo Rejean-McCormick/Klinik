@@ -13,12 +13,6 @@
       "entries": 262
     },
     {
-      "filename": "Code_snapshot_MediKristal.zip",
-      "sha256": "19e9067d3edaca4bf4cba8255b01cf4e60d08715fbea226b7a051e16de2cbbb1",
-      "size_bytes": 13465,
-      "entries": 5
-    },
-    {
       "filename": "Code_snapshot_kOA_Digital_Ecosystem(5).zip",
       "sha256": "99bebdab8e65bb38a58e792d4d343db44fe920b4fd259e49e70b686f27d1cd3b",
       "size_bytes": 292498,
@@ -31,15 +25,10 @@
       "entries": 114
     },
     {
-      "filename": "MediKristal-2.4-Constellation.zip",
-      "sha256": "023656306087ab9c1cccd116496a6dba0ee1012362281e100d742c80a0c4922c",
-      "size_bytes": 455762
-    },
-    {
       "filename": "znapshot_Konstellation_12012056.zip",
       "sha256": "e5d940737adae00ee35318e83f7a8907a8197cbd89480332144fa7d8255378f7",
       "size_bytes": 2836750
     }
   ],
-  "note": "Identifiants de fichiers fournis dans cette conversation ; archives originales non modifiées."
+  "note": "External source snapshots retained by exact original identity; superseded application snapshots are no longer part of the active inventory."
 }

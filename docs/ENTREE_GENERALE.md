@@ -1,4 +1,4 @@
-# Entrée générale de MediKristal
+# Entrée générale de Klinik
 
 Ouvrir **/episodes**. Les huit raccourcis et **Toutes les catégories** donnent accès à vingt familles et 146 motifs. **Aidez-moi à choisir** propose des régions et des situations. **Je ne sais toujours pas** conserve un motif non précisé. La sélection de plusieurs motifs reste dans un seul épisode. Les chemins alternatifs convergent vers un même identifiant. Les motifs sont cliquables et révisables.
 

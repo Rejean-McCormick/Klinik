@@ -5,8 +5,8 @@ from pathlib import Path
 
 from sqlalchemy import func, select
 
-from medikristal.db import Entity, ReservationClaim, SessionLocal
-from medikristal.worker import expire_holds_once
+from klinik.db import Entity, ReservationClaim, SessionLocal
+from klinik.worker import expire_holds_once
 
 from .helpers import new_case, observation_body, post
 from .test_integrity_expanded import _availability, _book, _capability
@@ -87,8 +87,8 @@ def test_idempotency_key_is_a_database_concurrency_gate():
     import threading
     import time
 
-    from medikristal.security import AuthContext
-    from medikristal.store import idempotent
+    from klinik.security import AuthContext
+    from klinik.store import idempotent
 
     ctx = AuthContext('00000000-0000-4000-8000-000000000001', 'idem-thread', frozenset({'*'}))
     start = threading.Barrier(2)
@@ -126,8 +126,8 @@ def test_idempotency_key_is_a_database_concurrency_gate():
 
 
 def test_documented_adapter_ports_are_structural_and_swappable():
-    from medikristal.adapters import FacilityPort, LocalSyntheticFacilityAdapter, facility_adapter
-    from medikristal.errors import DomainError
+    from klinik.adapters import FacilityPort, LocalSyntheticFacilityAdapter, facility_adapter
+    from klinik.errors import DomainError
 
     local = LocalSyntheticFacilityAdapter('synthetic-facility')
     assert isinstance(local, FacilityPort)
@@ -184,8 +184,8 @@ def test_pagination_cursor_cannot_be_reused_with_different_filter_scope(client, 
 
 
 def test_catalog_route_metadata_cannot_be_overridden_by_query_parameters(client, all_headers):
-    from medikristal.security import AuthContext
-    from medikristal.store import create_entity
+    from klinik.security import AuthContext
+    from klinik.store import create_entity
 
     with SessionLocal() as db:
         ctx = AuthContext('00000000-0000-4000-8000-000000000001', 'test-all', frozenset({'*'}))
@@ -211,14 +211,14 @@ def test_catalog_route_metadata_cannot_be_overridden_by_query_parameters(client,
 
 
 def test_import_persists_run_raw_records_candidates_issues_and_checkpoint(client, all_headers):
-    from medikristal.db import Blob, utcnow
-    from medikristal.importers import raw_digest
-    from medikristal.util import uuid4
+    from klinik.db import Blob, utcnow
+    from klinik.importers import raw_digest
+    from klinik.util import uuid4
 
     source = post(client, '/sources', all_headers, {
         'name': 'Traceable local catalog',
-        'publisher': 'MediKristal test',
-        'uri': 'urn:medikristal:local:traceable',
+        'publisher': 'Klinik test',
+        'uri': 'urn:klinik:local:traceable',
         'source_type': 'local_catalog',
         'access': 'free',
         'rights': 'local_import_only',
@@ -226,7 +226,7 @@ def test_import_persists_run_raw_records_candidates_issues_and_checkpoint(client
     }, 'trace-source').json()
     content = (
         b'site_external_id,procedure_system,procedure_code,procedure_version,resource_external_id,duration_minutes,capacity,note\n'
-        b'site-1,urn:medikristal:synthetic,SYN-T1,1,machine-1,15,1,kept raw\n'
+        b'site-1,urn:klinik:synthetic,SYN-T1,1,machine-1,15,1,kept raw\n'
     )
     blob_id = uuid4()
     blob_digest = raw_digest(content)

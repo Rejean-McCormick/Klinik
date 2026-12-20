@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from medikristal import synthetic as syn
+from klinik import synthetic as syn
 from .helpers import evaluate_binary, new_case, observation_body, post
 
 
@@ -19,7 +19,7 @@ def test_at011_unknown_allergy_needs_information_and_care_plan_is_not_order(clie
     assert cp.status_code==200
     assert cp.json()['status']=='active'
     # No ServiceOrder is created by a care plan.
-    from medikristal.db import SessionLocal, Entity
+    from klinik.db import SessionLocal, Entity
     from sqlalchemy import select, func
     with SessionLocal() as db:
         count=db.scalar(select(func.count()).select_from(Entity).where(Entity.kind=='ServiceOrder'))

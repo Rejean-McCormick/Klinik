@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from medikristal.contracts import validator
-from medikristal import synthetic as syn
+from klinik.contracts import validator
+from klinik import synthetic as syn
 
 
 def post(client, path, headers, body, key, match=None):
@@ -34,7 +34,7 @@ def new_case(client, headers, key="case-1"):
 
 def observation_body(record_id="obs-1", *, value=True, presence="present", kind="test_result"):
     return {
-        "concept": {"system": "urn:medikristal:synthetic", "code": "SYN-T1" if kind == "test_result" else "SYN-ALLERGY", "version": "1"},
+        "concept": {"system": "urn:klinik:synthetic", "code": "SYN-T1" if kind == "test_result" else "SYN-ALLERGY", "version": "1"},
         "kind": kind,
         "presence": presence,
         "value": {"kind": "boolean", "value": value} if presence == "present" else None,

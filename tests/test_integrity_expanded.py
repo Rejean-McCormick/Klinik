@@ -4,16 +4,16 @@ from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import func, select
 
-from medikristal import synthetic as syn
-from medikristal.config import load_settings
-from medikristal.db import Blob, ConfigurationState, Entity, EntityRevision, InboxEvent, OutboxEvent, ReservationClaim, SessionLocal, utcnow
-from medikristal.errors import DomainError
-from medikristal.importers import raw_digest
-from medikristal.provider_budget import reserve_provider_budget
-from medikristal.security import AuthContext
-from medikristal.store import create_entity, get_configuration
-from medikristal.util import digest, uuid4
-from medikristal.worker import drain_once
+from klinik import synthetic as syn
+from klinik.config import load_settings
+from klinik.db import Blob, ConfigurationState, Entity, EntityRevision, InboxEvent, OutboxEvent, ReservationClaim, SessionLocal, utcnow
+from klinik.errors import DomainError
+from klinik.importers import raw_digest
+from klinik.provider_budget import reserve_provider_budget
+from klinik.security import AuthContext
+from klinik.store import create_entity, get_configuration
+from klinik.util import digest, uuid4
+from klinik.worker import drain_once
 
 from .conftest import signed_token
 from .helpers import assert_schema, evaluate_binary, new_case, observation_body, post
@@ -96,13 +96,13 @@ def test_entity_revision_history_is_append_only(client, all_headers):
 
 
 def test_import_quarantine_retry_and_version_conflict(client, all_headers):
-    source_body = {'name':'Local synthetic catalog','publisher':'MediKristal test','uri':'urn:medikristal:local:test',
+    source_body = {'name':'Local synthetic catalog','publisher':'Klinik test','uri':'urn:klinik:local:test',
                    'source_type':'local_catalog','access':'free','rights':'local_import_only','rights_evidence_ref':'fixture'}
     source = post(client, '/sources', all_headers, source_body, 'source-local').json()
 
-    bad = b'site_external_id,procedure_system\nsite-1,urn:medikristal:synthetic\n'
+    bad = b'site_external_id,procedure_system\nsite-1,urn:klinik:synthetic\n'
     good = (b'site_external_id,procedure_system,procedure_code,procedure_version,resource_external_id,duration_minutes,capacity\n'
-            b'site-1,urn:medikristal:synthetic,SYN-T1,1,machine-1,15,1\n')
+            b'site-1,urn:klinik:synthetic,SYN-T1,1,machine-1,15,1\n')
 
     def stage(content: bytes) -> tuple[str,str]:
         d = raw_digest(content); bid = uuid4()
@@ -208,7 +208,7 @@ def test_remote_booking_stays_reconciling_and_keeps_claim(client, all_headers):
 def test_retiring_reserved_resource_preserves_booking_and_opens_impact(client, all_headers):
     case = new_case(client, all_headers, 'retire-case')
     site, resource = _catalog(client, all_headers, 'retire')
-    cap_body = {'procedure':{'system':'urn:medikristal:synthetic','code':'SYN-T1','version':'1'}, 'site_ref':site['id'],
+    cap_body = {'procedure':{'system':'urn:klinik:synthetic','code':'SYN-T1','version':'1'}, 'site_ref':site['id'],
                 'resource_refs':[resource['id']], 'required_skills':['operator'], 'duration_minutes':15,'capacity':1,'constraints':['engineering_only']}
     cap = post(client, '/resource-capabilities', all_headers, cap_body, 'retire-cap').json()
     snap = _availability(client, all_headers, cap, key='retire-av')
@@ -250,8 +250,8 @@ def test_tenant_paid_budget_is_global_across_providers():
 
 
 def test_procedure_catalog_rejects_component_cycle(client, all_headers):
-    a={'system':'urn:medikristal:test-procedure','code':'A','version':'1'}
-    b={'system':'urn:medikristal:test-procedure','code':'B','version':'1'}
+    a={'system':'urn:klinik:test-procedure','code':'A','version':'1'}
+    b={'system':'urn:klinik:test-procedure','code':'B','version':'1'}
     first = post(client, '/procedure-catalog', all_headers,
                  {'concept':a,'family':'panel','specimen_refs':[],'component_refs':[b],'detail_refs':[],'status':'active'}, 'proc-a')
     assert first.status_code == 201, first.text

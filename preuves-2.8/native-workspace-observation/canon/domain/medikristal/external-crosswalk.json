@@ -1,7 +1,0 @@
-{
-  "artifact_type": "kristal_external_crosswalk",
-  "crosswalk_id": "medikristal-no-wikidata-mapping",
-  "mappings": [],
-  "schema_version": "11.0",
-  "source_snapshot": "no-external-mapping"
-}

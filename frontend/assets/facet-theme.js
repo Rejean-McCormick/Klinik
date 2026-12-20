@@ -1,7 +1,7 @@
 /* Visual preference only; never reads clinical/application state. */
 "use strict";
 (() => {
-  const key = "medikristalFacetTheme";
+  const key = "klinikFacetTheme";
   const media = matchMedia("(prefers-color-scheme: dark)");
   let choice = null;
   try { choice = localStorage.getItem(key); } catch {}

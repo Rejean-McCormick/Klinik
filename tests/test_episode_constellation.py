@@ -1,6 +1,6 @@
 """Reachability follows the existing synthetic rules, not a second diagnostic model."""
-from medikristal.episode_rules import assessment, combined_package, DEMO_PACKAGE
-from medikristal.episode_constellation import project_constellation
+from klinik.episode_rules import assessment, combined_package, DEMO_PACKAGE
+from klinik.episode_constellation import project_constellation
 
 
 def project(obs=None, results=None, package=None, pending=None, closed=False, choices=None):

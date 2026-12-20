@@ -138,7 +138,7 @@ def test_versioned_api_and_local_lookup(client, all_headers, monkeypatch, tmp_pa
         db.execute("INSERT INTO source_file VALUES (1, 'fixture', 'file.zip', 'digest', '{}')")
         db.execute("INSERT INTO record VALUES (1, 1, 'product', 'ABC-12', 'Libellé public', '{}')")
         db.execute("INSERT INTO lookup(rowid, label) VALUES (1, 'Libellé public')")
-    monkeypatch.setenv("MEDIKRISTAL_PUBLIC_INDEX", str(index))
+    monkeypatch.setenv("KLINIK_PUBLIC_INDEX", str(index))
     episode = opened(client, all_headers)
     projection = client.get(PREFIX + f"/episodes/{episode['id']}/projection", headers=all_headers)
     assert projection.json()["recipe_candidate"] == "dossier-medical"
@@ -154,7 +154,7 @@ def test_versioned_api_and_local_lookup(client, all_headers, monkeypatch, tmp_pa
 def test_local_workshop_rejects_untrusted_origin_and_unrelated_host(client, monkeypatch):
     from dataclasses import replace
 
-    from medikristal import episodes as module
+    from klinik import episodes as module
 
     monkeypatch.setattr(module, "settings", replace(module.settings, local_episode_demo=True))
     assert client.get(PREFIX + "/catalog", headers={"Host": "127.0.0.1:8001"}).status_code == 200

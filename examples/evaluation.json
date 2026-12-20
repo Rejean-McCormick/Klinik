@@ -19,7 +19,7 @@
   "hypotheses": [
     {
       "concept": {
-        "system": "urn:medikristal:synthetic",
+        "system": "urn:klinik:synthetic",
         "code": "SYN-D1",
         "version": "1"
       },

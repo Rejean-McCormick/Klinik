@@ -1,4 +1,4 @@
-"""Build and query a local MediKristal reference index from verified downloads."""
+"""Build and query a local Klinik reference index from verified downloads."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ from xml.etree import ElementTree as ET
 
 
 REPO = Path(__file__).resolve().parents[1]
-DATA = REPO.parent / "MediKristal-Donnees"
+DATA = Path(os.environ["KLINIK_MEDICAL_DATA_ROOT"]) if os.environ.get("KLINIK_MEDICAL_DATA_ROOT") else REPO.parent / "medical-sources"
 DPD = ("", "_ap", "_ia", "_dr")
 ICD = "SimpleTabulation-ICD-11-MMS-"
 RXNORM = "RxNorm_full_prescribe_11022026.zip"
@@ -31,7 +31,7 @@ EXPECTED = {
     "orphadata": tuple(f"{language}_product4.xml" for language in ("fr", "en")),
     "rxnorm": (RXNORM,),
 }
-PROFILE = "medikristal-public-reference/1"
+PROFILE = "klinik-public-reference/1"
 MAX_FILE = 512 * 1024**2
 RRF = {
     "RXNCONSO": "RXCUI LAT TS LUI STT SUI ISPREF RXAUI SAUI SCUI SDUI SAB TTY CODE STR SRL SUPPRESS CVF",

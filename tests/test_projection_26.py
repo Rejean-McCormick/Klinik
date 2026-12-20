@@ -8,10 +8,10 @@ import zipfile
 
 import pytest
 
-from medikristal import knowledge, synthetic as syn
-from medikristal.native_candidate import candidate, zip_bytes
-from medikristal.reference_projection import build,neighbors,sha256_file
-from medikristal.errors import DomainError
+from klinik import knowledge, synthetic as syn
+from klinik.native_candidate import candidate, zip_bytes
+from klinik.reference_projection import build,neighbors,sha256_file
+from klinik.errors import DomainError
 
 
 @pytest.fixture
@@ -37,8 +37,8 @@ def projected(tmp_path,monkeypatch):
     info=build(source,target,fingerprint)
     assert sha256_file(source)==fingerprint
     assert sum(info["counts"].values())==6
-    monkeypatch.setenv("MEDIKRISTAL_PUBLIC_INDEX",str(source))
-    monkeypatch.setenv("MEDIKRISTAL_REFERENCE_PROJECTION",str(target))
+    monkeypatch.setenv("KLINIK_PUBLIC_INDEX",str(source))
+    monkeypatch.setenv("KLINIK_REFERENCE_PROJECTION",str(target))
     return source,target
 
 

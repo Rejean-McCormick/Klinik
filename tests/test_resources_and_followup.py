@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 
-from medikristal.planning import BranchCost, expected_cost
-from medikristal.util import digest
+from klinik.planning import BranchCost, expected_cost
+from klinik.util import digest
 from .helpers import assert_schema, new_case, post
 
 
@@ -29,7 +29,7 @@ def _catalog(client, headers, suffix='1'):
 def _capability(client, headers, suffix='1', capacity=1):
     site, resource = _catalog(client, headers, suffix)
     body = {
-        'procedure': {'system': 'urn:medikristal:synthetic', 'code': 'SYN-T1', 'version': '1'},
+        'procedure': {'system': 'urn:klinik:synthetic', 'code': 'SYN-T1', 'version': '1'},
         'site_ref': site['id'], 'resource_refs': [resource['id']], 'required_skills': ['synthetic-operator'],
         'duration_minutes': 15, 'capacity': capacity, 'constraints': ['engineering_only']
     }
@@ -53,9 +53,9 @@ def test_at009_zero_cost_is_distinct_from_absent_cost(client, all_headers):
 
 def test_at010_last_slot_only_one_booking(client, all_headers):
     case = new_case(client, all_headers)
-    from medikristal.db import SessionLocal
-    from medikristal.security import AuthContext
-    from medikristal.store import create_entity
+    from klinik.db import SessionLocal
+    from klinik.security import AuthContext
+    from klinik.store import create_entity
     ctx = AuthContext('00000000-0000-4000-8000-000000000001', 'test-principal', frozenset({'*'}), frozenset({'*'}))
     with SessionLocal() as db:
         order = create_entity(db, ctx, 'ServiceOrder', {
@@ -85,7 +85,7 @@ def test_at028_late_result_creates_visible_followup(client, all_headers):
     r = post(client, f"/cases/{case['id']}/transitions", all_headers, {'target': 'closed', 'reason': 'done'}, 'close', case['revision'])
     case = r.json()
     item = {'external_item_id': 'late-1', 'replaces_id': None, 'observation': {
-        'concept': {'system': 'urn:medikristal:synthetic', 'code': 'SYN-T1', 'version': '1'}, 'kind': 'test_result',
+        'concept': {'system': 'urn:klinik:synthetic', 'code': 'SYN-T1', 'version': '1'}, 'kind': 'test_result',
         'presence': 'present', 'value': {'kind': 'boolean', 'value': True}, 'effective_at': _future(-5), 'status': 'final',
         'source': {'source_id': 'synthetic-lab', 'source_version': '1', 'record_id': 'late-1'}, 'quality': 'usable',
         'method_ref': None, 'dependency_refs': []}}

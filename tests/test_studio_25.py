@@ -7,9 +7,9 @@ from uuid import uuid4
 
 import pytest
 from sqlalchemy import select
-from medikristal import knowledge, synthetic as syn
-from medikristal.db import Entity, SessionLocal
-from medikristal.errors import DomainError
+from klinik import knowledge, synthetic as syn
+from klinik.db import Entity, SessionLocal
+from klinik.errors import DomainError
 
 def post(client, url, headers, body):
     return client.post("/api/v1"+url,headers={**headers,"Idempotency-Key":str(uuid4())},json=body)
@@ -82,17 +82,17 @@ def test_reference_is_read_only(client,all_headers,tmp_path,monkeypatch):
         INSERT INTO source_file VALUES(1,'synthetic-test','fixture','test-hash');
         INSERT INTO record VALUES(1,1,'label','TEST-1','Synthetic test label');
         INSERT INTO lookup(rowid,label) VALUES(1,'Synthetic test label');""")
-    monkeypatch.setenv("MEDIKRISTAL_PUBLIC_INDEX",str(path))
+    monkeypatch.setenv("KLINIK_PUBLIC_INDEX",str(path))
     response=client.get("/api/v2/studio/reference",headers=all_headers,params={"q":"Synthetic"})
     assert response.status_code==200,response.text
     assert response.json()["usage"]=="reference_only"
     assert response.json()["items"][0]["code"]=="TEST-1"
-    monkeypatch.delenv("MEDIKRISTAL_PUBLIC_INDEX")
+    monkeypatch.delenv("KLINIK_PUBLIC_INDEX")
     assert client.get("/api/v2/studio/reference",headers=all_headers,params={"q":"Synthetic"}).status_code==503
 
 def test_reconcile_receipt_fail_closed():
-    from medikristal.api import _booking_receipt
-    from medikristal.adapters import LocalSyntheticFacilityAdapter
+    from klinik.api import _booking_receipt
+    from klinik.adapters import LocalSyntheticFacilityAdapter
     row=type("Row",(),{"id":"b1","data":{"owner":"synthetic-owner"}})()
     adapter=LocalSyntheticFacilityAdapter("synthetic-owner")
     assert _booking_receipt(row,adapter.reconcile("b1")) is None
@@ -130,9 +130,9 @@ def test_not_selected_model_and_dependency(client,all_headers):
 def test_expired_ambiguous_claim_is_not_released_or_retried(client,all_headers,monkeypatch):
     from datetime import datetime,timedelta,timezone
     from sqlalchemy import func
-    from medikristal.db import ReservationClaim
-    from medikristal.worker import expire_holds_once
-    from medikristal import api
+    from klinik.db import ReservationClaim
+    from klinik.worker import expire_holds_once
+    from klinik import api
     from tests.test_integrity_expanded import new_case,_capability,_availability,_book
     case=new_case(client,all_headers,"ambiguous-case")
     cap=_capability(client,all_headers,"ambiguous")
@@ -164,7 +164,7 @@ def test_reference_pagination_and_filter(client,all_headers,tmp_path,monkeypatch
         INSERT INTO source_file VALUES(1,'dpd','fixture','test-hash'),(2,'hpo','fixture2','hash2');
         INSERT INTO record VALUES(1,1,'label','T1','Test A'),(2,1,'label','T2','Test B'),(3,2,'label','T3','Test C');
         INSERT INTO lookup(rowid,label) VALUES(1,'Test A'),(2,'Test B'),(3,'Test C');""")
-    monkeypatch.setenv("MEDIKRISTAL_PUBLIC_INDEX",str(path))
+    monkeypatch.setenv("KLINIK_PUBLIC_INDEX",str(path))
     params={"q":"Test","source":"dpd","limit":1,"kind":"label"}
     one=client.get("/api/v2/studio/reference",headers=all_headers,params=params).json()
     assert one["items"][0]["code"]=="T1" and one["next_offset"]==1

@@ -4,9 +4,9 @@ Le profil représente une consultation ou un problème suivi. Il s’appuie sur 
 
 ## Source et contrat
 
-MediKristal utilise PostgreSQL comme source de référence. Les recueils vivent dans `mk_entities`, type `EpisodeIntake`. Leurs instantanés successifs sont conservés dans `mk_entity_revisions`. La projection est recalculée à la lecture à partir de la révision demandée. Une empreinte SHA-256, calculée par la fonction canonique de MediKristal, identifie le contenu sans l’empreinte elle-même. Il n’y a aucune migration ni deuxième stockage d’épisode dans cette livraison.
+Klinik utilise PostgreSQL comme source de référence. Les recueils vivent dans `mk_entities`, type `EpisodeIntake`. Leurs instantanés successifs sont conservés dans `mk_entity_revisions`. La projection est recalculée à la lecture à partir de la révision demandée. Une empreinte SHA-256, calculée par la fonction canonique de Klinik, identifie le contenu sans l’empreinte elle-même. Il n’y a aucune migration ni deuxième stockage d’épisode dans cette livraison.
 
-Le [contrat JSON](../contracts/episode-de-soins.schema.json) décrit le format 1.0. Le format est une projection MediKristal du profil Arketype. Sa matérialisation en artefact natif Kristal et sa qualification dans le Framework restent à établir. Le téléchargement n’active aucune publication.
+Le [contrat JSON](../contracts/episode-de-soins.schema.json) décrit le format 1.0. Le format est une projection Klinik du profil Arketype. Sa matérialisation en artefact natif Kristal et sa qualification dans le Framework restent à établir. Le téléchargement n’active aucune publication.
 
 | Section | Contenu en 1.0 |
 |---|---|

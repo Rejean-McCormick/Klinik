@@ -1,5 +1,6 @@
 import hashlib
 import io
+import os
 import json
 import tempfile
 import unittest
@@ -19,7 +20,8 @@ class Response(io.BytesIO):
 
 class DownloadMedicalSourcesTests(unittest.TestCase):
     def test_default_destination_is_sibling_of_repository(self):
-        self.assertEqual(downloader.ROOT.parent / "MediKristal-Donnees", downloader.DEFAULT_DESTINATION)
+        expected = Path(os.environ["KLINIK_MEDICAL_DATA_ROOT"]) if os.environ.get("KLINIK_MEDICAL_DATA_ROOT") else downloader.ROOT.parent / "medical-sources"
+        self.assertEqual(expected, downloader.DEFAULT_DESTINATION)
 
     def test_download_publishes_matching_file_and_receipt_once(self):
         stream = io.BytesIO()

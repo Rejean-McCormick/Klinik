@@ -1,4 +1,6 @@
-# MediKristal 2.6.0 — projection sémantique, démonstration hors ligne
+> Engineering design description; previous observations are not validation of the current checkout.
+
+# Klinik 2.6.0 — projection sémantique, démonstration hors ligne
 
 Cette livraison complète s'installe à côté de 2.5. Elle ne modifie pas les bases existantes.
 Le corpus clinique est **toujours synthétique**. Les référentiels sont publics, locaux et
@@ -65,4 +67,4 @@ d'utilisation. Le contrat v1 Kristal SES demeure indisponible.
 
 Pas de nouveau paquet Python, pas de réseau, pas de modification des contrats/domaines v1,
 pas de nouvelle migration métier. Le cache SQLite est régénérable et non autoritaire.
-Voir `preuves-2.6/` pour les campagnes de cette livraison. Les preuves 2.5 restent historiques.
+Voir the retired engineering observations (new qualification required) pour les campagnes de cette livraison. Les preuves 2.5 restent historiques.

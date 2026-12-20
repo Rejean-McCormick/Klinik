@@ -1,9 +1,0 @@
-Processing ./backend
-  Preparing metadata (pyproject.toml): started
-  Preparing metadata (pyproject.toml): finished with status 'done'
-Building wheels for collected packages: medikristal
-  Building wheel for medikristal (pyproject.toml): started
-  Building wheel for medikristal (pyproject.toml): finished with status 'done'
-  Created wheel for medikristal: filename=medikristal-2.5.0-py3-none-any.whl size=141801 sha256=db6878c3a980e8bae5ed7a06d3a8feb9f267b6c0d0f3db29e36346b306c8dc0c
-  Stored in directory: /workspace/scratch/b94076d98d96/work/MediKristal-2.5/pip-ephem-wheel-cache-4eqgb4_9/wheels/a8/51/50/2fc7ed272044544cce16dbf76dd0924ff97cd31c15c00b7060
-Successfully built medikristal

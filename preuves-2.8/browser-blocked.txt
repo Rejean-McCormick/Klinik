@@ -1,6 +1,0 @@
-État : NON EXÉCUTÉ (environnement).
-Le binaire Chromium indiqué par /usr/bin/chromium est absent à
-/opt/codex/browsers/chromium ; les scénarios visuels Playwright ne peuvent pas
-être rendus. Les scripts JavaScript et les références HTML ont été contrôlés
-statiquement, et la campagne HTTP réelle est passée.
-La disposition visuelle et le clic dans le navigateur Windows restent à valider.

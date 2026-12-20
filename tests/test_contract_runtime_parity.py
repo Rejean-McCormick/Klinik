@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from medikristal.app import app
-from medikristal.contracts import openapi_schema
+from klinik.app import app
+from klinik.contracts import openapi_schema
 
 
 def _contract_routes() -> set[tuple[str, str]]:
@@ -45,7 +45,7 @@ def test_domain_errors_use_problem_json_and_correlation_id(client, all_headers):
 
 def test_packaged_runtime_assets_match_repository_sources():
     from pathlib import Path
-    from medikristal.config import PACKAGE_ROOT
+    from klinik.config import PACKAGE_ROOT
 
     root = Path(__file__).resolve().parents[1]
     for name in ('domain.schema.json', 'openapi.json', 'traceability.json'):

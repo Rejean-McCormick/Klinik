@@ -140,7 +140,7 @@ positive=(0.1*0.8)/(0.1*0.8+0.9*0.1)
 negative=(0.1*0.2)/(0.1*0.2+0.9*0.9)
 check('synthetic posterior positive',abs(positive-loaded['Evaluation']['hypotheses'][0]['probability'])<1e-12)
 check('synthetic posterior negative',abs(negative-0.024096385542168676)<1e-12)
-check('synthetic namespace',all(c.get('system')=='urn:medikristal:synthetic' for v in loaded.values() for c in walk(v) if 'system' in c and 'code' in c))
+check('synthetic namespace',all(c.get('system')=='urn:klinik:synthetic' for v in loaded.values() for c in walk(v) if 'system' in c and 'code' in c))
 
 def read_markdown(path):
     try:

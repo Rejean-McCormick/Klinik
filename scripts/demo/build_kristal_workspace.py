@@ -10,15 +10,15 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"backend"))
-from medikristal import knowledge, synthetic as syn, native_candidate
-from medikristal.util import canonical_json
+from klinik import knowledge, synthetic as syn, native_candidate
+from klinik.util import canonical_json
 
 ROLE_CONTRACTS={
     "identity-registry.json":"kristal.v11.identity-registry",
     "semantic-graph.json":"kristal.v11.semantic-graph",
     "external-crosswalk.json":"kristal.v11.external-crosswalk",
     "dictionary-catalog.json":"kristal.v11.dictionary-catalog",
-    "engineering-knowledge.json":"medikristal.engineering-release-content",
+    "engineering-knowledge.json":"klinik.engineering-release-content",
     **{n:"kristal.v11.curated-dictionary" for n in native_candidate.LEXICAL_FILES},
 }
 
@@ -51,20 +51,20 @@ def build(workspace,kit,framework,pack):
         if result.returncode:
             raise RuntimeError(f"{script.name} {args[0]} failed: {result.stdout}\n{result.stderr}")
         return result.stdout
-    call(kit_script,"init",workspace,"--slug","medikristal-synthetic","--title","MediKristal Engineering","--profile","open")
-    proof=workspace/"derived"/"medikristal"
+    call(kit_script,"init",workspace,"--slug","klinik-synthetic","--title","Klinik Engineering","--profile","open")
+    proof=workspace/"derived"/"klinik"
     proof.mkdir(parents=True,exist_ok=False)
     try:
         call(kit_script,"classify",workspace,"--archetype","ARK-15","--arketype-version","1.6.0",
              "--organization","hybrid","--structure-mode","hybrid","--domain","medical-engineering",
              "--variant-description","Existing medi-connaissances recipe: ARK-01, ARK-04, ARK-08; synthetic fixture only")
-        folder=workspace/"canon"/"domain"/"medikristal"
+        folder=workspace/"canon"/"domain"/"klinik"
         folder.mkdir(parents=True,exist_ok=False)
         for name,contract in ROLE_CONTRACTS.items():
             path=folder/name
             path.write_bytes(canonical_json(content) if name=="engineering-knowledge.json" else files[name])
             call(kit_script,"register-artifact",workspace,"--file",path.relative_to(workspace).as_posix(),
-                 "--artifact-id","urn:medikristal:synthetic:"+name.removesuffix(".json"),
+                 "--artifact-id","urn:klinik:synthetic:"+name.removesuffix(".json"),
                  "--contract-id",contract,"--contract-version","1.0" if name=="engineering-knowledge.json" else "11.0")
         # The candidate sidecar is retained as source evidence, not registered as
         # a reviewed mapping or used to issue canonical IDs.
@@ -100,7 +100,7 @@ def build(workspace,kit,framework,pack):
                proof/"medical-profile-sidecar.json",proof/"candidate-manifest.json",
                proof/"pack-check.json",proof/"kit-qualification.json",proof/"view-fr-CA.json",proof/"view-en-CA.json",
                workspace/"build/v9/build-receipt.json",workspace/".kristal/v11/authoring.json"]
-        receipt={"format":"medikristal.kristal-engineering-read-receipt/2",
+        receipt={"format":"klinik.kristal-engineering-read-receipt/2",
                  "profile":native_candidate.PROFILE,"clinical_admission":False,
                  "publication":"not_published","activation":"not_activated",
                  "registrar":"Kristal Authoring Kit","state":state_doc,

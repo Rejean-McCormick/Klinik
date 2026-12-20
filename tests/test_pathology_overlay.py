@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 import pytest
-from medikristal.pathology_overlay import project
+from klinik.pathology_overlay import project
 
 REF = json.loads((Path(__file__).resolve().parents[1] / 'examples/pathology-synthetic.json').read_text())
 
@@ -40,7 +40,7 @@ def test_rejects_non_synthetic_and_invalid_inputs():
 
 def test_demo_http_disabled_unless_explicit_local_mode(client, monkeypatch):
     from dataclasses import replace
-    import medikristal.app as app_module
+    import klinik.app as app_module
     assert client.get('/pathology-demo').status_code == 404
     assert client.get('/api/v2/pathology-demo').status_code == 404
     monkeypatch.setattr(app_module, 'settings', replace(app_module.settings, local_episode_demo=True))
@@ -54,7 +54,7 @@ def test_demo_http_disabled_unless_explicit_local_mode(client, monkeypatch):
 
 def test_compiled_reference_is_immutable_and_validates_inactive_rules():
     from copy import deepcopy
-    from medikristal.pathology_overlay import compile_reference, project_compiled
+    from klinik.pathology_overlay import compile_reference, project_compiled
     ref = deepcopy(REF)
     frozen = compile_reference(ref)
     ref['conditions'][0]['rules']['a']['absent']['value'] = 0
@@ -82,7 +82,7 @@ def test_numeric_saturation_never_creates_formal_exclusion():
 
 
 def test_reference_cache_bound_to_exact_bytes(tmp_path):
-    from medikristal.pathology_reference import load_reference
+    from klinik.pathology_reference import load_reference
     p = tmp_path / 'fixture.json'
     p.write_text(json.dumps(REF))
     a, digest = load_reference(p)
@@ -97,7 +97,7 @@ def test_reference_cache_bound_to_exact_bytes(tmp_path):
 
 def test_reference_failure_does_not_serve_stale_projection(client, monkeypatch, tmp_path):
     from dataclasses import replace
-    import medikristal.app as app_module
+    import klinik.app as app_module
     monkeypatch.setattr(app_module, 'settings', replace(app_module.settings, local_episode_demo=True, frontend_dir=tmp_path))
     path = tmp_path / 'pathology-synthetic.json'
     path.write_text(json.dumps(REF))
@@ -112,7 +112,7 @@ def test_reference_failure_does_not_serve_stale_projection(client, monkeypatch, 
 
 def test_local_entrypoint_prioritizes_overlay_without_removing_legacy(client, monkeypatch):
     from dataclasses import replace
-    import medikristal.app as app_module
+    import klinik.app as app_module
     monkeypatch.setattr(app_module, 'settings', replace(app_module.settings, local_episode_demo=True))
     assert client.get('/', follow_redirects=False).headers['location'] == '/pathology-demo'
     for page in ['/episodes', '/episodes?atelier=true', '/console']:
@@ -121,7 +121,7 @@ def test_local_entrypoint_prioritizes_overlay_without_removing_legacy(client, mo
 
 def test_compiled_and_compatibility_match_all_fixture_states():
     from itertools import product
-    from medikristal.pathology_overlay import compile_reference, project_compiled
+    from klinik.pathology_overlay import compile_reference, project_compiled
     frozen = compile_reference(REF)
     for states in product(['present','absent','unknown','not_assessed'], repeat=3):
         observations = dict(zip(REF['features'], states))

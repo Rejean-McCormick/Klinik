@@ -7,20 +7,20 @@
 - **Pathos** (formerly Kristal Pathologie) is an external Kristal intended for the public collection, not a Klinik subproject. Private Staging 01 and Medical 02 releases are available separately. Their opt-in [read-only integration](PATHOS_INTEGRATION.md) is not canonical admission, rights clearance or clinical qualification.
 - **Klinik** is the clinical application. It owns private observations and revisions, and consumes the public reference read-only. Projections are recalculated from the active snapshot without modifying the public Kristal.
 - **Konstellation** is the visual engine. `frontend/konstellation-layout.mjs` preserves the original orbital layout code, with provenance and licensing limitations documented in [CONSTELLATION_PARCOURS.md](CONSTELLATION_PARCOURS.md).
-- The historical identifiers `medikristal`, `MEDIKRISTAL_*` variables, URNs, contract identifiers and version 2.4.0 are preserved; this is not a database or contract migration. The new Compose launcher uses a separate `klinik` project; legacy volumes are not migrated automatically.
+- The current Python distribution and identifiers use `klinik` and `KLINIK_*`. The source correction does not modify the installed database or external immutable artifacts.
 
 ## Implemented in this repository
 
 | File | Purpose |
 |---|---|
-| `backend/medikristal/pathology_overlay.py` | Pure cumulative projection without reference mutation |
+| `backend/klinik/pathology_overlay.py` | Pure cumulative projection without reference mutation |
 | `examples/pathology-synthetic.json` | Source of six fictional conditions, observation groups, rules and provenance |
 | `frontend/pathology-demo.*` | Konstellation visualization workspace with threshold and unknown states |
-| `backend/medikristal/app.py` | Demonstration routes disabled outside explicit local mode |
+| `backend/klinik/app.py` | Demonstration routes disabled outside explicit local mode |
 | `scripts/demo/pathology_overlay.py` | Database-free CLI demonstration |
 | `tests/test_pathology_overlay.py` | Core and HTTP boundary tests |
 
-The workspace is available at `/pathology-demo` when `MEDIKRISTAL_LOCAL_EPISODE_DEMO=1` in development/test environments. It has no identity form, patient writes or access to clinical records. Legacy episode workflows and cumulative intake remain available.
+The workspace is available at `/pathology-demo` when `KLINIK_LOCAL_EPISODE_DEMO=1` in development/test environments. It has no identity form, patient writes or access to clinical records. Legacy episode workflows and cumulative intake remain available.
 
 ## Pruning semantics
 
@@ -42,7 +42,7 @@ The synthetic model assumes conditional independence of declared groups. It has 
 
 ## Dependencies and delivery
 
-The source lockfile was absent from the earlier snapshot. `backend/requirements.lock` is reconstructed from the eight direct dependencies of the supplied SBOM, using Pydantic 2.13.5 (the version available for testing) instead of 2.13.4. Psycopg[binary] 3.3.6 comes from the historical SBOM and is not installed in the test environment. This is not a complete transitive lockfile or evidence of package availability. Local tests use Python 3.13.5, SQLite and installed dependencies; Docker, PostgreSQL, Python 3.12 and browser rendering still require qualification. Historical MediKristal reports do not establish qualification of this delivery.
+The source lockfile was absent from the earlier snapshot. `backend/requirements.lock` is reconstructed from the eight direct dependencies of the supplied SBOM, using Pydantic 2.13.5 (the version available for testing) instead of 2.13.4. Psycopg[binary] 3.3.6 comes from the historical SBOM and is not installed in the test environment. This is not a complete transitive lockfile or evidence of package availability. Local tests use Python 3.13.5, SQLite and installed dependencies; Docker, PostgreSQL, Python 3.12 and browser rendering still require qualification. Historical Klinik reports do not establish qualification of this delivery.
 
 ## Local results of this delivery
 

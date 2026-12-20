@@ -4,12 +4,12 @@ from logging.config import fileConfig
 import os
 from alembic import context
 from sqlalchemy import engine_from_config, pool
-from medikristal.db import Base
+from klinik.db import Base
 
 config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
-url = os.getenv("MEDIKRISTAL_DATABASE_URL")
+url = os.getenv("KLINIK_DATABASE_URL")
 if url:
     config.set_main_option("sqlalchemy.url", url)
 target_metadata = Base.metadata

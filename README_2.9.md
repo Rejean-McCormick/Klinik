@@ -1,4 +1,6 @@
-# MediKristal 2.9 — Inventaire et ponts massifs de corpus
+> Engineering design description; previous observations are not validation of the current checkout.
+
+# Klinik 2.9 — Inventaire et ponts massifs de corpus
 
 Le module `scripts/bridge_medical_corpora.py` transforme les référentiels existants en candidats Kristal natifs **en une campagne automatique**. Il réutilise l'index et la projection 2.6 (lecture seule), ainsi que l'assemblage medi-connaissances existant (ARK-15), sans introduire une nouvelle autorité d'identité.
 
@@ -36,7 +38,7 @@ Pour le Studio : ajouter `--corpus-bridge-root SORTIE` au lanceur `scripts/demo/
 
 ## Qualification
 
-Voir le registre `docs/ETAT_QUALIFICATION.md` et les preuves agrégées `preuves-2.9/`. Les fichiers réels des référentiels, artefacts natifs médicaux et index dérivés ne sont pas redistribués dans la livraison.
+Voir le registre `docs/ETAT_QUALIFICATION.md` et les preuves agrégées the retired engineering observations (new qualification required). Les fichiers réels des référentiels, artefacts natifs médicaux et index dérivés ne sont pas redistribués dans la livraison.
 
 ## Mise à jour visuelle Facet
 

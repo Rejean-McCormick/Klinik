@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from medikristal import synthetic as syn
+from klinik import synthetic as syn
 
 from .helpers import assert_schema, evaluate_binary, new_case, observation_body, post
 

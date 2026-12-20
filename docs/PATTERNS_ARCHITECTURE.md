@@ -1,4 +1,4 @@
-# Patterns retenus pour MediKristal
+# Patterns retenus pour Klinik
 
 Les numéros renvoient aux guides joints « Senior Architecture Patterns » et « Senior Interface UX Patterns ». Leur application au dépôt suit les décisions du [chapitre 20](20-decisions.md) et les tickets du [backlog](BACKLOG_SYSTEME_FINAL.md).
 

@@ -40,37 +40,37 @@ def main():
     env = os.environ.copy()
     env.update({
         "PYTHONPATH": str(ROOT / "backend"),
-        "MEDIKRISTAL_DATABASE_URL":"sqlite+pysqlite:///"+str(data / "synthetic.sqlite").replace("\\","/"),
-        "MEDIKRISTAL_AUTH_SECRET":secrets.token_urlsafe(48),
-        "MEDIKRISTAL_ENV":"development",
-        "MEDIKRISTAL_LOCAL_EPISODE_DEMO":"1",
-        "MEDIKRISTAL_AUTO_CREATE_SCHEMA":"1",
-        "MEDIKRISTAL_ALLOW_TEST_TOKEN":"0",
-        "MEDIKRISTAL_BLOB_DIR":str(data / "blobs"),
-        "MEDIKRISTAL_CORPUS_BRIDGE_ROOT":str(args.corpus_bridge_root.resolve()) if args.corpus_bridge_root else "",
-        "MEDIKRISTAL_KRISTAL_WORKSPACE":str(args.kristal_workspace.resolve()) if args.kristal_workspace else "",
-        "MEDIKRISTAL_KRISTAL_RECEIPT_SHA256":args.kristal_receipt_sha256 or "",
-        "MEDIKRISTAL_REFERENCE_PROJECTION":str(args.projection.resolve()) if args.projection else "",
-        "MEDIKRISTAL_PUBLIC_INDEX":str(args.index.resolve()) if args.index else "",
+        "KLINIK_DATABASE_URL":"sqlite+pysqlite:///"+str(data / "synthetic.sqlite").replace("\\","/"),
+        "KLINIK_AUTH_SECRET":secrets.token_urlsafe(48),
+        "KLINIK_ENV":"development",
+        "KLINIK_LOCAL_EPISODE_DEMO":"1",
+        "KLINIK_AUTO_CREATE_SCHEMA":"1",
+        "KLINIK_ALLOW_TEST_TOKEN":"0",
+        "KLINIK_BLOB_DIR":str(data / "blobs"),
+        "KLINIK_CORPUS_BRIDGE_ROOT":str(args.corpus_bridge_root.resolve()) if args.corpus_bridge_root else "",
+        "KLINIK_KRISTAL_WORKSPACE":str(args.kristal_workspace.resolve()) if args.kristal_workspace else "",
+        "KLINIK_KRISTAL_RECEIPT_SHA256":args.kristal_receipt_sha256 or "",
+        "KLINIK_REFERENCE_PROJECTION":str(args.projection.resolve()) if args.projection else "",
+        "KLINIK_PUBLIC_INDEX":str(args.index.resolve()) if args.index else "",
     })
     # Never inherit the optional Pathos feature flag or roots implicitly.
     env.update({"KLINIK_PATHOS_WORKSHOP":"0", "PATHOS_MEDICAL_ROOT":"", "PATHOS_STAGING_ROOT":""})
     if args.pathos_medical:
         env.update({"KLINIK_PATHOS_WORKSHOP":"1", "PATHOS_MEDICAL_ROOT":str(args.pathos_medical.resolve()), "PATHOS_STAGING_ROOT":str(args.pathos_staging.resolve())})
-        subprocess.run([sys.executable,"-c","from medikristal.pathos_workshop import get_port; get_port(); print('Pinned Pathos inputs verified')"],env=env,cwd=ROOT,check=True)
+        subprocess.run([sys.executable,"-c","from klinik.pathos_workshop import get_port; get_port(); print('Pinned Pathos inputs verified')"],env=env,cwd=ROOT,check=True)
         print("Pathos: http://127.0.0.1:%s/pathos-workshop" % args.port,flush=True)
         print("Temporary local review token (do not share; expires in one hour):",flush=True)
-        subprocess.run([sys.executable,"-m","medikristal.token_cli","--tenant","00000000-0000-4000-8000-000000000001","--principal","pathos-local-review","--permission","pathos:review","--ttl","3600"],env=env,cwd=ROOT,check=True)
+        subprocess.run([sys.executable,"-m","klinik.token_cli","--tenant","00000000-0000-4000-8000-000000000001","--principal","pathos-local-review","--permission","pathos:review","--ttl","3600"],env=env,cwd=ROOT,check=True)
     # Do not carry arbitrary deployment config into the demo.
-    for name in ("MEDIKRISTAL_INITIAL_CONFIGURATION","MEDIKRISTAL_CONTRACT_DIR","MEDIKRISTAL_FRONTEND_DIR"):
+    for name in ("KLINIK_INITIAL_CONFIGURATION","KLINIK_CONTRACT_DIR","KLINIK_FRONTEND_DIR"):
         env.pop(name,None)
     print(f"Klinik : http://127.0.0.1:{args.port}/studio",flush=True)
     print("Simulation uniquement; ne saisir aucune donnée personnelle.",flush=True)
-    subprocess.run([sys.executable,"-c","from medikristal.db import Base,engine; Base.metadata.create_all(engine)"],
+    subprocess.run([sys.executable,"-c","from klinik.db import Base,engine; Base.metadata.create_all(engine)"],
                    env=env,cwd=ROOT,check=True)
-    worker = subprocess.Popen([sys.executable,"-m","medikristal.worker"],env=env,cwd=ROOT)
+    worker = subprocess.Popen([sys.executable,"-m","klinik.worker"],env=env,cwd=ROOT)
     try:
-        return subprocess.call([sys.executable,"-m","uvicorn","medikristal.app:app",
+        return subprocess.call([sys.executable,"-m","uvicorn","klinik.app:app",
                       "--host","127.0.0.1","--port",str(args.port),"--no-proxy-headers"],env=env,cwd=ROOT)
     finally:
         worker.terminate()

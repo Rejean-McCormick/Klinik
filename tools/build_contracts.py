@@ -79,7 +79,7 @@ define('SourceRegistration',{'name':s(),'publisher':s(),'uri':{'type':'string','
 resource('Source',D['SourceRegistration']['properties'])
 define('ImportRequest',{'source_version':s(),'uploaded_file_ref':s(),'expected_digest':ref('Digest')})
 define('ReleaseFile',{'path':{'type':'string','pattern':'^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\]+$'},'sha256':ref('Digest'),'size_bytes':{'type':'integer','minimum':0}})
-define('KnowledgeRelease',{'format':{'const':'medikristal.knowledge-release/1'},'release_id':ref('Digest'),'version':s(),'status':enum('draft','reviewing','candidate','published','deprecated','revoked'),'usage':ref('UseLevel'),'synthetic':{'type':'boolean'},'files':arr(ref('ReleaseFile')),'source_refs':arr(ref('ArtifactRef')),'model_refs':arr(ref('ArtifactRef')),'protocol_refs':arr(ref('ArtifactRef')),'rights_manifest_ref':ref('ArtifactRef'),'qualification_refs':arr(ref('ArtifactRef')),'minimum_runtime':s(),'built_at':ref('Timestamp'),'signatures':arr(s())})
+define('KnowledgeRelease',{'format':{'const':'klinik.knowledge-release/1'},'release_id':ref('Digest'),'version':s(),'status':enum('draft','reviewing','candidate','published','deprecated','revoked'),'usage':ref('UseLevel'),'synthetic':{'type':'boolean'},'files':arr(ref('ReleaseFile')),'source_refs':arr(ref('ArtifactRef')),'model_refs':arr(ref('ArtifactRef')),'protocol_refs':arr(ref('ArtifactRef')),'rights_manifest_ref':ref('ArtifactRef'),'qualification_refs':arr(ref('ArtifactRef')),'minimum_runtime':s(),'built_at':ref('Timestamp'),'signatures':arr(s())})
 define('ReleaseBuildRequest',{'source_snapshot_refs':arr(ref('ArtifactRef')),'model_refs':arr(ref('ArtifactRef')),'protocol_refs':arr(ref('ArtifactRef')),'intended_use':ref('UseLevel'),'synthetic':{'type':'boolean'}})
 define('ReleaseActivation',{'release_ref':ref('ArtifactRef'),'policy_ref':ref('ArtifactRef'),'reason':s()})
 define('Assertion',{'id':s(),'subject':ref('Concept'),'predicate':s(),'object':ref('Concept'),'scope':ref('Scope'),'source_refs':arr(ref('SourceRef')),'status':enum('hypothesis','claimed','sourced','disputed','reviewed','validated','rejected','retracted','superseded'),'certainty':enum('unknown','low','medium','high','not_applicable'),'evidence_refs':arr(ref('ArtifactRef'))})
@@ -114,7 +114,7 @@ define('Page',{'items':arr(s('URI de ressource ; les endpoints spécialisés ont
 from contract_extensions import extend_domain, extend_api, extend_examples
 extend_domain(globals())
 
-schema={'$schema':'https://json-schema.org/draft/2020-12/schema','$id':'urn:medikristal:contracts:domain:0.2.0','title':'Klinik domain DTO v0.2.0','$defs':D}
+schema={'$schema':'https://json-schema.org/draft/2020-12/schema','$id':'urn:klinik:contracts:domain:0.2.0','title':'Klinik domain DTO v0.2.0','$defs':D}
 (ROOT/'contracts/domain.schema.json').write_text(json.dumps(schema,ensure_ascii=False,indent=2)+'\n', encoding='utf-8', newline='\n')
 
 # OpenAPI : toutes les opérations ci-dessous sont cibles, aucune n'est implémentée ici.
@@ -196,7 +196,7 @@ U=lambda n:f'00000000-0000-4000-8000-{n:012d}'
 T='2026-09-22T12:00:00Z'
 H='sha256:'+'a'*64
 A=lambda id:{'id':id,'version':'0.1.0','digest':H}
-C=lambda code:{'system':'urn:medikristal:synthetic','code':code,'version':'1'}
+C=lambda code:{'system':'urn:klinik:synthetic','code':code,'version':'1'}
 B=lambda n:{'id':U(n),'tenant_id':U(1),'revision':1,'created_at':T,'updated_at':T}
 examples={}
 case=B(2)|{'subject_ref':U(3),'intended_use':'engineering','language':'fr','synthetic':True,'context_refs':[],'lifecycle':'active'}

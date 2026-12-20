@@ -1,4 +1,6 @@
-# MediKristal 2.5.0 — distribution d'ingénierie
+> Engineering design description; previous observations are not validation of the current checkout.
+
+# Klinik 2.5.0 — distribution d'ingénierie
 
 **Concepteur : Réjean McCormick.** Reprise du socle 2.4 fourni, sans modification des archives d'origine.
 
@@ -16,7 +18,7 @@ python scripts/demo/run_local.py
 
 Ouvrir **http://127.0.0.1:8006/studio**. La console indique l'URL. Le serveur et le worker utilisent un SQLite dédié, dans `.local/demo-25`, sur loopback uniquement ; arrêter par Ctrl+C. Pour un atelier neuf, utiliser `--data chemin-vers-un-nouveau-dossier`. Ne pas pointer vers une base existante. Le démarrage initial nécessite l'obtention des dépendances ; l'atelier lui-même ne contacte aucun service externe.
 
-L'index public original est volumineux et ses droits de redistribution sont à confirmer. Il **n'est pas livré** dans ce ZIP. Pour le monter à partir du snapshot propriétaire, extraire le fichier `MediKristal-Donnees/index-public/…sqlite3` et passer `--index chemin-vers-le-fichier.sqlite3` au lanceur. L'index est ouvert en lecture seule ; sa recherche n'alimente aucune inférence.
+L'index public original est volumineux et ses droits de redistribution sont à confirmer. Il **n'est pas livré** dans ce ZIP. Pour le monter à partir du snapshot propriétaire, extraire le fichier `medical-sources/index-public/…sqlite3` et passer `--index chemin-vers-le-fichier.sqlite3` au lanceur. L'index est ouvert en lecture seule ; sa recherche n'alimente aucune inférence.
 
 ### Présentation (10 minutes)
 
@@ -42,6 +44,6 @@ La console v1 est disponible à `/console` (jeton authentifié requis). Le Studi
 
 ## Validation / limites
 
-Voir `RAPPORT_VALIDATION_2.5.md` et `preuves-2.5/`. Les anciens documents et chiffres 2.4 sont historiques, non des résultats de la nouvelle livraison. Aucun patient réel, aucune prescription, aucune qualification clinique, réglementaire ou commerciale. Les profils réels Kristal, Orgo, FHIR et DHDP nécessitent des accords et preuves distinctes. Les tests SQLite ne remplacent pas les campagnes PostgreSQL/Docker, concurrence, restauration ou charge.
+Voir `RAPPORT_VALIDATION_2.5.md` et the retired engineering observations (new qualification required). Les anciens documents et chiffres 2.4 sont historiques, non des résultats de la nouvelle livraison. Aucun patient réel, aucune prescription, aucune qualification clinique, réglementaire ou commerciale. Les profils réels Kristal, Orgo, FHIR et DHDP nécessitent des accords et preuves distinctes. Les tests SQLite ne remplacent pas les campagnes PostgreSQL/Docker, concurrence, restauration ou charge.
 
 Les sources médicales publiques restent distinctes du corpus fictif. Ne pas saisir de renseignements personnels dans la démo. Pas de redistribution automatique des sources indexées.

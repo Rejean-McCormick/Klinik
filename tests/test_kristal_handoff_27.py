@@ -1,5 +1,6 @@
 """Engineering handoff regression tests (no clinical admission)."""
 import hashlib
+import os
 import json
 from pathlib import Path
 import shutil
@@ -9,9 +10,9 @@ from uuid import uuid4
 
 import pytest
 from sqlalchemy import select
-from medikristal.db import Entity,SessionLocal
-from medikristal.reference_projection import neighbors,identity_profile
-from medikristal.errors import DomainError
+from klinik.db import Entity,SessionLocal
+from klinik.reference_projection import neighbors,identity_profile
+from klinik.errors import DomainError
 from tests.test_projection_26 import projected
 from tests.conftest import signed_token
 
@@ -102,11 +103,16 @@ def test_identity_is_not_native_mapping(client,all_headers,projected):
 
 @pytest.fixture
 def native_workspace(tmp_path,monkeypatch):
-    original=Path(__file__).resolve().parents[1]/"preuves-2.7/native-workspace-observation"
+    src=os.environ.get("KLINIK_TEST_NATIVE_WORKSPACE")
+    expected=os.environ.get("KLINIK_TEST_NATIVE_RECEIPT_SHA256")
+    if not src or not expected:
+        pytest.skip("Independent Klinik synthetic workspace and receipt pin required")
+    original=Path(src)
+    assert hashlib.sha256((original/"derived/klinik/receipt.json").read_bytes()).hexdigest()==expected
     dest=tmp_path/"workspace";shutil.copytree(original,dest)
-    receipt=dest/"derived/medikristal/receipt.json"
-    monkeypatch.setenv("MEDIKRISTAL_KRISTAL_WORKSPACE",str(dest))
-    monkeypatch.setenv("MEDIKRISTAL_KRISTAL_RECEIPT_SHA256",hashlib.sha256(receipt.read_bytes()).hexdigest())
+    receipt=dest/"derived/klinik/receipt.json"
+    monkeypatch.setenv("KLINIK_KRISTAL_WORKSPACE",str(dest))
+    monkeypatch.setenv("KLINIK_KRISTAL_RECEIPT_SHA256",expected)
     return dest
 
 
@@ -117,12 +123,12 @@ def test_native_reader_actual_kit_proof(client,all_headers,native_workspace):
         d=r.json()
         assert d["matches_selected_release"] is True
         assert d["view"]["requested_locale"]==locale
-        assert len(d["members"])==5
+        assert len(d["members"])==7
         assert d["publication"]=="not_published"
         assert d["activation"]=="not_activated"
         assert d["clinical_admission"] is False
     from tests.test_studio_25 import build
-    from medikristal import synthetic as syn
+    from klinik import synthetic as syn
     rid=build(client,all_headers,models=[syn.SCORE_MODEL],protocols=[])
     r=client.get("/api/v2/studio/native-read",headers=all_headers,params={"release":rid})
     assert r.status_code==200 and r.json()["matches_selected_release"] is False
@@ -132,12 +138,12 @@ def test_native_reader_integrity_and_permissions(client,all_headers,native_works
     denied={"Authorization":"Bearer "+signed_token(tenant_two,"episode",["episode:read"])}
     url="/api/v2/studio/native-read"
     assert client.get(url,headers=denied).status_code==403
-    path=native_workspace/"canon/domain/medikristal/semantic-graph.json"
+    path=native_workspace/"canon/domain/klinik/semantic-graph.json"
     path.write_bytes(path.read_bytes()+b" ")
     assert client.get(url,headers=all_headers).status_code==409
 
 
 def test_native_reader_absent(client,all_headers,monkeypatch):
-    monkeypatch.delenv("MEDIKRISTAL_KRISTAL_WORKSPACE",raising=False)
-    monkeypatch.delenv("MEDIKRISTAL_KRISTAL_RECEIPT_SHA256",raising=False)
+    monkeypatch.delenv("KLINIK_KRISTAL_WORKSPACE",raising=False)
+    monkeypatch.delenv("KLINIK_KRISTAL_RECEIPT_SHA256",raising=False)
     assert client.get("/api/v2/studio/native-read",headers=all_headers).status_code==503

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "scale": {
-    "id": "medikristal.reported-intensity/1.0",
+    "id": "klinik.reported-intensity/1.0",
     "labels": {
       "1": "Mild",
       "2": "Moderate",

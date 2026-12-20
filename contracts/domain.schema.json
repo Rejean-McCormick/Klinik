@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:medikristal:contracts:domain:0.2.0",
+  "$id": "urn:klinik:contracts:domain:0.2.0",
   "title": "Klinik domain DTO v0.2.0",
   "$defs": {
     "UUID": {
@@ -2174,7 +2174,7 @@
       "additionalProperties": false,
       "properties": {
         "format": {
-          "const": "medikristal.knowledge-release/1"
+          "const": "klinik.knowledge-release/1"
         },
         "release_id": {
           "$ref": "#/$defs/Digest"

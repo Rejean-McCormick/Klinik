@@ -1,5 +1,6 @@
 """Integrated native lexicon, reference handoff, and release governance."""
 import hashlib
+import os
 from pathlib import Path
 from uuid import uuid4
 import shutil
@@ -7,8 +8,8 @@ import sqlite3
 from contextlib import closing
 import pytest
 from sqlalchemy import select
-from medikristal.db import Entity,SessionLocal
-from medikristal import knowledge,synthetic as syn
+from klinik.db import Entity,SessionLocal
+from klinik import knowledge,synthetic as syn
 from tests.test_projection_26 import projected
 from tests.test_kristal_handoff_27 import submit
 from tests.conftest import signed_token
@@ -21,11 +22,16 @@ def post(client,path,h,body=None,key=None,rev=None):
     return client.post(PREFIX+path,headers=headers,json=body)
 
 def test_native_bilingual_registered_layer(client,all_headers,tmp_path,monkeypatch):
-    src=Path(__file__).resolve().parents[1]/"preuves-2.8/native-workspace-observation"
+    src_value=os.environ.get("KLINIK_TEST_NATIVE_WORKSPACE")
+    expected=os.environ.get("KLINIK_TEST_NATIVE_RECEIPT_SHA256")
+    if not src_value or not expected:
+        pytest.skip("Independent Klinik synthetic workspace and receipt pin required")
+    src=Path(src_value)
+    assert hashlib.sha256((src/"derived/klinik/receipt.json").read_bytes()).hexdigest()==expected
     dst=tmp_path/"native";shutil.copytree(src,dst)
-    receipt=dst/"derived/medikristal/receipt.json"
-    monkeypatch.setenv("MEDIKRISTAL_KRISTAL_WORKSPACE",str(dst))
-    monkeypatch.setenv("MEDIKRISTAL_KRISTAL_RECEIPT_SHA256",hashlib.sha256(receipt.read_bytes()).hexdigest())
+    receipt=dst/"derived/klinik/receipt.json"
+    monkeypatch.setenv("KLINIK_KRISTAL_WORKSPACE",str(dst))
+    monkeypatch.setenv("KLINIK_KRISTAL_RECEIPT_SHA256",expected)
     views={}
     for lang in ("fr-CA","en-CA"):
         r=client.get(PREFIX+"/native-read",params={"locale":lang},headers=all_headers)
@@ -36,7 +42,7 @@ def test_native_bilingual_registered_layer(client,all_headers,tmp_path,monkeypat
         assert d["publication"]=="not_published" and d["activation"]=="not_activated"
         views[lang]=d["view"]["presentation"]
     assert views["fr-CA"]!=views["en-CA"]
-    p=dst/"canon/domain/medikristal/fixture-fr-CA.json"
+    p=dst/"canon/domain/klinik/fixture-fr-CA.json"
     p.write_bytes(p.read_bytes()+b" ")
     assert client.get(PREFIX+"/native-read",headers=all_headers).status_code==409
 

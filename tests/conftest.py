@@ -17,26 +17,26 @@ ROOT = Path(__file__).resolve().parents[1]
 _TEST_DIR = tempfile.TemporaryDirectory(prefix="klinik-consolidation-test-")
 DB_PATH = (Path(_TEST_DIR.name) / "test.sqlite").as_posix()
 os.environ.update({
-    "MEDIKRISTAL_DATABASE_URL": f"sqlite+pysqlite:///{DB_PATH}",
-    "MEDIKRISTAL_ENV": "test",
-    "MEDIKRISTAL_ALLOW_TEST_TOKEN": "1",
-    "MEDIKRISTAL_AUTH_SECRET": "x" * 64,
-    "MEDIKRISTAL_CONTRACT_DIR": str(ROOT / "contracts"),
-    "MEDIKRISTAL_FRONTEND_DIR": str(ROOT / "frontend"),
-    "MEDIKRISTAL_BLOB_DIR": str(Path(_TEST_DIR.name) / "blobs"),
-    "MEDIKRISTAL_LOCAL_EPISODE_DEMO": "0",
-    "MEDIKRISTAL_AUTO_CREATE_SCHEMA": "0",
+    "KLINIK_DATABASE_URL": f"sqlite+pysqlite:///{DB_PATH}",
+    "KLINIK_ENV": "test",
+    "KLINIK_ALLOW_TEST_TOKEN": "1",
+    "KLINIK_AUTH_SECRET": "x" * 64,
+    "KLINIK_CONTRACT_DIR": str(ROOT / "contracts"),
+    "KLINIK_FRONTEND_DIR": str(ROOT / "frontend"),
+    "KLINIK_BLOB_DIR": str(Path(_TEST_DIR.name) / "blobs"),
+    "KLINIK_LOCAL_EPISODE_DEMO": "0",
+    "KLINIK_AUTO_CREATE_SCHEMA": "0",
     "KLINIK_PATHOS_WORKSHOP": "0",
 })
-for _name in ("MEDIKRISTAL_PUBLIC_INDEX", "MEDIKRISTAL_REFERENCE_PROJECTION",
-              "MEDIKRISTAL_CORPUS_BRIDGE_ROOT", "MEDIKRISTAL_KRISTAL_WORKSPACE",
-              "MEDIKRISTAL_KRISTAL_RECEIPT_SHA256", "MEDIKRISTAL_INITIAL_CONFIGURATION"):
+for _name in ("KLINIK_PUBLIC_INDEX", "KLINIK_REFERENCE_PROJECTION",
+              "KLINIK_CORPUS_BRIDGE_ROOT", "KLINIK_KRISTAL_WORKSPACE",
+              "KLINIK_KRISTAL_RECEIPT_SHA256", "KLINIK_INITIAL_CONFIGURATION"):
     os.environ.pop(_name, None)
 
 
 from fastapi.testclient import TestClient
-from medikristal.app import app
-from medikristal.db import Base, engine
+from klinik.app import app
+from klinik.db import Base, engine
 
 
 def _b64(value: bytes) -> str:
@@ -52,7 +52,7 @@ def signed_token(tenant_id: str, principal_id: str, permissions: list[str], case
         "exp": int(time.time()) + 3600,
     }
     pb = _b64(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode())
-    sig = _b64(hmac.new(os.environ["MEDIKRISTAL_AUTH_SECRET"].encode(), pb.encode(), hashlib.sha256).digest())
+    sig = _b64(hmac.new(os.environ["KLINIK_AUTH_SECRET"].encode(), pb.encode(), hashlib.sha256).digest())
     return pb + "." + sig
 
 

@@ -1,8 +1,8 @@
 """Real pinned source classifications: no identity or diagnostic inference."""
 import os
 import pytest
-from medikristal import pathos_workshop as w
-from medikristal.pathos_catalog import display_label
+from klinik import pathos_workshop as w
+from klinik.pathos_catalog import display_label
 from tests.conftest import signed_token
 
 @pytest.fixture(scope='module')
@@ -56,7 +56,7 @@ def test_source_names(context):
     assert display_label('OMIM:123456','#123456 Disease, subtype;;Synonym')=='Disease, subtype'
 
 def test_http_scope(client,monkeypatch,context):
-    monkeypatch.setenv('KLINIK_PATHOS_WORKSHOP','1');monkeypatch.setenv('MEDIKRISTAL_LOCAL_EPISODE_DEMO','1');monkeypatch.setenv('MEDIKRISTAL_ENV','test')
+    monkeypatch.setenv('KLINIK_PATHOS_WORKSHOP','1');monkeypatch.setenv('KLINIK_LOCAL_EPISODE_DEMO','1');monkeypatch.setenv('KLINIK_ENV','test')
     url='/api/v2/pathos-workshop/explore';h={'Authorization':'Bearer '+signed_token('t','reviewer',['pathos:review'])}
     assert client.post(url,json={'states':{},'family':'unclassified'}).status_code==401
     assert client.post(url,json={'states':{},'family':'unknown'},headers=h).status_code==422

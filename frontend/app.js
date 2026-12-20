@@ -153,7 +153,7 @@ $('add-observation').onclick = guarded(async () => {
   const presence = $('obs-presence').value;
   const value = presence === 'present' ? {kind: 'boolean', value: $('obs-value').value === 'true'} : null;
   const body = {
-    concept: {system: 'urn:medikristal:synthetic', code: 'SYN-T1', version: '1'}, kind: 'test_result', presence, value,
+    concept: {system: 'urn:klinik:synthetic', code: 'SYN-T1', version: '1'}, kind: 'test_result', presence, value,
     effective_at: new Date().toISOString(), status: 'final',
     source: {source_id: 'synthetic-ui', source_version: '1', record_id: crypto.randomUUID()}, quality: 'usable', method_ref: null, dependency_refs: [],
   };

@@ -8,7 +8,7 @@
   "recorded_at": "2026-09-22T12:00:00Z",
   "replaces_id": null,
   "concept": {
-    "system": "urn:medikristal:synthetic",
+    "system": "urn:klinik:synthetic",
     "code": "SYN-T1",
     "version": "1"
   },

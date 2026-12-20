@@ -26,7 +26,7 @@ flowchart TD
 | inference | Exécutions, hypothèses et traces calculées | Snapshot du cas, modèles |
 | pathways | Protocoles et propositions d'actions | Évaluation, connaissances |
 | planning | Plans et comparaisons de stratégies | Actions admissibles, ressources |
-| resources | Capacités, snapshots de disponibilité, coûts et réservations MediKristal | Reçus externes |
+| resources | Capacités, snapshots de disponibilité, coûts et réservations Klinik | Reçus externes |
 | treatment | Options thérapeutiques et évaluations de compatibilité | Cas, médicaments, protocoles |
 | contributions | Propositions scientifiques et décisions de révision | Artefacts de connaissance |
 | integrations | Operations, inbox/outbox et liaisons étrangères | Exports autorisés des propriétaires |
@@ -42,7 +42,7 @@ Le cœur reste un monolithe modulaire avec un worker dans le même code. Le mod�
 
 ## Transactions
 
-Un cas d'usage valide le principal, le tenant, la révision attendue et les invariants ; il écrit état et outbox dans une transaction. Les appels externes ont lieu après commit. Pas de transaction distribuée entre établissement, Kristal et MediKristal. Les lecteurs d'évaluation travaillent sur un snapshot immuable. Un retour tardif ne remplace jamais une version plus récente.
+Un cas d'usage valide le principal, le tenant, la révision attendue et les invariants ; il écrit état et outbox dans une transaction. Les appels externes ont lieu après commit. Pas de transaction distribuée entre établissement, Kristal et Klinik. Les lecteurs d'évaluation travaillent sur un snapshot immuable. Un retour tardif ne remplace jamais une version plus récente.
 
 ## Ports
 

@@ -30,7 +30,7 @@ Présenter une analyse de sensibilité lorsque plusieurs coûts/délais sont inc
 
 La commande porte un identifiant d'idempotence stable et le digest de la demande. Les essais répétés identiques retournent le même résultat. Une clé réutilisée avec un payload divergent produit `idempotency_conflict`. Timeout après envoi : rechercher la réservation par identifiant client avant tout nouvel envoi. Pas de double réservation pour contourner une réponse inconnue.
 
-Réservations locales : transaction et contrainte SQL sur chevauchement. Réservations externes : le système externe tranche les collisions, MediKristal reflète son reçu. Une annulation locale avant confirmation de l'annulation distante demeure `cancel_requested`.
+Réservations locales : transaction et contrainte SQL sur chevauchement. Réservations externes : le système externe tranche les collisions, Klinik reflète son reçu. Une annulation locale avant confirmation de l'annulation distante demeure `cancel_requested`.
 
 ## Replanification
 

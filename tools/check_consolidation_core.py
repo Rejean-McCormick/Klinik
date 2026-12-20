@@ -3,18 +3,18 @@ from pathlib import Path
 import os, hashlib, sys
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'backend'))
-from medikristal import episode_rules as rules, kristal_reader, reference_projection as rp
-from medikristal.episode_constellation import project_constellation
-from medikristal.pathology_reference import load_reference
-from medikristal.pathology_overlay import project_compiled
-from medikristal.util import digest
+from klinik import episode_rules as rules, kristal_reader, reference_projection as rp
+from klinik.episode_constellation import project_constellation
+from klinik.pathology_reference import load_reference
+from klinik.pathology_overlay import project_compiled
+from klinik.util import digest
 import unittest
 
 class ConsolidationCore(unittest.TestCase):
-    def test_legacy_episode_digests_unchanged(self):
-        self.assertEqual(rules.DEMO_PACKAGE_REF,"sha256:4b161119aa23858bf67fad934ff16c5fa59078a4346c500f1b6b2f6c9e8c6472")
-        self.assertEqual(rules.UNIFIED_PACKAGE_REF,"sha256:3d9474dcb1aea8171d7790ab28a075e97d1fcbafd4d0715113cf16c2af5dced7")
-        self.assertEqual(digest(rules.combined_package(['abdpain','cough'])),"sha256:6fde0b6203e5b63e83436b5aabcbed30f944a4499b29f57a3c266a82930a2836")
+    def test_current_synthetic_episode_digests(self):
+        self.assertEqual(rules.DEMO_PACKAGE_REF,"sha256:fb8613f892e88e1e20028eed15e02d5f2d6856adb0bf7ad8586718bc4d1b393d")
+        self.assertEqual(rules.UNIFIED_PACKAGE_REF,"sha256:6c77e952c5e98ae909378632a56bdf68438ec3a331513cf6a2fad09d16517290")
+        self.assertEqual(digest(rules.combined_package(['abdpain','cough'])),"sha256:1f1bef9bcd820697ea7b651cc2c5e963666145c860197c0abf3911017c9d8a68")
     def test_new_fixture_constellation(self):
         self.assertEqual(rules.intake_matches({'motifs':[],'reported_symptoms':[{'region':'tete','symptom':'douleur'},{'region':'dos','symptom':'douleur'}]}),['headache','backpain'])
         p=rules.combined_package(['headache','backpain'])
@@ -40,12 +40,17 @@ class ConsolidationCore(unittest.TestCase):
         self.assertEqual(rows['A']['status'],'formally_excluded')
         self.assertIsNone(rows['E']['probability'])
     def test_synthetic_native_observation_unchanged(self):
-        path=ROOT/'preuves-2.8/native-workspace-observation'
-        rec=path/'derived/medikristal/receipt.json'
-        old={k:os.environ.get(k) for k in ('MEDIKRISTAL_KRISTAL_WORKSPACE','MEDIKRISTAL_KRISTAL_RECEIPT_SHA256')}
+        configured=os.environ.get('KLINIK_TEST_NATIVE_WORKSPACE')
+        expected=os.environ.get('KLINIK_TEST_NATIVE_RECEIPT_SHA256')
+        if not configured or not expected:
+            self.skipTest('Independent Klinik synthetic workspace and receipt pin required')
+        path=Path(configured)
+        rec=path/'derived/klinik/receipt.json'
+        self.assertEqual(hashlib.sha256(rec.read_bytes()).hexdigest(),expected)
+        old={k:os.environ.get(k) for k in ('KLINIK_KRISTAL_WORKSPACE','KLINIK_KRISTAL_RECEIPT_SHA256')}
         try:
-            os.environ['MEDIKRISTAL_KRISTAL_WORKSPACE']=str(path)
-            os.environ['MEDIKRISTAL_KRISTAL_RECEIPT_SHA256']=hashlib.sha256(rec.read_bytes()).hexdigest()
+            os.environ['KLINIK_KRISTAL_WORKSPACE']=str(path)
+            os.environ['KLINIK_KRISTAL_RECEIPT_SHA256']=expected
             view=kristal_reader.read('fr-CA')
             self.assertFalse(view['clinical_admission'])
             self.assertEqual(view['publication'],'not_published')

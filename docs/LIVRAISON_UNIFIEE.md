@@ -1,4 +1,4 @@
-# MediKristal 2.4 · Recueil cumulatif et parcours unifié
+# Klinik 2.4 · Recueil cumulatif et parcours unifié
 
 Cette livraison réunit le code du checkout de référence, le catalogue de recueil compatible avec les motifs des packs d’accueil et la boucle synthétique. Le dossier est une installation autonome issue du socle public `bf6e47f`. Elle avance dans le même épisode depuis le nouvel accueil jusqu’à la réévaluation et la signature de la décision fictive.
 
@@ -7,7 +7,7 @@ Cette livraison réunit le code du checkout de référence, le catalogue de recu
 Après extraction du ZIP, ouvrir Docker Desktop et lancer depuis le dossier extrait.
 
 ```powershell
-pwsh -NoProfile -ExecutionPolicy Bypass -File .\Start-MediKristal.ps1 -Port 8005 -ProjectName medikristal-24
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\Start-Klinik.ps1 -Port 8005 -ProjectName klinik
 ```
 
 Utiliser `http://127.0.0.1:8005/episodes`. Le nom de projet distinct donne un volume de test indépendant. Le lanceur conserve son projet et son port antérieurs lorsqu’il est appelé sans options. Le dossier frère de référentiels peut être utilisé par la commande existante. Les parcours assumant des données fictives sont identifiés dans l’interface.
@@ -24,7 +24,7 @@ La navigation par zone reprend le principe des options contextuelles de Konstell
 
 ## Démonstration Playwright
 
-Sur Windows, avec Python et Docker Desktop, lancer `pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\demo\Lancer-Demo-Recueil.ps1 -OuvrirRapport`. La démonstration crée des recueils fictifs et enregistre des captures PNG et un rapport HTML dans `Downloads\MediKristal-Demo-Rapports`.
+Sur Windows, avec Python et Docker Desktop, lancer `pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\demo\Lancer-Demo-Recueil.ps1 -OuvrirRapport`. La démonstration crée des recueils fictifs et enregistre des captures PNG et un rapport HTML dans `Downloads\Klinik-Demo-Rapports`.
 
 ## Contrats et persistance
 

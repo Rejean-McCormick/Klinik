@@ -2,16 +2,16 @@ services:
   db:
     image: postgres:16.15
     environment:
-      POSTGRES_DB: medikristal
-      POSTGRES_USER: medikristal
-      POSTGRES_PASSWORD: ${MEDIKRISTAL_DB_PASSWORD:?set MEDIKRISTAL_DB_PASSWORD}
+      POSTGRES_DB: klinik
+      POSTGRES_USER: klinik
+      POSTGRES_PASSWORD: ${KLINIK_DB_PASSWORD:?set KLINIK_DB_PASSWORD}
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U medikristal -d medikristal"]
+      test: ["CMD-SHELL", "pg_isready -U klinik -d klinik"]
       interval: 2s
       timeout: 3s
       retries: 30
     volumes:
-      - medikristal_pg:/var/lib/postgresql/data
+      - klinik_pg:/var/lib/postgresql/data
   migrate:
     build:
       context: ..
@@ -19,8 +19,8 @@ services:
     working_dir: /app/backend
     command: ["alembic","upgrade","head"]
     environment:
-      MEDIKRISTAL_DATABASE_URL: postgresql+psycopg://medikristal:${MEDIKRISTAL_DB_PASSWORD:?set MEDIKRISTAL_DB_PASSWORD}@db:5432/medikristal
-      MEDIKRISTAL_AUTH_SECRET: ${MEDIKRISTAL_AUTH_SECRET:?set MEDIKRISTAL_AUTH_SECRET}
+      KLINIK_DATABASE_URL: postgresql+psycopg://klinik:${KLINIK_DB_PASSWORD:?set KLINIK_DB_PASSWORD}@db:5432/klinik
+      KLINIK_AUTH_SECRET: ${KLINIK_AUTH_SECRET:?set KLINIK_AUTH_SECRET}
     depends_on:
       db:
         condition: service_healthy
@@ -29,10 +29,10 @@ services:
       context: ..
       dockerfile: backend/Dockerfile
     environment:
-      MEDIKRISTAL_DATABASE_URL: postgresql+psycopg://medikristal:${MEDIKRISTAL_DB_PASSWORD:?set MEDIKRISTAL_DB_PASSWORD}@db:5432/medikristal
-      MEDIKRISTAL_AUTH_SECRET: ${MEDIKRISTAL_AUTH_SECRET:?set MEDIKRISTAL_AUTH_SECRET}
-      MEDIKRISTAL_ENV: production
-    ports: ["127.0.0.1:${MEDIKRISTAL_PORT:-8000}:8000"]
+      KLINIK_DATABASE_URL: postgresql+psycopg://klinik:${KLINIK_DB_PASSWORD:?set KLINIK_DB_PASSWORD}@db:5432/klinik
+      KLINIK_AUTH_SECRET: ${KLINIK_AUTH_SECRET:?set KLINIK_AUTH_SECRET}
+      KLINIK_ENV: production
+    ports: ["127.0.0.1:${KLINIK_PORT:-8000}:8000"]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=3)"]
       interval: 3s
@@ -45,13 +45,13 @@ services:
     build:
       context: ..
       dockerfile: backend/Dockerfile
-    command: ["python","-m","medikristal.worker"]
+    command: ["python","-m","klinik.worker"]
     environment:
-      MEDIKRISTAL_DATABASE_URL: postgresql+psycopg://medikristal:${MEDIKRISTAL_DB_PASSWORD:?set MEDIKRISTAL_DB_PASSWORD}@db:5432/medikristal
-      MEDIKRISTAL_AUTH_SECRET: ${MEDIKRISTAL_AUTH_SECRET:?set MEDIKRISTAL_AUTH_SECRET}
-      MEDIKRISTAL_ENV: production
+      KLINIK_DATABASE_URL: postgresql+psycopg://klinik:${KLINIK_DB_PASSWORD:?set KLINIK_DB_PASSWORD}@db:5432/klinik
+      KLINIK_AUTH_SECRET: ${KLINIK_AUTH_SECRET:?set KLINIK_AUTH_SECRET}
+      KLINIK_ENV: production
     depends_on:
       migrate:
         condition: service_completed_successfully
 volumes:
-  medikristal_pg: {}
+  klinik_pg: {}
