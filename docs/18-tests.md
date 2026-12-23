@@ -72,3 +72,15 @@ Chaque rapport nomme commande, environnement, versions, temps, tests exécutés,
 ## Extension v1.1
 
 Les exigences MK-025,026,027,028,029,030,031,032 ont leurs scénarios détaillés AT-025 à AT-032 dans le [chapitre 33](33-acceptance.md). La [matrice](../contracts/traceability.json) relie aussi les 24 exigences initiales à un scénario AT explicite. Les scénarios effectivement automatisés par l’implémentation sont consignés dans `../APP_VALIDATION.md` et dans `../tests/`. Un scénario non couvert par ces preuves reste spécifié mais non exécuté ; les intégrations partenaires absentes restent explicitement indisponibles.
+
+## Parité des routes et base de test jetable
+
+Exécuter depuis la racine, avec le backend et les dépendances verrouillées dans l’environnement de test.
+
+```text
+python -B -m pytest tests/test_contract_runtime_parity.py tests/test_qualification_291_runtime.py -ra
+```
+
+La comparaison porte sur les 80 couples méthode et chemin sous `/api/v1`. Les préfixes des routeurs inclus sont pris en compte, même pour une opération masquée dans OpenAPI. La liste servie par `app.openapi()` reprend le contrat livré et ne constitue donc pas une mesure indépendante des routes. Un type de route sans chemin résolu bloque le test.
+
+Avant toute remise à zéro, le moteur SQLAlchemy doit viser exactement le fichier SQLite jetable de cette session. Le test refuse notamment un moteur déjà chargé sur une autre cible, des options de connexion différentes, un fichier lié ou le remplacement du dossier temporaire. Conserver ce contrôle en cas d’échec de préparation. Les données sont synthétiques. Aucun changement du contrat HTTP, des migrations ou des preuves de qualification.

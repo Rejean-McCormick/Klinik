@@ -119,3 +119,17 @@ def test_worker_preserves_ambiguous_or_unparseable_hold_deadlines():
     assert expire_holds_once()==0
     with SessionLocal() as db:
         assert all(db.get(Entity,key).status == state for key,state in records)
+
+
+def test_reset_rejects_a_different_database_or_connection_options(verify_test_database, tmp_path):
+    from klinik.db import engine
+
+    verify_test_database(engine.url)
+    for other in (
+        engine.url.set(database=(tmp_path / "other.sqlite").as_posix()),
+        engine.url.set(drivername="postgresql"),
+        engine.url.set(query={"uri": "true"}),
+    ):
+        with pytest.raises(RuntimeError, match="non-temporary"):
+            verify_test_database(other)
+    assert not (tmp_path / "other.sqlite").exists()

@@ -5,8 +5,9 @@ import hashlib
 import hmac
 import json
 import os
-import time
+import stat
 import tempfile
+import time
 from pathlib import Path
 
 import pytest
@@ -15,9 +16,13 @@ ROOT = Path(__file__).resolve().parents[1]
 # Always override database settings before importing the application. The
 # discardable test schema must never target a developer's real database.
 _TEST_DIR = tempfile.TemporaryDirectory(prefix="klinik-consolidation-test-")
-DB_PATH = (Path(_TEST_DIR.name) / "test.sqlite").as_posix()
+_TEST_ROOT = Path(_TEST_DIR.name).resolve(strict=True)
+_TEST_ROOT_ID = _TEST_ROOT.stat()
+_DB_FILE = _TEST_ROOT / "test.sqlite"
+DB_PATH = _DB_FILE.as_posix()
+_TEST_URL = f"sqlite+pysqlite:///{DB_PATH}"
 os.environ.update({
-    "KLINIK_DATABASE_URL": f"sqlite+pysqlite:///{DB_PATH}",
+    "KLINIK_DATABASE_URL": _TEST_URL,
     "KLINIK_ENV": "test",
     "KLINIK_ALLOW_TEST_TOKEN": "1",
     "KLINIK_AUTH_SECRET": "x" * 64,
@@ -35,6 +40,7 @@ for _name in ("KLINIK_PUBLIC_INDEX", "KLINIK_REFERENCE_PROJECTION",
 
 
 from fastapi.testclient import TestClient
+from sqlalchemy.engine import make_url
 from klinik.app import app
 from klinik.db import Base, engine
 
@@ -56,9 +62,30 @@ def signed_token(tenant_id: str, principal_id: str, permissions: list[str], case
     return pb + "." + sig
 
 
+def _require_disposable_target(url):
+    """Fail closed if a cached import bound the engine to a different database."""
+    if (url != make_url(_TEST_URL)
+            or _TEST_ROOT.resolve(strict=True) != _TEST_ROOT
+            or not os.path.samestat(_TEST_ROOT.stat(), _TEST_ROOT_ID)):
+        raise RuntimeError("Refusing a non-temporary Klinik test database")
+    try:
+        target = _DB_FILE.lstat()
+    except FileNotFoundError:
+        return  # First setup creates the file.
+    if (not stat.S_ISREG(target.st_mode) or target.st_nlink != 1
+            or _DB_FILE.resolve(strict=True) != _DB_FILE):
+        raise RuntimeError("Refusing a linked or non-regular Klinik test database")
+
+
+@pytest.fixture
+def verify_test_database():
+    return _require_disposable_target
+
+
 @pytest.fixture(scope="session", autouse=True)
 def release_test_database():
     """Explicit Windows-safe finalization of the test-only SQLite pool."""
+    _require_disposable_target(engine.url)
     yield
     engine.dispose()
     _TEST_DIR.cleanup()
@@ -66,6 +93,7 @@ def release_test_database():
 
 @pytest.fixture(autouse=True)
 def clean_db():
+    _require_disposable_target(engine.url)
     Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
     yield

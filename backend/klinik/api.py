@@ -446,6 +446,8 @@ def get_case(case_id: str, db: Session = Depends(get_session), ctx: AuthContext 
     op(ctx, "getCase"); item = get_entity(db, ctx, "ClinicalCase", case_id); return response(item, etag=str(item["revision"]))
 
 
+# Keep the route/key namespace stable. Bind the digest to the target and
+# precondition as well as the body. Legacy body-only claims conflict safely.
 @router.post("/cases/{case_id}/transitions")
 def transition_case(case_id: str, request: Request, body: dict = Body(...), idempotency_key: str | None = Header(None, alias="Idempotency-Key"), if_match: str | None = Header(None, alias="If-Match"), db: Session = Depends(get_session), ctx: AuthContext = Depends(auth_context)):
     op(ctx, "transitionCase"); validate("CaseTransition", body)
@@ -458,7 +460,7 @@ def transition_case(case_id: str, request: Request, body: dict = Body(...), idem
         item = update_row(row, lifecycle=target)
         emit_event(db, ctx, "case.changed", "ClinicalCase", case_id, item["revision"], correlation(request), {"case_id": case_id, "target": target, "reason": body["reason"]})
         return item, 200, str(item["revision"])
-    payload, status, etag = idempotent(db, ctx, "transitionCase", idempotency_key, body, action)
+    payload, status, etag = idempotent(db, ctx, "transitionCase", idempotency_key, {"body": body, "case_id": case_id, "if_match": if_match}, action)
     return response(payload, status, etag)
 
 
@@ -468,7 +470,11 @@ def _record_observation(db: Session, ctx: AuthContext, case_row: Entity, body: d
     namespace = f"observation:{source['source_id']}"
     duplicate_id = register_external_version(db, ctx, namespace, source["record_id"], source["source_version"], body, new_id)
     if duplicate_id:
-        return get_entity(db, ctx, "Observation", duplicate_id)
+        previous = get_entity(db, ctx, "Observation", duplicate_id)
+        if previous.get("case_id") != case_row.id:
+            raise DomainError("source_version_conflict", 409,
+                              "Cette version externe est déjà associée à un autre dossier.")
+        return previous
     obs = create_entity(db, ctx, "Observation", {"case_id": case_row.id, "recorded_at": now_iso(), "replaces_id": None, **body}, parent_id=case_row.id, status=body["status"], entity_id=new_id)
     case = update_row(case_row)
     stale_case_dependents(db, ctx, case_row.id, case["revision"])
@@ -483,7 +489,7 @@ def record_observation(case_id: str, request: Request, body: dict = Body(...), i
         case_row = get_row(db, ctx, "ClinicalCase", case_id, for_update=True); enforce_match(case_row, if_match)
         item = _record_observation(db, ctx, case_row, body, correlation(request))
         return item, 200, str(item["revision"])
-    payload, status, etag = idempotent(db, ctx, "recordObservation", idempotency_key, body, action)
+    payload, status, etag = idempotent(db, ctx, "recordObservation", idempotency_key, {"body": body, "case_id": case_id, "if_match": if_match}, action)
     return response(payload, status, etag)
 
 
@@ -509,7 +515,7 @@ def amend_observation(observation_id: str, request: Request, body: dict = Body(.
         stale_case_dependents(db, ctx, case_row.id, case["revision"])
         emit_event(db, ctx, "observation.amended", "Observation", new_obs["id"], new_obs["revision"], correlation(request), {"observation_id": new_obs["id"], "replaces_id": observation_id, "reason": body["reason"]})
         return new_obs, 200, str(new_obs["revision"])
-    payload, status, etag = idempotent(db, ctx, "amendObservation", idempotency_key, body, action)
+    payload, status, etag = idempotent(db, ctx, "amendObservation", idempotency_key, {"body": body, "observation_id": observation_id, "if_match": if_match}, action)
     return response(payload, status, etag)
 
 
@@ -529,7 +535,7 @@ def evaluate_case(case_id: str, request: Request, body: dict = Body(...), idempo
         operation = make_operation(db, ctx, "evaluate_case", ev["id"], correlation(request))
         emit_event(db, ctx, "evaluation.completed", "Evaluation", ev["id"], ev["revision"], correlation(request), {"evaluation_id": ev["id"], "status": ev["status"]})
         return operation, 202, str(operation["revision"])
-    payload, status, etag = idempotent(db, ctx, "evaluateCase", idempotency_key, body, action)
+    payload, status, etag = idempotent(db, ctx, "evaluateCase", idempotency_key, {"body": body, "case_id": case_id, "if_match": if_match}, action)
     return response(payload, status, etag)
 
 
@@ -555,7 +561,7 @@ def decide_proposal(proposal_id: str, request: Request, body: dict = Body(...), 
         item = update_row(row, status="accepted" if body["decision"] == "accept" else "rejected")
         emit_event(db,ctx,"proposal.changed","ActionProposal",row.id,item["revision"],correlation(request),{"status":item["status"],"decision":body["decision"]})
         return item, 200, str(item["revision"])
-    payload, status, etag = idempotent(db, ctx, "decideProposal", idempotency_key, body, action)
+    payload, status, etag = idempotent(db, ctx, "decideProposal", idempotency_key, {"body": body, "proposal_id": proposal_id, "if_match": if_match}, action)
     return response(payload, status, etag)
 
 
@@ -718,7 +724,7 @@ def revise_resource_capability(capability_id: str, request: Request, body: dict=
         item=update_row(row,replacement=body["replacement"])
         emit_event(db,ctx,"catalog.changed","ResourceCapability",capability_id,item["revision"],correlation(request),{"reason":body["reason"]})
         return item,200,str(item["revision"])
-    p,s,e=idempotent(db,ctx,"reviseResourceCapability",idempotency_key,body,action); return response(p,s,e)
+    p,s,e=idempotent(db,ctx,"reviseResourceCapability",idempotency_key,{"body": body, "capability_id": capability_id, "if_match": if_match},action); return response(p,s,e)
 
 
 @router.post("/resource-capabilities/{capability_id}/availability")
@@ -743,7 +749,7 @@ def record_availability(capability_id: str, request: Request, body: dict=Body(..
         item=create_entity(db,ctx,"AvailabilitySnapshot",{"capability_id":capability_id,**body},parent_id=capability_id)
         emit_event(db,ctx,"availability.recorded","AvailabilitySnapshot",item["id"],item["revision"],correlation(request),{"capability_id":capability_id,"owner":body["owner"]})
         return item,201,str(item["revision"])
-    p,s,e=idempotent(db,ctx,"recordAvailability",idempotency_key,body,action); return response(p,s,e)
+    p,s,e=idempotent(db,ctx,"recordAvailability",idempotency_key,{"body": body, "capability_id": capability_id},action); return response(p,s,e)
 
 
 @router.get("/resource-capabilities/{capability_id}/availability")
@@ -886,7 +892,7 @@ def confirm_booking(booking_id:str, request:Request, body:dict=Body(...), idempo
                                      error_code=None if item["status"]=="confirmed" else "booking_conflict")
         emit_event(db,ctx,"booking.updated","Booking",booking_id,item["revision"],correlation(request),{"status":item["status"]})
         return operation,202,str(operation["revision"])
-    p,s,e=idempotent(db,ctx,"confirmBooking",idempotency_key,body,action); return response(p,s,e)
+    p,s,e=idempotent(db,ctx,"confirmBooking",idempotency_key,{"body": body, "booking_id": booking_id, "if_match": if_match},action); return response(p,s,e)
 
 
 @router.post("/bookings/{booking_id}/cancellations")
@@ -904,7 +910,7 @@ def cancel_booking(booking_id:str, request:Request, body:dict=Body(...), idempot
                                      error_code=None if item["status"]=="cancelled" else "booking_conflict")
         emit_event(db,ctx,"booking.updated","Booking",booking_id,item["revision"],correlation(request),{"status":item["status"],"reason":body["reason"]})
         return operation,202,str(operation["revision"])
-    p,s,e=idempotent(db,ctx,"cancelBooking",idempotency_key,body,action); return response(p,s,e)
+    p,s,e=idempotent(db,ctx,"cancelBooking",idempotency_key,{"body": body, "booking_id": booking_id, "if_match": if_match},action); return response(p,s,e)
 
 
 @router.post("/sources")
@@ -1049,7 +1055,7 @@ def import_source(source_id:str, request:Request, body:dict=Body(...), idempoten
             "source_id":source_id,"source_version":body["source_version"],"snapshot_id":snapshot.id,
         })
         return item,202,str(item["revision"])
-    p,s,e=idempotent(db,ctx,"importSource",idempotency_key,body,action); return response(p,s,e)
+    p,s,e=idempotent(db,ctx,"importSource",idempotency_key,{"body": body, "source_id": source_id},action); return response(p,s,e)
 
 
 @router.get("/imports/{operation_id}/report")
@@ -1178,7 +1184,7 @@ def decide_release(release_id:str, request:Request, body:dict=Body(...), idempot
             },status="open")
         emit_event(db,ctx,event,"KnowledgeRelease",row.id,row.revision,correlation(request),{"release_id":row.data["release_id"],"reason":body["reason"]})
         operation=make_operation(db,ctx,"decide_release",row.id,correlation(request)); return operation,202,str(operation["revision"])
-    p,s,e=idempotent(db,ctx,"decideRelease",idempotency_key,body,action); return response(p,s,e)
+    p,s,e=idempotent(db,ctx,"decideRelease",idempotency_key,{"body": body, "release_id": release_id},action); return response(p,s,e)
 
 
 @router.post("/knowledge/activations")
@@ -1310,7 +1316,7 @@ def evaluate_treatments(case_id:str, request:Request, body:dict=Body(...), idemp
         option=create_entity(db,ctx,"TreatmentOption",syn.treatment_option(case.data,allergy_known),parent_id=case_id,status="proposed" if allergy_known else "needs_information")
         emit_event(db,ctx,"treatment.evaluated","TreatmentOption",option["id"],option["revision"],correlation(request),{"case_id":case_id,"status":option["status"]})
         operation=make_operation(db,ctx,"evaluate_treatments",option["id"],correlation(request)); return operation,202,str(operation["revision"])
-    p,s,e=idempotent(db,ctx,"evaluateTreatments",idempotency_key,body,action); return response(p,s,e)
+    p,s,e=idempotent(db,ctx,"evaluateTreatments",idempotency_key,{"body": body, "case_id": case_id, "if_match": if_match},action); return response(p,s,e)
 
 
 @router.get("/cases/{case_id}/treatment-options")
@@ -1339,7 +1345,7 @@ def change_configuration(request:Request, body:dict=Body(...), idempotency_key:s
         audit(db,ctx,"configuration.changed",correlation(request),detail={"from":current["mode"],"to":body["mode"]})
         emit_event(db,ctx,"configuration.changed","Configuration",ctx.tenant_id,state.revision,correlation(request),{"from":current["mode"],"to":body["mode"]})
         return body,200,str(state.revision)
-    p,s,e=idempotent(db,ctx,"changeConfiguration",idempotency_key,body,action); return response(p,s,e)
+    p,s,e=idempotent(db,ctx,"changeConfiguration",idempotency_key,{"body": body, "if_match": if_match},action); return response(p,s,e)
 
 
 # Versioned catalogs: sites, managed resources, procedure catalog.
@@ -1411,7 +1417,7 @@ def _register_catalog_routes() -> None:
                 emit_event(db, ctx, "catalog.changed", kind, item_id, item["revision"], correlation(request), {"reason": body["reason"]})
                 return item, 200, str(item["revision"])
 
-            p, status, etag = idempotent(db, ctx, revise_op, idempotency_key, body, action)
+            p, status, etag = idempotent(db, ctx, revise_op, idempotency_key, {"body": body, "item_id": item_id, "if_match": if_match}, action)
             return response(p, status, etag)
 
         return path, list_handler, create_handler, get_handler, revise_handler, list_op, create_op, get_op, revise_op
@@ -1462,7 +1468,7 @@ def transition_workflow(workflow_id:str, request:Request, body:dict=Body(...), i
         item=update_row(row,status=nxt,case_revision=case.revision,reason_codes=[])
         emit_event(db,ctx,"workflow.changed","WorkflowRun",workflow_id,item["revision"],correlation(request),{"status":nxt,"reason":body["reason"]})
         return item,200,str(item["revision"])
-    p,s,e=idempotent(db,ctx,"transitionWorkflow",idempotency_key,body,action); return response(p,s,e)
+    p,s,e=idempotent(db,ctx,"transitionWorkflow",idempotency_key,{"body": body, "workflow_id": workflow_id, "if_match": if_match},action); return response(p,s,e)
 
 
 @router.get("/cases/{case_id}/workflows")
@@ -1528,7 +1534,7 @@ def receive_result_batch(case_id:str, request:Request, body:dict=Body(...), idem
                 "status":"assigned","owner_ref":ctx.principal_id,"reason":"late_result_after_case_close",
             })
         return receipt,200,str(receipt["revision"])
-    p,s,e=idempotent(db,ctx,"receiveResultBatch",idempotency_key,body,action); return response(p,s,e)
+    p,s,e=idempotent(db,ctx,"receiveResultBatch",idempotency_key,{"body": body, "case_id": case_id, "if_match": if_match},action); return response(p,s,e)
 
 
 @router.post("/followups")
@@ -1561,7 +1567,7 @@ def transition_followup(task_id:str, request:Request, body:dict=Body(...), idemp
         item=update_row(row,status=target,owner_ref=body.get("owner_ref") if target=="assigned" else row.data.get("owner_ref"),completion_ref=body.get("completion_ref") if target=="completed" else row.data.get("completion_ref"))
         emit_event(db,ctx,"followup.changed","FollowUpTask",task_id,item["revision"],correlation(request),{"status":target,"reason":body["reason"]})
         return item,200,str(item["revision"])
-    p,s,e=idempotent(db,ctx,"transitionFollowUp",idempotency_key,body,action); return response(p,s,e)
+    p,s,e=idempotent(db,ctx,"transitionFollowUp",idempotency_key,{"body": body, "task_id": task_id, "if_match": if_match},action); return response(p,s,e)
 
 
 @router.get("/cases/{case_id}/followups")
@@ -1583,7 +1589,7 @@ def create_care_plan(case_id:str, request:Request, body:dict=Body(...), idempote
         item=create_entity(db,ctx,"CarePlan",{**body,"case_id":case_id,"status":"active"},parent_id=case_id,status="active")
         emit_event(db,ctx,"care_plan.changed","CarePlan",item["id"],item["revision"],correlation(request),{"status":"active"})
         return item,200,str(item["revision"])
-    p,s,e=idempotent(db,ctx,"createCarePlan",idempotency_key,body,action); return response(p,s,e)
+    p,s,e=idempotent(db,ctx,"createCarePlan",idempotency_key,{"body": body, "case_id": case_id, "if_match": if_match},action); return response(p,s,e)
 
 
 @router.get("/cases/{case_id}/care-plans")
@@ -1611,4 +1617,4 @@ def revise_care_plan(plan_id:str, request:Request, body:dict=Body(...), idempote
         item=update_row(row,replacement={**body["replacement"],"case_id":case.id,"status":body["status"]})
         emit_event(db,ctx,"care_plan.changed","CarePlan",plan_id,item["revision"],correlation(request),{"status":body["status"],"reason":body["reason"]})
         return item,200,str(item["revision"])
-    p,s,e=idempotent(db,ctx,"reviseCarePlan",idempotency_key,body,action); return response(p,s,e)
+    p,s,e=idempotent(db,ctx,"reviseCarePlan",idempotency_key,{"body": body, "plan_id": plan_id, "if_match": if_match},action); return response(p,s,e)

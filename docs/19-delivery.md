@@ -52,3 +52,17 @@ Versions application, contrats, connaissances et modèles distinctes. Releases r
 ## Précision de séquencement v1.1
 
 Les [tickets complémentaires](32-build-order.md) rendent les imports, workflows, suivi et catalogues livrables séparément. Offline, permissions et interface minimale commencent avec chaque tranche ; L9/L10 sont des lots de consolidation. Utiliser la [matrice de couverture](26-coverage.md) comme checklist de lot.
+
+## Contrôle des deux distributions web · 23 décembre 2026
+
+La commande `python -B tools/check_delivery_integrity.py` compare aussi les chemins de ressources et les octets entre `frontend` et `backend/klinik/_assets/frontend`. Une copie peut être identique à l’autre tout en différant du manifeste approuvé. Les écarts restent visibles même si le verrou de dépendances est absent. Conserver les deux sources et déterminer la version à livrer avec le propriétaire.
+
+Le manifeste intégral, le verrou et le SBOM restent requis conformément à `FINAL_SYSTEM_ENGINEERING_BOUNDARY.md`. Aucun des anciens fichiers n’est régénéré par ce contrôle. Ce résultat concerne la distribution logicielle uniquement.
+
+### Lecture des résultats sous Windows et Linux
+
+Les chemins des diagnostics de livraison utilisent le séparateur `/` du manifeste sur les deux plateformes. Le contrôle complet reste `python -B tools/check_delivery_integrity.py`. Les écarts de taille, d’empreinte, de liste ou du SBOM et les artefacts manquants bloquent toujours la livraison. Une mise à jour du code peut rendre ce résultat négatif jusqu’à l’examen d’une nouvelle distribution.
+
+Pour isoler une différence entre interfaces, `python -B tools/check_delivery_integrity.py --frontends-only` compare les chemins et les octets **présents** dans les deux arbres et exige leur `index.html`. Ce résultat peut être positif si une même ressource est absente des deux copies. Il ne qualifie ni l’exhaustivité des livrables ni l’intégrité de la publication. Les deux commandes sont en lecture seule.
+
+Les cas synthétiques s’exécutent avec `python -B -m unittest discover -s tests -p test_delivery_mirrors.py -v`. Aucun changement d’API, de schéma métier ou de données cliniques.

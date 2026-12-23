@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from fastapi import APIRouter, FastAPI, routing
+
 from klinik.app import app
 from klinik.contracts import openapi_schema
 
@@ -13,20 +15,64 @@ def _contract_routes() -> set[tuple[str, str]]:
     return routes
 
 
-def _runtime_routes() -> set[tuple[str, str]]:
+def _effective_routes(routes):
+    contexts = getattr(routing, "iter_route_contexts", None)
+    if callable(contexts):
+        yield from contexts(routes)
+        return
+    for route in routes:
+        expand = getattr(route, "effective_route_contexts", None)
+        if callable(expand):
+            yield from expand()
+        else:
+            yield route
+
+
+def _runtime_routes(application: FastAPI = app) -> set[tuple[str, str]]:
+    # The application serves its checked-in schema, so deriving this set from
+    # app.openapi() would compare the contract to itself. Read effective routes.
     routes: set[tuple[str, str]] = set()
-    for route in app.routes:
-        if not route.path.startswith("/api/v1"):
+    for route in _effective_routes(application.routes):
+        path = getattr(route, "path", None)
+        if not isinstance(path, str):
+            raise AssertionError(f"Unresolved route in parity check: {type(route).__name__}")
+        if path != "/api/v1" and not path.startswith("/api/v1/"):
             continue
         for method in route.methods or set():
             if method in {"GET", "POST", "PUT", "PATCH", "DELETE"}:
-                routes.add((method, route.path))
+                routes.add((method, path))
     return routes
 
 
 def test_runtime_route_set_matches_contract_exactly():
-    assert _runtime_routes() == _contract_routes()
-    assert len(_runtime_routes()) == 80
+    actual = _runtime_routes()
+    assert actual == _contract_routes()
+    assert len(actual) == 80
+
+
+def test_nested_inclusions_use_the_effective_path_even_for_hidden_operations():
+    probe = FastAPI()
+    inner = APIRouter()
+    outer = APIRouter()
+
+    @inner.get("/items/{item_id}", include_in_schema=False)
+    def read_item(item_id: str):
+        return item_id
+
+    outer.include_router(inner, prefix="/left")
+    outer.include_router(inner, prefix="/right")
+    probe.include_router(outer, prefix="/api/v1")
+    probe.include_router(outer, prefix="/api/v10")
+    assert _runtime_routes(probe) == {
+        ("GET", "/api/v1/left/items/{item_id}"),
+        ("GET", "/api/v1/right/items/{item_id}"),
+    }
+
+    @probe.post("/api/v1/extra")
+    def extra():
+        return None
+
+    assert ("POST", "/api/v1/extra") in _runtime_routes(probe)
 
 
 def test_served_openapi_is_checked_in_contract(client):
